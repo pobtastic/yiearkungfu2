@@ -1,0 +1,16 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:hit-opponent:Hit Opponent]
+Played by #R$BFE6 and #R$C029, as the opponent shakes from side to side.
+
+#AUDIO0(hit-opponent.wav)(#INCLUDE(HitOpponent))
+
+[Audio:hit-player:Hit Player]
+Played by #R$C47A, as the player shakes from side to side.
+
+#AUDIO0(hit-player.wav)(#INCLUDE(HitPlayer))
+
+[Audio:hit-small-enemy:Hit Small Enemy]
+Played by #R$C84C when the player hits a small enemy.
+
+#AUDIO0(hit-small-enemy.wav)(#INCLUDE(HitSmallEnemy))

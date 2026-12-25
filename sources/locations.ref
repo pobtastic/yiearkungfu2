@@ -1,0 +1,73 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Location:mountains:Mountains]
+The backdrop for the walks, which is stored at #R$67BF. Opponents:
+#LIST
+{ #LINK(Graphics#yen-pei)(Yen-Pei) }
+{ #LINK(Graphics#lan-fang)(Lan-Fang) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800;$5800,$47,$0300;$DB06,$00;$DB07,$00;$DB2A,$00;$B185,$03;$CF7B,$58,$02#SIM(start=$D1BA,stop=$D2D7,a=$00,sp=$FF00)#SCR$02(mountains-stage)#POPS
+
+[Location:pier:Pier]
+The backdrop for the fights, which is stored at #R$6E58. Opponents:
+#LIST
+{ #LINK(Graphics#yen-pei)(Yen-Pei) }
+{ #LINK(Graphics#lan-fang)(Lan-Fang) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800;$5800,$47,$0300;$DB06,$03;$DB07,$00;$DB2A,$00;$B185,$03;$CF7B,$58,$02#SIM(start=$D1BA,stop=$D2D7,a=$00,sp=$FF00)#SCR$02(pier-stage)#POPS
+
+[Location:cliffs:Cliffs]
+The backdrop for the walks, which is stored at #R$641A. Opponents:
+#LIST
+{ #LINK(Graphics#po-chin)(Po-Chin) }
+{ #LINK(Graphics#wen-hu)(Wen-Hu) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800;$5800,$47,$0300;$DB06,$00;$DB07,$02;$DB2A,$00;$B185,$03;$CF7B,$58,$02#SIM(start=$D1BA,stop=$D2D7,a=$02,sp=$FF00)#SCR$02(cliffs-stage)#POPS
+
+[Location:cave:Cave]
+The backdrop for the fights, which is stored at #R$5DC0. Opponents:
+#LIST
+{ #LINK(Graphics#po-chin)(Po-Chin) }
+{ #LINK(Graphics#wen-hu)(Wen-Hu) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800;$5800,$47,$0300;$DB06,$03;$DB07,$02;$DB2A,$00;$B185,$03;$CF7B,$58,$02#SIM(start=$D1BA,stop=$D2D7,a=$02,sp=$FF00)#SCR$02(cave-stage)#POPS
+
+[Location:windows:Windows]
+The backdrop for the walks, which is stored at #R$7BE1. Opponents:
+#LIST
+{ #LINK(Graphics#wei-chin)(Wei-Chin) }
+{ #LINK(Graphics#mei-ling)(Mei-Ling) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800;$5800,$47,$0300;$DB06,$00;$DB07,$04;$DB2A,$00;$B185,$03;$CF7B,$58,$02#SIM(start=$D1BA,stop=$D2D7,a=$04,sp=$FF00)#SCR$02(windows-stage)#POPS
+
+[Location:throne-room:Throne Room]
+The backdrop for the fights, which is stored at #R$7437. Opponents:
+#LIST
+{ #LINK(Graphics#wei-chin)(Wei-Chin) }
+{ #LINK(Graphics#mei-ling)(Mei-Ling) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800;$5800,$47,$0300;$DB06,$03;$DB07,$04;$DB2A,$00;$B185,$03;$CF7B,$58,$02#SIM(start=$D1BA,stop=$D2D7,a=$04,sp=$FF00)#SCR$02(throne-room-stage)#POPS
+
+[Location:night-harbour:Night Harbour]
+The backdrop for the walks, which is stored at #R$816C. Opponents:
+#LIST
+{ #LINK(Graphics#han-chen)(Han-Chen) }
+{ #LINK(Graphics#li-jen)(Li-Jen) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800;$5800,$47,$0300;$DB06,$00;$DB07,$06;$DB2A,$00;$B185,$03;$CF7B,$58,$02#SIM(start=$D1BA,stop=$D2D7,a=$06,sp=$FF00)#SCR$02(night-harbour-stage)#POPS
+
+[Location:night-bridge:Night Bridge]
+The backdrop for the fights, which is stored at #R$6AF1. Opponents:
+#LIST
+{ #LINK(Graphics#han-chen)(Han-Chen) }
+{ #LINK(Graphics#li-jen)(Li-Jen) }
+LIST#
+
+#PUSHS #POKES$4000,$00,$1800;$5800,$47,$0300;$DB06,$03;$DB07,$06;$DB2A,$00;$B185,$03;$CF7B,$58,$02#SIM(start=$D1BA,stop=$D2D7,a=$06,sp=$FF00)#SCR$02(night-bridge-stage)#POPS

@@ -1,0 +1,12 @@
+; tap2sna.py file for Yie Ar Kung Fu 2. Run
+;
+;   $ tap2sna.py @yiearkungfu2.t2s
+;
+; to create a Z80 snapshot.
+
+https://worldofspectrum.net/pub/sinclair/games/y/YieArKung-Fu2.tzx.zip
+YieArKungFu2.z80
+
+--tape-name "Yie Ar Kung Fu 2.tzx"
+--tape-sum 75b81964df41a1cc484c007ab4cd9a6e
+--start 0xFF27

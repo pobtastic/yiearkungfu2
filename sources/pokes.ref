@@ -1,0 +1,69 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Poke:Infinite Lives]
+<code>
+  <div>POKE #R$B257(#N$B257),#N$B6</div>
+</code>
+
+This changes the instruction which decreases the number of lives, to one which
+leaves them as they are:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$B257(#N$B257)</td>
+      <td class="instruction">DEC (#REGhl)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$B257(#N$B257)</td>
+      <td class="instruction">OR (#REGhl)</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:Infinite Energy]
+<code>
+  <div>POKE #R$C581(#N$C581),#N$B7</div>
+  <div>POKE #R$C959(#N$C959),#N$B7</div>
+</code>
+
+The first POKE is for when the opponent hits the player, and the second is for
+the small enemies.
+
+This changes the instructions which decrease the player's energy, to ones which
+leave it as it is:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$C581(#N$C581)</td>
+      <td class="instruction">DEC #REGa</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$C959(#N$C959)</td>
+      <td class="instruction">DEC #REGa</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$C581(#N$C581)</td>
+      <td class="instruction">OR #REGa</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$C959(#N$C959)</td>
+      <td class="instruction">OR #REGa</td>
+    </tr>
+  </tbody>
+</table>
