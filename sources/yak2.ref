@@ -71,7 +71,7 @@ Sounds
 [Expand]
 ; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
 #DEF(#LOGO(dark,trans)(fname)
-  #SCR$02,$06,$0A,$14,$04,$4000,$5800({ImagePath}/$fname)
+  #SCR$02,$07,$0A,$12,$04,$4000,$5800{$00,$08,$118,$2A}({ImagePath}/$fname)
 )
 #DEF(#COLOUR(id)
   #LET(ink=$id&$07)#IF({ink}>=$00)(INK:
