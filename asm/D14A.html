@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at D14A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at D14A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at D14A" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at D14A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D14A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D14A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at D14A",
+"name": "Yie Ar Kung Fu 2: Data at D14A",
+"description": "Yie Ar Kung Fu 2: Data at D14A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D14A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D14A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D14A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D148.html">D148</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d14a">Map</a></td>
+<td class="next">
+Next: <a href="D1BA.html">D1BA</a>
+</td>
+</tr>
+</table>
+<div class="description">D14A: Graphics: Extra Characters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The characters which aren't in the ROM font. The first two are the energy icons, and the others are for the ground.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_ExtraCharacters</td>
+<td class="address-1"><span id="d14a"></span>D14A</td>
+<td class="instruction">DEFB $60,$90,$F0,$B0,$70,$B0,$F0,$F0</td>
+<td class="comment-1" rowspan="1">F2: <img alt="udg53578_56x4" src="../images/udgs/udg53578_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d152"></span>D152</td>
+<td class="instruction">DEFB $08,$18,$28,$48,$50,$90,$A0,$60</td>
+<td class="comment-1" rowspan="1">F3: <img alt="udg53586_56x4" src="../images/udgs/udg53586_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d15a"></span>D15A</td>
+<td class="instruction">DEFB $FF,$00,$00,$FF,$00,$00,$00,$FF</td>
+<td class="comment-1" rowspan="1">F4: <img alt="udg53594_56x4" src="../images/udgs/udg53594_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d162"></span>D162</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$FF,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">F5: <img alt="udg53602_56x4" src="../images/udgs/udg53602_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d16a"></span>D16A</td>
+<td class="instruction">DEFB $E0,$F0,$F8,$7C,$3E,$1F,$0F,$07</td>
+<td class="comment-1" rowspan="1">F6: <img alt="udg53610_56x4" src="../images/udgs/udg53610_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d172"></span>D172</td>
+<td class="instruction">DEFB $FF,$BD,$3C,$3D,$3D,$3D,$3D,$3D</td>
+<td class="comment-1" rowspan="1">F7: <img alt="udg53618_56x4" src="../images/udgs/udg53618_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d17a"></span>D17A</td>
+<td class="instruction">DEFB $07,$0F,$1F,$3E,$7C,$F8,$F0,$E0</td>
+<td class="comment-1" rowspan="1">F8: <img alt="udg53626_56x4" src="../images/udgs/udg53626_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d182"></span>D182</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$00,$FF,$FF,$80,$C0</td>
+<td class="comment-1" rowspan="1">F9: <img alt="udg53634_56x4" src="../images/udgs/udg53634_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d18a"></span>D18A</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$00,$FF,$A5,$FF,$FF</td>
+<td class="comment-1" rowspan="1">FA: <img alt="udg53642_56x4" src="../images/udgs/udg53642_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d192"></span>D192</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$00,$FF,$FF,$01,$03</td>
+<td class="comment-1" rowspan="1">FB: <img alt="udg53650_56x4" src="../images/udgs/udg53650_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d19a"></span>D19A</td>
+<td class="instruction">DEFB $2C,$CF,$EF,$E7,$23,$CC,$EF,$E7</td>
+<td class="comment-1" rowspan="1">FC: <img alt="udg53658_56x4" src="../images/udgs/udg53658_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1a2"></span>D1A2</td>
+<td class="instruction">DEFB $1A,$F9,$FB,$F3,$E2,$19,$FB,$F3</td>
+<td class="comment-1" rowspan="1">FD: <img alt="udg53666_56x4" src="../images/udgs/udg53666_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1aa"></span>D1AA</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$3F,$C8,$EF,$E7,$E3</td>
+<td class="comment-1" rowspan="1">FE: <img alt="udg53674_56x4" src="../images/udgs/udg53674_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b2"></span>D1B2</td>
+<td class="instruction">DEFB $7F,$7F,$7F,$7E,$09,$FB,$F3,$E3</td>
+<td class="comment-1" rowspan="1">FF: <img alt="udg53682_56x4" src="../images/udgs/udg53682_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D148.html">D148</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d14a">Map</a></td>
+<td class="next">
+Next: <a href="D1BA.html">D1BA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/53578.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

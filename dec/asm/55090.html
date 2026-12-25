@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 55090</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 55090. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 55090" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 55090. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/55090.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/55090.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 55090",
+"name": "Yie Ar Kung Fu 2: Routine at 55090",
+"description": "Yie Ar Kung Fu 2: Routine at 55090. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/55090.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 55090"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/55090.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55074.html">55074</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55090">Map</a></td>
+<td class="next">
+Next: <a href="55186.html">55186</a>
+</td>
+</tr>
+</table>
+<div class="description">55090: Player: High Kick</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="54670.html">Handler_Player</a>.
+</div>
+<div class="paragraph">
+Handles the high kick, which is up with left or right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_HighKick</td>
+<td class="address-2"><span id="55090"></span>55090</td>
+<td class="instruction">LD A,(54532)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="54532.html">HighKickTimer</a> to <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55093"></span>55093</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55094"></span>55094</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, for the time which is left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55096"></span>55096</td>
+<td class="instruction">JR NZ,<a href="55090.html#55163">Player_HighKick_Continue</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55090.html#55163">Player_HighKick_Continue</a> if the player is already kicking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55098"></span>55098</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the timer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55099"></span>55099</td>
+<td class="instruction">CALL <a href="54324.html">Test_Up</a></td>
+<td class="comment-1" rowspan="2">Call <a href="54324.html">Test_Up</a> and jump to <a href="55090.html#55112">Player_HighKick_TestKeys</a> if up isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55102"></span>55102</td>
+<td class="instruction">JR NZ,<a href="55090.html#55112">Player_HighKick_TestKeys</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55104"></span>55104</td>
+<td class="instruction">CALL <a href="54304.html">Test_Left</a></td>
+<td class="comment-1" rowspan="2">Call <a href="54304.html">Test_Left</a> and jump to <a href="55090.html#55112">Player_HighKick_TestKeys</a> if left is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55107"></span>55107</td>
+<td class="instruction">JR Z,<a href="55090.html#55112">Player_HighKick_TestKeys</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55109"></span>55109</td>
+<td class="instruction">CALL <a href="54314.html">Test_Right</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54314.html">Test_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55112"></span>
+<div class="comments">
+<div class="paragraph">
+The zero flag now says if all of the keys for a high kick are being pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_HighKick_TestKeys</td>
+<td class="address-2"><span id="55112"></span>55112</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the timer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55113"></span>55113</td>
+<td class="instruction">JR Z,<a href="55090.html#55120">Player_HighKick_TestHeld</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55090.html#55120">Player_HighKick_TestHeld</a> if up is being pressed with left or right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55115"></span>55115</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="54532.html">HighKickTimer</a>, now that the keys have been let go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55116"></span>55116</td>
+<td class="instruction">LD (54532),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55119"></span>55119</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55120"></span>
+<div class="comments">
+<div class="paragraph">
+Start a kick unless the keys are still held from the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_HighKick_TestHeld</td>
+<td class="address-2"><span id="55120"></span>55120</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Copy the timer to <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55121"></span>55121</td>
+<td class="instruction">AND %10000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55123"></span>55123</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if the keys haven't been let go yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55124"></span>55124</td>
+<td class="instruction">LD A,(23766)</td>
+<td class="comment-1" rowspan="5">Return if the player isn't standing or walking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55127"></span>55127</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55129"></span>55129</td>
+<td class="instruction">JR Z,<a href="55090.html#55134">Player_HighKick_Turn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55131"></span>55131</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55133"></span>55133</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55134"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the player to face the way they are kicking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_HighKick_Turn</td>
+<td class="address-2"><span id="55134"></span>55134</td>
+<td class="instruction">CALL <a href="54304.html">Test_Left</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54304.html">Test_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55137"></span>55137</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55138"></span>55138</td>
+<td class="instruction">CALL Z,<a href="54725.html">Face_Player_Left</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54725.html">Face_Player_Left</a> if left is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55141"></span>55141</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55142"></span>55142</td>
+<td class="instruction">JR Z,<a href="55090.html#55147">Player_HighKick_Start</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55090.html#55147">Player_HighKick_Start</a> if left is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55144"></span>55144</td>
+<td class="instruction">CALL <a href="54745.html">Face_Player_Right</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54745.html">Face_Player_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55147"></span>
+<div class="comments">
+<div class="paragraph">
+The player is now facing the way that they are kicking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_HighKick_Start</td>
+<td class="address-2"><span id="55147"></span>55147</td>
+<td class="instruction">LD A,137</td>
+<td class="comment-1" rowspan="2">Write 137 to *<a href="54532.html">HighKickTimer</a>, for 9 turns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55149"></span>55149</td>
+<td class="instruction">LD (54532),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55152"></span>55152</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="34000.html#34689">Graphics_LeeYoung_HighKick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55154"></span>55154</td>
+<td class="instruction">LD (23766),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55157"></span>55157</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Call <a href="54990.html">Move_Player_For_Frame</a> for the start of a high kick.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55159"></span>55159</td>
+<td class="instruction">CALL <a href="54990.html">Move_Player_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55162"></span>55162</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55163"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_HighKick_Continue</td>
+<td class="address-2"><span id="55163"></span>55163</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55165"></span>55165</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="3">Decrease the timer by one, set bit 7 and write it back to *<a href="54532.html">HighKickTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55166"></span>55166</td>
+<td class="instruction">SET 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55168"></span>55168</td>
+<td class="instruction">LD (54532),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55171"></span>55171</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if the kick isn't over yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55172"></span>55172</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="34000.html">Graphics_LeeYoung</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55174"></span>55174</td>
+<td class="instruction">LD (23766),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55177"></span>55177</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Call <a href="54990.html">Move_Player_For_Frame</a> for the end of a high kick.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55179"></span>55179</td>
+<td class="instruction">CALL <a href="54990.html">Move_Player_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55182"></span>55182</td>
+<td class="instruction">CALL <a href="55766.html#55769">Stand_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55766.html#55769">Stand_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55185"></span>55185</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55074.html">55074</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55090">Map</a></td>
+<td class="next">
+Next: <a href="55186.html">55186</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/D732.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

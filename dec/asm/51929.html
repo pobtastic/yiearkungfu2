@@ -1,0 +1,3491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 51929</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 51929. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 51929" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 51929. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51929.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51929.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 51929",
+"name": "Yie Ar Kung Fu 2: Routine at 51929",
+"description": "Yie Ar Kung Fu 2: Routine at 51929. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51929.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51929"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51929.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51927.html">51927</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51929">Map</a></td>
+<td class="next">
+Next: <a href="53033.html">53033</a>
+</td>
+</tr>
+</table>
+<div class="description">51929: Draw Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="49126.html">Shake_Opponent_Left</a>, <a href="49193.html">Shake_Opponent_Right</a>, <a href="49260.html">Hit_Opponent</a>, <a href="50298.html">Hit_Player</a>, <a href="51276.html">Handler_Player_Attack</a>, <a href="51458.html">Test_Small_Enemies_Hit_Player</a>, <a href="53039.html">Remove_Sprites</a>, <a href="54546.html">Set_Up_Section</a>, <a href="55647.html">Start_Player_Defeated</a>, <a href="56107.html">New_Game</a> and <a href="56239.html">Player_Defeated</a>.
+</div>
+<div class="paragraph">
+Redraws every sprite which has moved or changed. Any which overlap are put together in the workspace first, then copied to the screen together so that they don't flicker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51929"></span>
+<div class="comments">
+<div class="paragraph">
+The interrupts are off because <span class="register">IY</span> is needed here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites</td>
+<td class="address-2"><span id="51929"></span>51929</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51930"></span>51930</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">IY</span> on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51932"></span>
+<div class="comments">
+<div class="paragraph">
+Look up the graphics for each sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51932"></span>51932</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="23734.html">Table_SpritePositions</a> with a counter of 16 sprites in <span class="register">B</span>, and the length of each entry in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51934"></span>51934</td>
+<td class="instruction">LD IX,23734</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51938"></span>51938</td>
+<td class="instruction">LD DE,16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51941"></span>
+<div class="comments">
+<div class="paragraph">
+The graphics can change even when the sprite ID doesn't, as each opponent uses the same IDs. That is why they are looked up every time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_LookUp_Loop</td>
+<td class="address-2"><span id="51941"></span>51941</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Clear the redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51942"></span>51942</td>
+<td class="instruction">LD (IX+14),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51945"></span>51945</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="7">Point <span class="register">HL</span> at this sprite in <a href="44769.html">Table_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51948"></span>51948</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51950"></span>51950</td>
+<td class="instruction">ADD A,225</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51952"></span>51952</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51953"></span>51953</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51955"></span>51955</td>
+<td class="instruction">ADC A,174</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51957"></span>51957</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51958"></span>51958</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of its graphics into <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51959"></span>51959</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51960"></span>51960</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51961"></span>51961</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51962"></span>51962</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Write the width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51963"></span>51963</td>
+<td class="instruction">LD (IX+6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51966"></span>51966</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Write the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51967"></span>51967</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51968"></span>51968</td>
+<td class="instruction">LD (IX+8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51971"></span>51971</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Write the pointer to the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51972"></span>51972</td>
+<td class="instruction">LD (IX+10),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51975"></span>51975</td>
+<td class="instruction">LD (IX+11),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51978"></span>51978</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51980"></span>51980</td>
+<td class="instruction">DJNZ <a href="51929.html#51941">Draw_Sprites_LookUp_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sprite counter by one and loop back to <a href="51929.html#51941">Draw_Sprites_LookUp_Loop</a> until all of them are done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51982"></span>
+<div class="comments">
+<div class="paragraph">
+Look for a sprite which hasn't been dealt with yet. This starts again from the first one after each area has been redrawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_FindSprite</td>
+<td class="address-2"><span id="51982"></span>51982</td>
+<td class="instruction">LD IX,23734</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at <a href="23734.html">Table_SpritePositions</a> with a counter of 16 sprites in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51986"></span>51986</td>
+<td class="instruction">LD B,16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51988"></span>
+<div class="comments">
+<div class="paragraph">
+Any sprite which was part of an earlier area is already finished with, so this only finds new ones.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_FindSprite_Loop</td>
+<td class="address-2"><span id="51988"></span>51988</td>
+<td class="instruction">LD A,(IX+14)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52160">Draw_Sprites_FindSprite_Next</a> if this sprite has already been dealt with.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51991"></span>51991</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51992"></span>51992</td>
+<td class="instruction">JP NZ,<a href="51929.html#52160">Draw_Sprites_FindSprite_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51995"></span>51995</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52160">Draw_Sprites_FindSprite_Next</a> if there is no sprite here now, and there wasn't one before.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51998"></span>51998</td>
+<td class="instruction">OR (IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52001"></span>52001</td>
+<td class="instruction">JP Z,<a href="51929.html#52160">Draw_Sprites_FindSprite_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52004"></span>
+<div class="comments">
+<div class="paragraph">
+Set the area to cover this sprite, both where it was and where it is now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52004"></span>52004</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52033">Draw_Sprites_TestRemoved</a> if it was already on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52007"></span>52007</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52008"></span>52008</td>
+<td class="instruction">JR NZ,<a href="51929.html#52033">Draw_Sprites_TestRemoved</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52010"></span>52010</td>
+<td class="instruction">LD L,(IX+2)</td>
+<td class="comment-1" rowspan="1">Fetch the left edge into <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52013"></span>52013</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="6">Add the width in pixels to get the right edge in <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52016"></span>52016</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52018"></span>52018</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52020"></span>52020</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52022"></span>52022</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52023"></span>52023</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52024"></span>52024</td>
+<td class="instruction">LD E,(IX+3)</td>
+<td class="comment-1" rowspan="1">Fetch the top edge into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52027"></span>52027</td>
+<td class="instruction">LD A,(IX+8)</td>
+<td class="comment-1" rowspan="2">Add the height to get the bottom edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52030"></span>52030</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52031"></span>52031</td>
+<td class="instruction">JR <a href="51929.html#52060">Draw_Sprites_SetArea</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51929.html#52060">Draw_Sprites_SetArea</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52033"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite was on the screen before.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_TestRemoved</td>
+<td class="address-2"><span id="52033"></span>52033</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52077">Draw_Sprites_SetArea_BothPositions</a> if it is still there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52036"></span>52036</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52037"></span>52037</td>
+<td class="instruction">JR NZ,<a href="51929.html#52077">Draw_Sprites_SetArea_BothPositions</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52039"></span>
+<div class="comments">
+<div class="paragraph">
+It has been removed, so only use where it was.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52039"></span>52039</td>
+<td class="instruction">LD L,(IX+4)</td>
+<td class="comment-1" rowspan="1">Fetch the previous left edge into <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52042"></span>52042</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="6">Add the previous width in pixels to get the right edge in <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52045"></span>52045</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52047"></span>52047</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52049"></span>52049</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52051"></span>52051</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52052"></span>52052</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52053"></span>52053</td>
+<td class="instruction">LD E,(IX+5)</td>
+<td class="comment-1" rowspan="1">Fetch the previous top edge into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52056"></span>52056</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="2">Add the previous height to get the bottom edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52059"></span>52059</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52060"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite is only in one place, so these are the edges of the area as they are.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_SetArea</td>
+<td class="address-2"><span id="52060"></span>52060</td>
+<td class="instruction">LD (44906),A</td>
+<td class="comment-1" rowspan="7">Write all four edges to *<a href="44903.html">SpriteArea</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52063"></span>52063</td>
+<td class="instruction">LD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52064"></span>52064</td>
+<td class="instruction">LD (44905),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52067"></span>52067</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52068"></span>52068</td>
+<td class="instruction">LD (44904),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52071"></span>52071</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52072"></span>52072</td>
+<td class="instruction">LD (44903),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52075"></span>52075</td>
+<td class="instruction">JR <a href="51929.html#52153">Draw_Sprites_StartArea</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51929.html#52153">Draw_Sprites_StartArea</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52077"></span>
+<div class="comments">
+<div class="paragraph">
+Cover both of the positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_SetArea_BothPositions</td>
+<td class="address-2"><span id="52077"></span>52077</td>
+<td class="instruction">LD L,(IX+2)</td>
+<td class="comment-1" rowspan="2">Fetch the current and previous left edges.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52080"></span>52080</td>
+<td class="instruction">LD H,(IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52083"></span>52083</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash them on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52084"></span>52084</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+<td class="comment-1" rowspan="3">Call <a href="53033.html">Sort_Pair</a> and use the lower one for the left of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52087"></span>52087</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52088"></span>52088</td>
+<td class="instruction">LD (44903),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52091"></span>52091</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the left edges from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52092"></span>52092</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="6">Add the current width in pixels to get the current right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52095"></span>52095</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52097"></span>52097</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52099"></span>52099</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52101"></span>52101</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52102"></span>52102</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52103"></span>52103</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="6">Add the previous width in pixels to get the previous right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52106"></span>52106</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52108"></span>52108</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52110"></span>52110</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52112"></span>52112</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52113"></span>52113</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52114"></span>52114</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+<td class="comment-1" rowspan="3">Call <a href="53033.html">Sort_Pair</a> and use the higher one for the right of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52117"></span>52117</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52118"></span>52118</td>
+<td class="instruction">LD (44904),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52121"></span>52121</td>
+<td class="instruction">LD L,(IX+3)</td>
+<td class="comment-1" rowspan="2">Fetch the current and previous top edges.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52124"></span>52124</td>
+<td class="instruction">LD H,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52127"></span>52127</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash them on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52128"></span>52128</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+<td class="comment-1" rowspan="3">Call <a href="53033.html">Sort_Pair</a> and use the lower one for the top of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52131"></span>52131</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52132"></span>52132</td>
+<td class="instruction">LD (44905),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52135"></span>52135</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the top edges from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52136"></span>52136</td>
+<td class="instruction">LD A,(IX+8)</td>
+<td class="comment-1" rowspan="3">Add the current height to get the current bottom edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52139"></span>52139</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52140"></span>52140</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52141"></span>52141</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="3">Add the previous height to get the previous bottom edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52144"></span>52144</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52145"></span>52145</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52146"></span>52146</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+<td class="comment-1" rowspan="3">Call <a href="53033.html">Sort_Pair</a> and use the higher one for the bottom of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52149"></span>52149</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52150"></span>52150</td>
+<td class="instruction">LD (44906),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52153"></span>
+<div class="comments">
+<div class="paragraph">
+The area starts with just this sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_StartArea</td>
+<td class="address-2"><span id="52153"></span>52153</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="2">Mark this sprite as being part of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52155"></span>52155</td>
+<td class="instruction">LD (IX+14),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52158"></span>52158</td>
+<td class="instruction">JR <a href="51929.html#52216">Draw_Sprites_FindOverlaps</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51929.html#52216">Draw_Sprites_FindOverlaps</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52160"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing to do for this sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_FindSprite_Next</td>
+<td class="address-2"><span id="52160"></span>52160</td>
+<td class="instruction">LD DE,16</td>
+<td class="comment-1" rowspan="2">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52163"></span>52163</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52165"></span>52165</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Decrease the sprite counter by one and loop back to <a href="51929.html#51988">Draw_Sprites_FindSprite_Loop</a> until all of them are checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52166"></span>52166</td>
+<td class="instruction">JP NZ,<a href="51929.html#51988">Draw_Sprites_FindSprite_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52169"></span>
+<div class="comments">
+<div class="paragraph">
+Everything has been drawn, so remember where all of the sprites are for next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52169"></span>52169</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="23734.html">Table_SpritePositions</a> with a counter of 16 sprites in <span class="register">B</span>, and the length of each entry in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52171"></span>52171</td>
+<td class="instruction">LD DE,16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52174"></span>52174</td>
+<td class="instruction">LD IX,23734</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52178"></span>
+<div class="comments">
+<div class="paragraph">
+The next call uses these to work out what has changed, and which parts of the screen to put back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_SetPrevious_Loop</td>
+<td class="address-2"><span id="52178"></span>52178</td>
+<td class="instruction">LD A,(IX+2)</td>
+<td class="comment-1" rowspan="4">Copy the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52181"></span>52181</td>
+<td class="instruction">LD (IX+4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52184"></span>52184</td>
+<td class="instruction">LD A,(IX+3)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52187"></span>52187</td>
+<td class="instruction">LD (IX+5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52190"></span>52190</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="2">Copy the sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52193"></span>52193</td>
+<td class="instruction">LD (IX+1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52196"></span>52196</td>
+<td class="instruction">LD A,(IX+8)</td>
+<td class="comment-1" rowspan="4">Copy the height and the width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52199"></span>52199</td>
+<td class="instruction">LD (IX+9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52202"></span>52202</td>
+<td class="instruction">LD A,(IX+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52205"></span>52205</td>
+<td class="instruction">LD (IX+7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52208"></span>52208</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52210"></span>52210</td>
+<td class="instruction">DJNZ <a href="51929.html#52178">Draw_Sprites_SetPrevious_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sprite counter by one and loop back to <a href="51929.html#52178">Draw_Sprites_SetPrevious_Loop</a> until all of them are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52212"></span>52212</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">IY</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52214"></span>52214</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52215"></span>52215</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52216"></span>
+<div class="comments">
+<div class="paragraph">
+Add any other sprites which overlap the area. Each one can make the area larger, so this is repeated until there are no more to add.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_FindOverlaps</td>
+<td class="address-2"><span id="52216"></span>52216</td>
+<td class="instruction">LD IX,23734</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="23734.html">Table_SpritePositions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52220"></span>52220</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="44901.html">SpriteAreaChangedFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52222"></span>52222</td>
+<td class="instruction">LD (44901),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52225"></span>52225</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="1">Set a counter of 16 sprites in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52227"></span>
+<div class="comments">
+<div class="paragraph">
+A sprite needs to be redrawn if it is in the area now, or if it was there before.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_FindOverlaps_Loop</td>
+<td class="address-2"><span id="52227"></span>52227</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the sprite counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52228"></span>52228</td>
+<td class="instruction">LD A,(IX+14)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a> if this sprite has already been dealt with.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52231"></span>52231</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52232"></span>52232</td>
+<td class="instruction">JP NZ,<a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52235"></span>
+<div class="comments">
+<div class="paragraph">
+See if the sprite overlaps the area where it is now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52235"></span>52235</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52283">Draw_Sprites_TestPreviousOverlap</a> if there is no sprite here now.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52238"></span>52238</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52239"></span>52239</td>
+<td class="instruction">JR Z,<a href="51929.html#52283">Draw_Sprites_TestPreviousOverlap</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52241"></span>52241</td>
+<td class="instruction">LD HL,44903</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44903.html">SpriteArea</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52244"></span>52244</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="5">Work out the right edge of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52247"></span>52247</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52249"></span>52249</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52251"></span>52251</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52253"></span>52253</td>
+<td class="instruction">ADD A,(IX+2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52256"></span>52256</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51929.html#52283">Draw_Sprites_TestPreviousOverlap</a> if all of it is to the left of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52257"></span>52257</td>
+<td class="instruction">JR C,<a href="51929.html#52283">Draw_Sprites_TestPreviousOverlap</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52259"></span>52259</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="51929.html#52283">Draw_Sprites_TestPreviousOverlap</a> if all of it is to the right of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52260"></span>52260</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52261"></span>52261</td>
+<td class="instruction">CP (IX+2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52264"></span>52264</td>
+<td class="instruction">JR C,<a href="51929.html#52283">Draw_Sprites_TestPreviousOverlap</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52266"></span>52266</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Jump to <a href="51929.html#52283">Draw_Sprites_TestPreviousOverlap</a> if all of it is above the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52267"></span>52267</td>
+<td class="instruction">LD A,(IX+3)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52270"></span>52270</td>
+<td class="instruction">ADD A,(IX+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52273"></span>52273</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52274"></span>52274</td>
+<td class="instruction">JR C,<a href="51929.html#52283">Draw_Sprites_TestPreviousOverlap</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52276"></span>52276</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="51929.html#52336">Draw_Sprites_AddSprite</a> if none of it is below the area, as they overlap.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52277"></span>52277</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52278"></span>52278</td>
+<td class="instruction">CP (IX+3)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52281"></span>52281</td>
+<td class="instruction">JR NC,<a href="51929.html#52336">Draw_Sprites_AddSprite</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52283"></span>
+<div class="comments">
+<div class="paragraph">
+See if the sprite overlapped the area where it was before.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_TestPreviousOverlap</td>
+<td class="address-2"><span id="52283"></span>52283</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a> if there wasn't a sprite here before.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52286"></span>52286</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52287"></span>52287</td>
+<td class="instruction">JP Z,<a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52290"></span>52290</td>
+<td class="instruction">LD HL,44903</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44903.html">SpriteArea</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52293"></span>52293</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="5">Work out the previous right edge of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52296"></span>52296</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52298"></span>52298</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52300"></span>52300</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52302"></span>52302</td>
+<td class="instruction">ADD A,(IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52305"></span>52305</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a> if all of it was to the left of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52306"></span>52306</td>
+<td class="instruction">JP C,<a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52309"></span>52309</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a> if all of it was to the right of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52310"></span>52310</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52311"></span>52311</td>
+<td class="instruction">CP (IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52314"></span>52314</td>
+<td class="instruction">JP C,<a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52317"></span>52317</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Jump to <a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a> if all of it was above the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52318"></span>52318</td>
+<td class="instruction">LD A,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52321"></span>52321</td>
+<td class="instruction">ADD A,(IX+9)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52324"></span>52324</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52325"></span>52325</td>
+<td class="instruction">JP C,<a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52328"></span>52328</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a> if all of it was below the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52329"></span>52329</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52330"></span>52330</td>
+<td class="instruction">CP (IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52333"></span>52333</td>
+<td class="instruction">JP C,<a href="51929.html#52537">Draw_Sprites_FindOverlaps_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52336"></span>
+<div class="comments">
+<div class="paragraph">
+This sprite overlaps, so add it to the area.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_AddSprite</td>
+<td class="address-2"><span id="52336"></span>52336</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="2">Mark this sprite as being part of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52338"></span>52338</td>
+<td class="instruction">LD (IX+14),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52341"></span>52341</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="44901.html">SpriteAreaChangedFlag</a>, so that all of the sprites are checked again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52343"></span>52343</td>
+<td class="instruction">LD (44901),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52346"></span>52346</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52366">Draw_Sprites_AddSprite_TestRemoved</a> if it was already on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52349"></span>52349</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52350"></span>52350</td>
+<td class="instruction">JR NZ,<a href="51929.html#52366">Draw_Sprites_AddSprite_TestRemoved</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52352"></span>52352</td>
+<td class="instruction">LD E,(IX+2)</td>
+<td class="comment-1" rowspan="4">Fetch the position, width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52355"></span>52355</td>
+<td class="instruction">LD D,(IX+3)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52358"></span>52358</td>
+<td class="instruction">LD B,(IX+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52361"></span>52361</td>
+<td class="instruction">LD C,(IX+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52364"></span>52364</td>
+<td class="instruction">JR <a href="51929.html#52384">Draw_Sprites_AddSprite_OnePosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51929.html#52384">Draw_Sprites_AddSprite_OnePosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52366"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite was on the screen before.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_AddSprite_TestRemoved</td>
+<td class="address-2"><span id="52366"></span>52366</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52433">Draw_Sprites_AddSprite_BothPositions</a> if it is still there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52369"></span>52369</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52370"></span>52370</td>
+<td class="instruction">JR NZ,<a href="51929.html#52433">Draw_Sprites_AddSprite_BothPositions</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52372"></span>52372</td>
+<td class="instruction">LD E,(IX+4)</td>
+<td class="comment-1" rowspan="4">Fetch the previous position, width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52375"></span>52375</td>
+<td class="instruction">LD D,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52378"></span>52378</td>
+<td class="instruction">LD B,(IX+7)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52381"></span>52381</td>
+<td class="instruction">LD C,(IX+9)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52384"></span>
+<div class="comments">
+<div class="paragraph">
+Only one of the positions is needed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_AddSprite_OnePosition</td>
+<td class="address-2"><span id="52384"></span>52384</td>
+<td class="instruction">LD L,E</td>
+<td class="comment-1" rowspan="6">Call <a href="53033.html">Sort_Pair</a> and use the lower of the two left edges for the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52385"></span>52385</td>
+<td class="instruction">LD A,(44903)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52388"></span>52388</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52389"></span>52389</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52392"></span>52392</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52393"></span>52393</td>
+<td class="instruction">LD (44903),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52396"></span>52396</td>
+<td class="instruction">SLA B</td>
+<td class="comment-1" rowspan="6">Work out the right edge of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52398"></span>52398</td>
+<td class="instruction">SLA B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52400"></span>52400</td>
+<td class="instruction">SLA B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52402"></span>52402</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52403"></span>52403</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52404"></span>52404</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52405"></span>52405</td>
+<td class="instruction">LD A,(44904)</td>
+<td class="comment-1" rowspan="5">Call <a href="53033.html">Sort_Pair</a> and use the higher of the two right edges for the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52408"></span>52408</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52409"></span>52409</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52412"></span>52412</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52413"></span>52413</td>
+<td class="instruction">LD (44904),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52416"></span>52416</td>
+<td class="instruction">LD A,(44905)</td>
+<td class="comment-1" rowspan="6">Call <a href="53033.html">Sort_Pair</a> and use the lower of the two top edges for the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52419"></span>52419</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52420"></span>52420</td>
+<td class="instruction">LD H,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52421"></span>52421</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52424"></span>52424</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52425"></span>52425</td>
+<td class="instruction">LD (44905),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52428"></span>52428</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Work out the bottom edge of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52429"></span>52429</td>
+<td class="instruction">ADD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52430"></span>52430</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52431"></span>52431</td>
+<td class="instruction">JR <a href="51929.html#52526">Draw_Sprites_AddSprite_SetBottom</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51929.html#52526">Draw_Sprites_AddSprite_SetBottom</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52433"></span>
+<div class="comments">
+<div class="paragraph">
+Cover both of the positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_AddSprite_BothPositions</td>
+<td class="address-2"><span id="52433"></span>52433</td>
+<td class="instruction">LD L,(IX+2)</td>
+<td class="comment-1" rowspan="2">Fetch the current and previous left edges.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52436"></span>52436</td>
+<td class="instruction">LD H,(IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52439"></span>52439</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash them on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52440"></span>52440</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+<td class="comment-1" rowspan="6">Call <a href="53033.html">Sort_Pair</a> twice, and use the lowest of the three left edges for the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52443"></span>52443</td>
+<td class="instruction">LD A,(44903)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52446"></span>52446</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52447"></span>52447</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52450"></span>52450</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52451"></span>52451</td>
+<td class="instruction">LD (44903),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52454"></span>52454</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the left edges from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52455"></span>52455</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="6">Add the current width in pixels to get the current right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52458"></span>52458</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52460"></span>52460</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52462"></span>52462</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52464"></span>52464</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52465"></span>52465</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52466"></span>52466</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="6">Add the previous width in pixels to get the previous right edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52469"></span>52469</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52471"></span>52471</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52473"></span>52473</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52475"></span>52475</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52476"></span>52476</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52477"></span>52477</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+<td class="comment-1" rowspan="6">Call <a href="53033.html">Sort_Pair</a> twice, and use the highest of the three right edges for the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52480"></span>52480</td>
+<td class="instruction">LD A,(44904)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52483"></span>52483</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52484"></span>52484</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52487"></span>52487</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52488"></span>52488</td>
+<td class="instruction">LD (44904),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52491"></span>52491</td>
+<td class="instruction">LD L,(IX+3)</td>
+<td class="comment-1" rowspan="2">Fetch the current and previous top edges.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52494"></span>52494</td>
+<td class="instruction">LD H,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52497"></span>52497</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash them on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52498"></span>52498</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+<td class="comment-1" rowspan="6">Call <a href="53033.html">Sort_Pair</a> twice, and use the lowest of the three top edges for the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52501"></span>52501</td>
+<td class="instruction">LD A,(44905)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52504"></span>52504</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52505"></span>52505</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52508"></span>52508</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52509"></span>52509</td>
+<td class="instruction">LD (44905),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52512"></span>52512</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the top edges from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52513"></span>52513</td>
+<td class="instruction">LD A,(IX+8)</td>
+<td class="comment-1" rowspan="3">Add the current height to get the current bottom edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52516"></span>52516</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52517"></span>52517</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52518"></span>52518</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="3">Add the previous height to get the previous bottom edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52521"></span>52521</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52522"></span>52522</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52523"></span>52523</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53033.html">Sort_Pair</a> for the higher one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52526"></span>
+<div class="comments">
+<div class="paragraph">
+All of the different cases join up here, with the bottom edge of the sprite still to add.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_AddSprite_SetBottom</td>
+<td class="address-2"><span id="52526"></span>52526</td>
+<td class="instruction">LD A,(44906)</td>
+<td class="comment-1" rowspan="5">Call <a href="53033.html">Sort_Pair</a> and use the higher bottom edge for the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52529"></span>52529</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52530"></span>52530</td>
+<td class="instruction">CALL <a href="53033.html">Sort_Pair</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52533"></span>52533</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52534"></span>52534</td>
+<td class="instruction">LD (44906),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52537"></span>
+<div class="comments">
+<div class="paragraph">
+This sprite has been added, or it doesn't overlap.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_FindOverlaps_Next</td>
+<td class="address-2"><span id="52537"></span>52537</td>
+<td class="instruction">LD DE,16</td>
+<td class="comment-1" rowspan="2">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52540"></span>52540</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52542"></span>52542</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the sprite counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52543"></span>52543</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Decrease the sprite counter by one and loop back to <a href="51929.html#52227">Draw_Sprites_FindOverlaps_Loop</a> until all of them are checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52544"></span>52544</td>
+<td class="instruction">JP NZ,<a href="51929.html#52227">Draw_Sprites_FindOverlaps_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52547"></span>52547</td>
+<td class="instruction">LD A,(44901)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52216">Draw_Sprites_FindOverlaps</a> if any sprites were added.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52550"></span>52550</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52551"></span>52551</td>
+<td class="instruction">JP Z,<a href="51929.html#52216">Draw_Sprites_FindOverlaps</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52554"></span>
+<div class="comments">
+<div class="paragraph">
+See if anything in the area needs to be redrawn, starting from the sprite at the back. Any which haven't changed, and have nothing changing behind them, can be left as they are.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52554"></span>52554</td>
+<td class="instruction">LD IX,23974</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at the last sprite in <a href="23734.html">Table_SpritePositions</a> with a counter of 16 sprites in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52558"></span>52558</td>
+<td class="instruction">LD B,16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52560"></span>
+<div class="comments">
+<div class="paragraph">
+As soon as one change is found, everything in front of it has to be redrawn as well.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_TestChanged_Loop</td>
+<td class="address-2"><span id="52560"></span>52560</td>
+<td class="instruction">LD A,(IX+14)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52596">Draw_Sprites_TestChanged_Next</a> if this sprite isn't part of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52563"></span>52563</td>
+<td class="instruction">CP 64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52565"></span>52565</td>
+<td class="instruction">JR NZ,<a href="51929.html#52596">Draw_Sprites_TestChanged_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52567"></span>52567</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52606">Draw_Sprites_CopyArea</a> if the sprite ID has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52570"></span>52570</td>
+<td class="instruction">CP (IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52573"></span>52573</td>
+<td class="instruction">JR NZ,<a href="51929.html#52606">Draw_Sprites_CopyArea</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52575"></span>52575</td>
+<td class="instruction">LD A,(IX+2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52606">Draw_Sprites_CopyArea</a> if the horizontal position has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52578"></span>52578</td>
+<td class="instruction">CP (IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52581"></span>52581</td>
+<td class="instruction">JR NZ,<a href="51929.html#52606">Draw_Sprites_CopyArea</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52583"></span>52583</td>
+<td class="instruction">LD A,(IX+3)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52606">Draw_Sprites_CopyArea</a> if the vertical position has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52586"></span>52586</td>
+<td class="instruction">CP (IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52589"></span>52589</td>
+<td class="instruction">JR NZ,<a href="51929.html#52606">Draw_Sprites_CopyArea</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52591"></span>52591</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="2">Mark this sprite as finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52593"></span>52593</td>
+<td class="instruction">LD (IX+14),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52596"></span>
+<div class="comments">
+<div class="paragraph">
+This one doesn't need to be redrawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_TestChanged_Next</td>
+<td class="address-2"><span id="52596"></span>52596</td>
+<td class="instruction">LD DE,65520</td>
+<td class="comment-1" rowspan="2">Move back to the previous sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52599"></span>52599</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52601"></span>52601</td>
+<td class="instruction">DJNZ <a href="51929.html#52560">Draw_Sprites_TestChanged_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sprite counter by one and loop back to <a href="51929.html#52560">Draw_Sprites_TestChanged_Loop</a> until all of them are checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52603"></span>52603</td>
+<td class="instruction">JP <a href="51929.html#51982">Draw_Sprites_FindSprite</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51929.html#51982">Draw_Sprites_FindSprite</a>, as nothing in this area has changed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52606"></span>
+<div class="comments">
+<div class="paragraph">
+Copy this area of the screen to the workspace.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_CopyArea</td>
+<td class="address-2"><span id="52606"></span>52606</td>
+<td class="instruction">LD A,(44905)</td>
+<td class="comment-1" rowspan="6">Point <span class="register">IY</span> at the top row of the area in <a href="44384.html">Table_PixelRowAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52609"></span>52609</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52610"></span>52610</td>
+<td class="instruction">LD IY,44384</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52614"></span>52614</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52616"></span>52616</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52618"></span>52618</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52620"></span>52620</td>
+<td class="instruction">LD A,(44903)</td>
+<td class="comment-1" rowspan="4">Divide the left edge of the area by eight, to get the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52623"></span>52623</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52625"></span>52625</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52627"></span>52627</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52629"></span>52629</td>
+<td class="instruction">ADD A,(IY+0)</td>
+<td class="comment-1" rowspan="5">Add this to the address of the row, to point <span class="register">HL</span> at the top left of the area on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52632"></span>52632</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52633"></span>52633</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52635"></span>52635</td>
+<td class="instruction">ADC A,(IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52638"></span>52638</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52639"></span>52639</td>
+<td class="instruction">LD DE,(44899)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the workspace, using *<a href="44899.html">SpriteWorkspacePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52643"></span>52643</td>
+<td class="instruction">LD A,(44905)</td>
+<td class="comment-1" rowspan="5">Work out the height of the area in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52646"></span>52646</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52647"></span>52647</td>
+<td class="instruction">LD A,(44906)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52650"></span>52650</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52651"></span>52651</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52652"></span>52652</td>
+<td class="instruction">LD A,(44903)</td>
+<td class="comment-1" rowspan="5">Divide the left edge of the area by eight, and store the column in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52655"></span>52655</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52657"></span>52657</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52659"></span>52659</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52661"></span>52661</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52662"></span>52662</td>
+<td class="instruction">LD A,(44904)</td>
+<td class="comment-1" rowspan="4">Divide the right edge by eight, to get its column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52665"></span>52665</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52667"></span>52667</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52669"></span>52669</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52671"></span>52671</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Write the difference to *<a href="44902.html">SpriteAreaWidth</a>, as the width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52672"></span>52672</td>
+<td class="instruction">LD (44902),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52675"></span>
+<div class="comments">
+<div class="paragraph">
+The workspace has no gaps between the rows, unlike the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_CopyArea_Row_Loop</td>
+<td class="address-2"><span id="52675"></span>52675</td>
+<td class="instruction">LD A,(44902)</td>
+<td class="comment-1" rowspan="2">Copy the width to <span class="register">B</span> as a counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52678"></span>52678</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52679"></span>
+<div class="comments">
+<div class="paragraph">
+Only the bytes which are inside the area are copied.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_CopyArea_Byte_Loop</td>
+<td class="address-2"><span id="52679"></span>52679</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Copy a byte and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52680"></span>52680</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52681"></span>52681</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52682"></span>52682</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52683"></span>52683</td>
+<td class="instruction">DJNZ <a href="51929.html#52679">Draw_Sprites_CopyArea_Byte_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51929.html#52679">Draw_Sprites_CopyArea_Byte_Loop</a> until the whole row is copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52685"></span>52685</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="2">Move on to the next row in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52687"></span>52687</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52689"></span>52689</td>
+<td class="instruction">LD A,(44903)</td>
+<td class="comment-1" rowspan="4">Divide the left edge of the area by eight, to get the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52692"></span>52692</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52694"></span>52694</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52696"></span>52696</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52698"></span>52698</td>
+<td class="instruction">ADD A,(IY+0)</td>
+<td class="comment-1" rowspan="5">Add this to the address of the row, to point <span class="register">HL</span> at the start of the next row of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52701"></span>52701</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52702"></span>52702</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52704"></span>52704</td>
+<td class="instruction">ADC A,(IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52707"></span>52707</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52708"></span>52708</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and loop back to <a href="51929.html#52675">Draw_Sprites_CopyArea_Row_Loop</a> until the whole area is copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52709"></span>52709</td>
+<td class="instruction">JR NZ,<a href="51929.html#52675">Draw_Sprites_CopyArea_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52711"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the sprites from the workspace, by putting back the background from behind each one. They were drawn from the back to the front, so this has to start at the front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52711"></span>52711</td>
+<td class="instruction">LD IX,23734</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at <a href="23734.html">Table_SpritePositions</a> with a counter of 16 sprites in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52715"></span>52715</td>
+<td class="instruction">LD B,16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52717"></span>
+<div class="comments">
+<div class="paragraph">
+Only the sprites which were on the screen before have a background to put back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Restore_Loop</td>
+<td class="address-2"><span id="52717"></span>52717</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the sprite counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52718"></span>52718</td>
+<td class="instruction">LD A,(IX+14)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52809">Draw_Sprites_Restore_Next</a> if this sprite isn't part of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52721"></span>52721</td>
+<td class="instruction">CP 64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52723"></span>52723</td>
+<td class="instruction">JR NZ,<a href="51929.html#52809">Draw_Sprites_Restore_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52725"></span>52725</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52809">Draw_Sprites_Restore_Next</a> if there wasn't a sprite here before.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52728"></span>52728</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52729"></span>52729</td>
+<td class="instruction">JR Z,<a href="51929.html#52809">Draw_Sprites_Restore_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52731"></span>52731</td>
+<td class="instruction">LD A,(44905)</td>
+<td class="comment-1" rowspan="5">Work out how many rows down from the top of the area it was.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52734"></span>52734</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52735"></span>52735</td>
+<td class="instruction">LD A,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52738"></span>52738</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52739"></span>52739</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52740"></span>52740</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the workspace, with the width of the area in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52742"></span>52742</td>
+<td class="instruction">LD HL,(44899)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52745"></span>52745</td>
+<td class="instruction">LD A,(44902)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52748"></span>52748</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52749"></span>52749</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52756">Draw_Sprites_Restore_FindColumn</a> if it was on the top row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52750"></span>52750</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52751"></span>52751</td>
+<td class="instruction">JR Z,<a href="51929.html#52756">Draw_Sprites_Restore_FindColumn</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52753"></span>
+<div class="comments">
+<div class="paragraph">
+The rows are found by counting down, as the width of the workspace changes each time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Restore_FindRow_Loop</td>
+<td class="address-2"><span id="52753"></span>52753</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move down a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52754"></span>52754</td>
+<td class="instruction">DJNZ <a href="51929.html#52753">Draw_Sprites_Restore_FindRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51929.html#52753">Draw_Sprites_Restore_FindRow_Loop</a> until the right row is found.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52756"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> is now at the start of the correct row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Restore_FindColumn</td>
+<td class="address-2"><span id="52756"></span>52756</td>
+<td class="instruction">LD A,(44903)</td>
+<td class="comment-1" rowspan="5">Divide the left edge of the area by eight, and store the column in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52759"></span>52759</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52761"></span>52761</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52763"></span>52763</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52765"></span>52765</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52766"></span>52766</td>
+<td class="instruction">LD A,(IX+4)</td>
+<td class="comment-1" rowspan="4">Divide the sprite's previous horizontal position by eight, to get its column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52769"></span>52769</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52771"></span>52771</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52773"></span>52773</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52775"></span>52775</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="3">Move right by the difference, to where the sprite was.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52776"></span>52776</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52777"></span>52777</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52778"></span>52778</td>
+<td class="instruction">LD E,(IX+12)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52781"></span>52781</td>
+<td class="instruction">LD D,(IX+13)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52784"></span>52784</td>
+<td class="instruction">LD C,(IX+9)</td>
+<td class="comment-1" rowspan="1">Fetch the previous height into <span class="register">C</span> as a row counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52787"></span>
+<div class="comments">
+<div class="paragraph">
+The background was saved without any gaps, so <span class="register">DE</span> just carries on from one row to the next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Restore_Row_Loop</td>
+<td class="address-2"><span id="52787"></span>52787</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the workspace pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52788"></span>52788</td>
+<td class="instruction">LD B,(IX+7)</td>
+<td class="comment-1" rowspan="1">Fetch the previous width into <span class="register">B</span> as a byte counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52791"></span>
+<div class="comments">
+<div class="paragraph">
+This also removes the sprite, as it was part of what was copied from the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Restore_Byte_Loop</td>
+<td class="address-2"><span id="52791"></span>52791</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="4">Copy a byte and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52792"></span>52792</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52793"></span>52793</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52794"></span>52794</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52795"></span>52795</td>
+<td class="instruction">DJNZ <a href="51929.html#52791">Draw_Sprites_Restore_Byte_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51929.html#52791">Draw_Sprites_Restore_Byte_Loop</a> until the whole row is copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52797"></span>52797</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the workspace pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52798"></span>52798</td>
+<td class="instruction">LD A,(44902)</td>
+<td class="comment-1" rowspan="5">Move down to the next row of the workspace.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52801"></span>52801</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52802"></span>52802</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52803"></span>52803</td>
+<td class="instruction">JR NC,<a href="51929.html#52806">Draw_Sprites_Restore_NextRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52805"></span>52805</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52806"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> is now directly below the start of the last row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Restore_NextRow</td>
+<td class="address-2"><span id="52806"></span>52806</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and loop back to <a href="51929.html#52787">Draw_Sprites_Restore_Row_Loop</a> until all of it is copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52807"></span>52807</td>
+<td class="instruction">JR NZ,<a href="51929.html#52787">Draw_Sprites_Restore_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52809"></span>
+<div class="comments">
+<div class="paragraph">
+This background has been put back, or there wasn't one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Restore_Next</td>
+<td class="address-2"><span id="52809"></span>52809</td>
+<td class="instruction">LD DE,16</td>
+<td class="comment-1" rowspan="2">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52812"></span>52812</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52814"></span>52814</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the sprite counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52815"></span>52815</td>
+<td class="instruction">DJNZ <a href="51929.html#52717">Draw_Sprites_Restore_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sprite counter by one and loop back to <a href="51929.html#52717">Draw_Sprites_Restore_Loop</a> until all of them are removed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52817"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the sprites in the workspace in their new positions, from the back to the front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52817"></span>52817</td>
+<td class="instruction">LD IX,23974</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at the last sprite in <a href="23734.html">Table_SpritePositions</a> with a counter of 16 sprites in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52821"></span>52821</td>
+<td class="instruction">LD B,16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52823"></span>
+<div class="comments">
+<div class="paragraph">
+Working from the back means that the sprites in front are drawn over the others.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Draw_Loop</td>
+<td class="address-2"><span id="52823"></span>52823</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the sprite counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52824"></span>52824</td>
+<td class="instruction">LD A,(IX+14)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52938">Draw_Sprites_Draw_Next</a> if this sprite isn't part of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52827"></span>52827</td>
+<td class="instruction">CP 64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52829"></span>52829</td>
+<td class="instruction">JP NZ,<a href="51929.html#52938">Draw_Sprites_Draw_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52832"></span>52832</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="2">Mark this sprite as finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52834"></span>52834</td>
+<td class="instruction">LD (IX+14),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52837"></span>52837</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52938">Draw_Sprites_Draw_Next</a> if there is no sprite here now.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52840"></span>52840</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52841"></span>52841</td>
+<td class="instruction">JP Z,<a href="51929.html#52938">Draw_Sprites_Draw_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52844"></span>52844</td>
+<td class="instruction">LD A,(44905)</td>
+<td class="comment-1" rowspan="5">Work out how many rows down from the top of the area it is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52847"></span>52847</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52848"></span>52848</td>
+<td class="instruction">LD A,(IX+3)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52851"></span>52851</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52852"></span>52852</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52853"></span>52853</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the workspace, with the width of the area in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52855"></span>52855</td>
+<td class="instruction">LD HL,(44899)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52858"></span>52858</td>
+<td class="instruction">LD A,(44902)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52861"></span>52861</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52862"></span>52862</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51929.html#52869">Draw_Sprites_Draw_FindColumn</a> if it is on the top row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52863"></span>52863</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52864"></span>52864</td>
+<td class="instruction">JR Z,<a href="51929.html#52869">Draw_Sprites_Draw_FindColumn</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52866"></span>
+<div class="comments">
+<div class="paragraph">
+The rows are found by counting down, as the width of the workspace changes each time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Draw_FindRow_Loop</td>
+<td class="address-2"><span id="52866"></span>52866</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move down a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52867"></span>52867</td>
+<td class="instruction">DJNZ <a href="51929.html#52866">Draw_Sprites_Draw_FindRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51929.html#52866">Draw_Sprites_Draw_FindRow_Loop</a> until the right row is found.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52869"></span>
+<div class="comments">
+<div class="paragraph">
+Dividing by eight means that a sprite can only be drawn at the start of a column, even though the positions are in pixels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Draw_FindColumn</td>
+<td class="address-2"><span id="52869"></span>52869</td>
+<td class="instruction">LD A,(44903)</td>
+<td class="comment-1" rowspan="5">Divide the left edge of the area by eight, and store the column in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52872"></span>52872</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52874"></span>52874</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52876"></span>52876</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52878"></span>52878</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52879"></span>52879</td>
+<td class="instruction">LD A,(IX+2)</td>
+<td class="comment-1" rowspan="4">Divide the sprite's horizontal position by eight, to get its column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52882"></span>52882</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52884"></span>52884</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52886"></span>52886</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52888"></span>52888</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="3">Move right by the difference, to where the sprite goes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52889"></span>52889</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52890"></span>52890</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52891"></span>52891</td>
+<td class="instruction">LD E,(IX+12)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IY</span> at the space for the saved background (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52894"></span>52894</td>
+<td class="instruction">LD D,(IX+13)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52897"></span>52897</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52898"></span>52898</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52900"></span>52900</td>
+<td class="instruction">LD E,(IX+10)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52903"></span>52903</td>
+<td class="instruction">LD D,(IX+11)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52906"></span>52906</td>
+<td class="instruction">LD C,(IX+8)</td>
+<td class="comment-1" rowspan="1">Fetch the height into <span class="register">C</span> as a row counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52909"></span>
+<div class="comments">
+<div class="paragraph">
+Each row is drawn from the left, and the background is saved as it goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Draw_Row_Loop</td>
+<td class="address-2"><span id="52909"></span>52909</td>
+<td class="instruction">LD B,(IX+6)</td>
+<td class="comment-1" rowspan="1">Fetch the width into <span class="register">B</span> as a byte counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52912"></span>52912</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the workspace pointer on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52913"></span>
+<div class="comments">
+<div class="paragraph">
+The background needs to be kept, so that the sprite can be removed the next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Draw_Byte_Loop</td>
+<td class="address-2"><span id="52913"></span>52913</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Save the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52914"></span>52914</td>
+<td class="instruction">LD (IY+0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52917"></span>52917</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Merge the graphics into the workspace.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52918"></span>52918</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52919"></span>52919</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52920"></span>52920</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="3">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52921"></span>52921</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52922"></span>52922</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52924"></span>52924</td>
+<td class="instruction">DJNZ <a href="51929.html#52913">Draw_Sprites_Draw_Byte_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51929.html#52913">Draw_Sprites_Draw_Byte_Loop</a> until the whole row is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52926"></span>52926</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the workspace pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52927"></span>52927</td>
+<td class="instruction">LD A,(44902)</td>
+<td class="comment-1" rowspan="5">Move down to the next row of the workspace.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52930"></span>52930</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52931"></span>52931</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52932"></span>52932</td>
+<td class="instruction">JR NC,<a href="51929.html#52935">Draw_Sprites_Draw_NextRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52934"></span>52934</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52935"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> is now directly below the start of the last row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Draw_NextRow</td>
+<td class="address-2"><span id="52935"></span>52935</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and loop back to <a href="51929.html#52909">Draw_Sprites_Draw_Row_Loop</a> until the whole sprite is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52936"></span>52936</td>
+<td class="instruction">JR NZ,<a href="51929.html#52909">Draw_Sprites_Draw_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52938"></span>
+<div class="comments">
+<div class="paragraph">
+This sprite has been drawn, or it isn't needed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_Draw_Next</td>
+<td class="address-2"><span id="52938"></span>52938</td>
+<td class="instruction">LD DE,65520</td>
+<td class="comment-1" rowspan="2">Move back to the previous sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52941"></span>52941</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52943"></span>52943</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the sprite counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52944"></span>52944</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Decrease the sprite counter by one and loop back to <a href="51929.html#52823">Draw_Sprites_Draw_Loop</a> until all of them are drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52945"></span>52945</td>
+<td class="instruction">JP NZ,<a href="51929.html#52823">Draw_Sprites_Draw_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52948"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the finished area back to the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52948"></span>52948</td>
+<td class="instruction">LD A,(44905)</td>
+<td class="comment-1" rowspan="6">Point <span class="register">IY</span> at the top row of the area in <a href="44384.html">Table_PixelRowAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52951"></span>52951</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52952"></span>52952</td>
+<td class="instruction">LD IY,44384</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52956"></span>52956</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52958"></span>52958</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52960"></span>52960</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52962"></span>52962</td>
+<td class="instruction">LD A,(44903)</td>
+<td class="comment-1" rowspan="4">Divide the left edge of the area by eight, to get the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52965"></span>52965</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52967"></span>52967</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52969"></span>52969</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52971"></span>52971</td>
+<td class="instruction">ADD A,(IY+0)</td>
+<td class="comment-1" rowspan="5">Add this to the address of the row, to point <span class="register">HL</span> at the top left of the area on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52974"></span>52974</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52975"></span>52975</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52977"></span>52977</td>
+<td class="instruction">ADC A,(IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52980"></span>52980</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52981"></span>52981</td>
+<td class="instruction">LD DE,(44899)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the workspace, using *<a href="44899.html">SpriteWorkspacePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52985"></span>52985</td>
+<td class="instruction">LD A,(44905)</td>
+<td class="comment-1" rowspan="5">Work out the height of the area in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52988"></span>52988</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52989"></span>52989</td>
+<td class="instruction">LD A,(44906)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52992"></span>52992</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52993"></span>52993</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52994"></span>
+<div class="comments">
+<div class="paragraph">
+Everything in the area is finished, so this is the only time that the screen is changed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_ShowArea_Row_Loop</td>
+<td class="address-2"><span id="52994"></span>52994</td>
+<td class="instruction">LD A,(44902)</td>
+<td class="comment-1" rowspan="2">Copy the width to <span class="register">B</span> as a counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52997"></span>52997</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52998"></span>
+<div class="comments">
+<div class="paragraph">
+Only the bytes which are inside the area are copied.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprites_ShowArea_Byte_Loop</td>
+<td class="address-2"><span id="52998"></span>52998</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="4">Copy a byte and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52999"></span>52999</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53000"></span>53000</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53001"></span>53001</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53002"></span>53002</td>
+<td class="instruction">DJNZ <a href="51929.html#52998">Draw_Sprites_ShowArea_Byte_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="51929.html#52998">Draw_Sprites_ShowArea_Byte_Loop</a> until the whole row is copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53004"></span>53004</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="2">Move on to the next row in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53006"></span>53006</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53008"></span>53008</td>
+<td class="instruction">LD A,(44903)</td>
+<td class="comment-1" rowspan="4">Divide the left edge of the area by eight, to get the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53011"></span>53011</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53013"></span>53013</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53015"></span>53015</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53017"></span>53017</td>
+<td class="instruction">ADD A,(IY+0)</td>
+<td class="comment-1" rowspan="5">Add this to the address of the row, to point <span class="register">HL</span> at the start of the next row of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53020"></span>53020</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53021"></span>53021</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53023"></span>53023</td>
+<td class="instruction">ADC A,(IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53026"></span>53026</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53027"></span>53027</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and loop back to <a href="51929.html#52994">Draw_Sprites_ShowArea_Row_Loop</a> until the whole area is copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53028"></span>53028</td>
+<td class="instruction">JR NZ,<a href="51929.html#52994">Draw_Sprites_ShowArea_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53030"></span>53030</td>
+<td class="instruction">JP <a href="51929.html#51982">Draw_Sprites_FindSprite</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51929.html#51982">Draw_Sprites_FindSprite</a> to look for another sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/59087.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/dec/asm/46115.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51927.html">51927</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51929">Map</a></td>
+<td class="next">
+Next: <a href="53033.html">53033</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/CAD9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

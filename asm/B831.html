@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at B831</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at B831. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at B831" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at B831. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B831.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B831.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at B831",
+"name": "Yie Ar Kung Fu 2: Routine at B831",
+"description": "Yie Ar Kung Fu 2: Routine at B831. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B831.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B831"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B831.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B825.html">B825</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b831">Map</a></td>
+<td class="next">
+Next: <a href="B83B.html">B83B</a>
+</td>
+</tr>
+</table>
+<div class="description">B831: Opponent: Start Low Weapon</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Starts the low weapon attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_StartWeapon_Low</td>
+<td class="address-2"><span id="b831"></span>B831</td>
+<td class="instruction">LD HL,$C125</td>
+<td class="comment-1" rowspan="2">Call <a href="B80A.html">Test_Weapon_Ready</a> with <span class="register">HL</span> pointing at <a href="C11E.html#c125">C125</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b834"></span>B834</td>
+<td class="instruction">CALL <a href="B80A.html">Test_Weapon_Ready</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b837"></span>B837</td>
+<td class="instruction">LD B,$33</td>
+<td class="comment-1" rowspan="2">Use the <a href="BCD9.html">low weapon</a> frame for the attack pose, with the weapon at a height of 97.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b839"></span>B839</td>
+<td class="instruction">LD C,$97</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="B83B.html">Start_Weapon</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B825.html">B825</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b831">Map</a></td>
+<td class="next">
+Next: <a href="B83B.html">B83B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/47153.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

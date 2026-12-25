@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 47537</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 47537. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 47537" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 47537. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47537.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47537.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 47537",
+"name": "Yie Ar Kung Fu 2: Routine at 47537",
+"description": "Yie Ar Kung Fu 2: Routine at 47537. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47537.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 47537"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47537.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47536.html">47536</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47537">Map</a></td>
+<td class="next">
+Next: <a href="47577.html">47577</a>
+</td>
+</tr>
+</table>
+<div class="description">47537: Handler: Weapon</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="56107.html">New_Game</a>.
+</div>
+<div class="paragraph">
+Moves the weapon of the current opponent every other time that it is called. Yen-Pei doesn't use this.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Weapon</td>
+<td class="address-2"><span id="47537"></span>47537</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="3">Return if this is the very first stage, as the pigtail isn't moved from here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47540"></span>47540</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47541"></span>47541</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47542"></span>47542</td>
+<td class="instruction">LD A,(46381)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="46378.html#46381">WeaponStatus_InUse</a> is not set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47545"></span>47545</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47546"></span>47546</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47547"></span>47547</td>
+<td class="instruction">LD HL,46380</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="46378.html#46380">WeaponStatus_Timer</a> by one, and return if it isn't 0 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47550"></span>47550</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47551"></span>47551</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47552"></span>47552</td>
+<td class="instruction">LD (HL),2</td>
+<td class="comment-1" rowspan="1">Reset the timer to 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47554"></span>47554</td>
+<td class="instruction">LD HL,46394</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="46394.html">JumpTable_MoveWeapon</a> and <span class="register">DE</span> at <a href="46378.html#46386">WeaponStatus_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47557"></span>47557</td>
+<td class="instruction">LD DE,46386</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47560"></span>
+<div class="comments">
+<div class="paragraph">
+Find the weapon which is in use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Weapon_Loop</td>
+<td class="address-2"><span id="47560"></span>47560</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="47537.html#47569">Handler_Weapon_Found</a> if the flag for this weapon is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47561"></span>47561</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47562"></span>47562</td>
+<td class="instruction">JR NZ,<a href="47537.html#47569">Handler_Weapon_Found</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47564"></span>47564</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="3">Move on to the next flag and the next routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47565"></span>47565</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47566"></span>47566</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47567"></span>47567</td>
+<td class="instruction">JR <a href="47537.html#47560">Handler_Weapon_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="47537.html#47560">Handler_Weapon_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47569"></span>
+<div class="comments">
+<div class="paragraph">
+This is either the weapon or the terminator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Weapon_Found</td>
+<td class="address-2"><span id="47569"></span>47569</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="2">Return if this is the terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47571"></span>47571</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47572"></span>47572</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="5">Fetch the address of the routine and jump to it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47573"></span>47573</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47574"></span>47574</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47575"></span>47575</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47576"></span>47576</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47536.html">47536</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47537">Map</a></td>
+<td class="next">
+Next: <a href="47577.html">47577</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/B9B1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

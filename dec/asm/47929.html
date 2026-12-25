@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 47929</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 47929. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 47929" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 47929. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47929.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47929.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 47929",
+"name": "Yie Ar Kung Fu 2: Routine at 47929",
+"description": "Yie Ar Kung Fu 2: Routine at 47929. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47929.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 47929"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47929.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47928.html">47928</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47929">Map</a></td>
+<td class="next">
+Next: <a href="48072.html">48072</a>
+</td>
+</tr>
+</table>
+<div class="description">47929: Move Bomb</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the bomb and checks if it has hit the player. It is thrown in an arc, then explodes where it lands.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb</td>
+<td class="address-2"><span id="47929"></span>47929</td>
+<td class="instruction">CALL <a href="48151.html">Update_Attack_Pose</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48151.html">Update_Attack_Pose</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47932"></span>47932</td>
+<td class="instruction">CALL <a href="48250.html">Test_Weapon_Hits_Player</a></td>
+<td class="comment-1" rowspan="2">Call <a href="48250.html">Test_Weapon_Hits_Player</a> and jump to <a href="47929.html#47943">Move_Bomb_TestLanded</a> if the bomb has missed the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47935"></span>47935</td>
+<td class="instruction">JR NC,<a href="47929.html#47943">Move_Bomb_TestLanded</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47937"></span>47937</td>
+<td class="instruction">CALL <a href="50298.html">Hit_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="50298.html">Hit_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47940"></span>47940</td>
+<td class="instruction">JP <a href="47929.html#48020">Move_Bomb_Release</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47929.html#48020">Move_Bomb_Release</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47943"></span>
+<div class="comments">
+<div class="paragraph">
+The bomb is either still in the air or exploding.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_TestLanded</td>
+<td class="address-2"><span id="47943"></span>47943</td>
+<td class="instruction">LD A,(47928)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="47929.html#48030">Move_Bomb_Explode</a> if *<a href="47928.html">BombLandedFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47946"></span>47946</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47947"></span>47947</td>
+<td class="instruction">JP NZ,<a href="47929.html#48030">Move_Bomb_Explode</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47950"></span>47950</td>
+<td class="instruction">LD A,(23817)</td>
+<td class="comment-1" rowspan="2">Fetch the vertical position of the bomb.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47953"></span>47953</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47954"></span>47954</td>
+<td class="instruction">LD HL,47458</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="47458.html">BombRiseCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47957"></span>47957</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="47929.html#47966">Move_Bomb_Down</a> if the bomb has finished going up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47958"></span>47958</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47959"></span>47959</td>
+<td class="instruction">JR Z,<a href="47929.html#47966">Move_Bomb_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47961"></span>47961</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="2">Decrease the counter by two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47962"></span>47962</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47963"></span>47963</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1">Move up by one pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47964"></span>47964</td>
+<td class="instruction">JR <a href="47929.html#47987">Move_Bomb_Sideways</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47929.html#47987">Move_Bomb_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47966"></span>
+<div class="comments">
+<div class="paragraph">
+Use the other counter to come down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_Down</td>
+<td class="address-2"><span id="47966"></span>47966</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="47929.html#47976">Move_Bomb_Drop</a> if *<a href="47459.html">BombFallCounter</a> is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47967"></span>47967</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47968"></span>47968</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47969"></span>47969</td>
+<td class="instruction">JR Z,<a href="47929.html#47976">Move_Bomb_Drop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47971"></span>47971</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Move down by one pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47972"></span>47972</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="2">Decrease the counter by two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47973"></span>47973</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47974"></span>47974</td>
+<td class="instruction">JR <a href="47929.html#47987">Move_Bomb_Sideways</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47929.html#47987">Move_Bomb_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47976"></span>
+<div class="comments">
+<div class="paragraph">
+It is over the right place now, so drop straight down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_Drop</td>
+<td class="address-2"><span id="47976"></span>47976</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="4">Move down by 4 pixels, and jump to <a href="47929.html#48030">Move_Bomb_Explode</a> if the bomb has reached the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47977"></span>47977</td>
+<td class="instruction">ADD A,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47979"></span>47979</td>
+<td class="instruction">CP 157</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47981"></span>47981</td>
+<td class="instruction">JR NC,<a href="47929.html#48030">Move_Bomb_Explode</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47983"></span>47983</td>
+<td class="instruction">LD (23817),A</td>
+<td class="comment-1" rowspan="1">Write the new vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47986"></span>47986</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47987"></span>
+<div class="comments">
+<div class="paragraph">
+Move sideways while it is still being thrown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_Sideways</td>
+<td class="address-2"><span id="47987"></span>47987</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the new vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47988"></span>47988</td>
+<td class="instruction">LD (23817),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47991"></span>47991</td>
+<td class="instruction">LD HL,23816</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the horizontal position of the bomb.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47994"></span>47994</td>
+<td class="instruction">LD A,(47256)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="47929.html#48006">Move_Bomb_Left</a> if *<a href="47256.html">WeaponDirection</a> is left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47997"></span>47997</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47998"></span>47998</td>
+<td class="instruction">JR Z,<a href="47929.html#48006">Move_Bomb_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48000"></span>48000</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="4">Move right by 4 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48001"></span>48001</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48002"></span>48002</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48003"></span>48003</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48004"></span>48004</td>
+<td class="instruction">JR <a href="47929.html#48010">Move_Bomb_TestEdges</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47929.html#48010">Move_Bomb_TestEdges</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48006"></span>
+<div class="comments">
+<div class="paragraph">
+The bomb is moving left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_Left</td>
+<td class="address-2"><span id="48006"></span>48006</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="4">Move left by 4 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48007"></span>48007</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48008"></span>48008</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48009"></span>48009</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48010"></span>
+<div class="comments">
+<div class="paragraph">
+The bomb has moved, so make sure that it is still on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_TestEdges</td>
+<td class="address-2"><span id="48010"></span>48010</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="47929.html#48020">Move_Bomb_Release</a> if the bomb is at either side of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48011"></span>48011</td>
+<td class="instruction">CP 230</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48013"></span>48013</td>
+<td class="instruction">JR NC,<a href="47929.html#48020">Move_Bomb_Release</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48015"></span>48015</td>
+<td class="instruction">CP 10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48017"></span>48017</td>
+<td class="instruction">JR C,<a href="47929.html#48020">Move_Bomb_Release</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48019"></span>48019</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48020"></span>
+<div class="comments">
+<div class="paragraph">
+The bomb is finished with.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_Release</td>
+<td class="address-2"><span id="48020"></span>48020</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="47928.html">BombLandedFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48021"></span>48021</td>
+<td class="instruction">LD (47928),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48024"></span>48024</td>
+<td class="instruction">LD HL,46391</td>
+<td class="comment-1" rowspan="2">Jump to <a href="48133.html">Release_Weapon</a> with <span class="register">HL</span> pointing at <a href="46378.html#46391">46391</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48027"></span>48027</td>
+<td class="instruction">JP <a href="48133.html">Release_Weapon</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48030"></span>
+<div class="comments">
+<div class="paragraph">
+Show the explosion, which moves from side to side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_Explode</td>
+<td class="address-2"><span id="48030"></span>48030</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="47928.html">BombLandedFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48032"></span>48032</td>
+<td class="instruction">LD (47928),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48035"></span>48035</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="2">Change the weapon to <a href="35583.html">Graphics_Explosion</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48037"></span>48037</td>
+<td class="instruction">LD (23814),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48040"></span>48040</td>
+<td class="instruction">LD A,(48073)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="48073.html">ExplosionWobbleFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48043"></span>48043</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48045"></span>48045</td>
+<td class="instruction">LD (48073),A</td>
+<td class="comment-1" rowspan="1">Write it back to *<a href="48073.html">ExplosionWobbleFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48048"></span>48048</td>
+<td class="instruction">LD A,(23816)</td>
+<td class="comment-1" rowspan="2">Fetch the horizontal position, and jump to <a href="47929.html#48057">Move_Bomb_Explode_Left</a> if the flag is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48051"></span>48051</td>
+<td class="instruction">JR NZ,<a href="47929.html#48057">Move_Bomb_Explode_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48053"></span>48053</td>
+<td class="instruction">ADD A,8</td>
+<td class="comment-1" rowspan="1">Move right by 8 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48055"></span>48055</td>
+<td class="instruction">JR <a href="47929.html#48059">Move_Bomb_Explode_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47929.html#48059">Move_Bomb_Explode_SetPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48057"></span>
+<div class="comments">
+<div class="paragraph">
+Go the other way this time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_Explode_Left</td>
+<td class="address-2"><span id="48057"></span>48057</td>
+<td class="instruction">SUB 8</td>
+<td class="comment-1" rowspan="1">Move left by 8 pixels.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48059"></span>
+<div class="comments">
+<div class="paragraph">
+The explosion keeps swapping between the same two places, so that it seems to shake.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Bomb_Explode_SetPosition</td>
+<td class="address-2"><span id="48059"></span>48059</td>
+<td class="instruction">LD (23816),A</td>
+<td class="comment-1" rowspan="1">Write the new horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48062"></span>48062</td>
+<td class="instruction">CALL <a href="48240.html">Limit_Weapon_Animation</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48240.html">Limit_Weapon_Animation</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48065"></span>48065</td>
+<td class="instruction">LD HL,48072</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="48072.html">ExplosionTimer</a> by one, and jump to <a href="47929.html#48020">Move_Bomb_Release</a> when it gets to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48068"></span>48068</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48069"></span>48069</td>
+<td class="instruction">JR Z,<a href="47929.html#48020">Move_Bomb_Release</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48071"></span>48071</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47928.html">47928</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47929">Map</a></td>
+<td class="next">
+Next: <a href="48072.html">48072</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/BB39.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

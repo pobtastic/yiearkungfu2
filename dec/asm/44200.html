@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 44200</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 44200. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 44200" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 44200. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44200.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44200.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 44200",
+"name": "Yie Ar Kung Fu 2: Routine at 44200",
+"description": "Yie Ar Kung Fu 2: Routine at 44200. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44200.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 44200"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44200.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44140.html">44140</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44200">Map</a></td>
+<td class="next">
+Next: <a href="44230.html">44230</a>
+</td>
+</tr>
+</table>
+<div class="description">44200: Controller Menu Entry</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="65319.html">GameEntryPoint</a>.
+</div>
+<div class="paragraph">
+Sets the hi-score to zero, then shows the controller menu and starts the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Controller_Menu</td>
+<td class="address-2"><span id="44200"></span>44200</td>
+<td class="instruction">LD (44893),SP</td>
+<td class="comment-1" rowspan="1">Write the stack pointer to *<a href="44893.html">StackPointerBackup</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44204"></span>44204</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Set the border to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44205"></span>44205</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44207"></span>44207</td>
+<td class="instruction">LD (53576),A</td>
+<td class="comment-1" rowspan="2">Write 0 to both bytes of *<a href="53576.html">HiScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44210"></span>44210</td>
+<td class="instruction">LD (53577),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44213"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="54208.html">Handler_Game_Keys</a>.
+</div>
+<div class="paragraph">
+This is also where the game comes back to when the player quits to the menu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Controller_Menu_Restart</td>
+<td class="address-2"><span id="44213"></span>44213</td>
+<td class="instruction">LD HL,65535</td>
+<td class="comment-1" rowspan="2">Point the stack pointer at 65535.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44216"></span>44216</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44217"></span>44217</td>
+<td class="instruction">LD DE,56331</td>
+<td class="comment-1" rowspan="2">Write <a href="56331.html">Buffer_Sprites</a> to *<a href="44899.html">SpriteWorkspacePointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44220"></span>44220</td>
+<td class="instruction">LD (44899),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44224"></span>44224</td>
+<td class="instruction">CALL <a href="46278.html">Select_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46278.html">Select_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44227"></span>44227</td>
+<td class="instruction">JP <a href="56107.html">New_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="56107.html">New_Game</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44140.html">44140</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44200">Map</a></td>
+<td class="next">
+Next: <a href="44230.html">44230</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/ACA8.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

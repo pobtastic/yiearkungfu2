@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at CF43</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at CF43. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at CF43" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at CF43. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CF43.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CF43.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at CF43",
+"name": "Yie Ar Kung Fu 2: Routine at CF43",
+"description": "Yie Ar Kung Fu 2: Routine at CF43. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CF43.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CF43"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CF43.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CF2F.html">CF2F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cf43">Map</a></td>
+<td class="next">
+Next: <a href="CF7B.html">CF7B</a>
+</td>
+</tr>
+</table>
+<div class="description">CF43: Set Up Sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="BEC1.html">Set_Up_Fight</a> and <a href="D512.html">Set_Up_Section</a>.
+</div>
+<div class="paragraph">
+Reserves enough space to save the background behind a sprite.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Sprite ID</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Position in the sprite table</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the free space</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the next free space</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Sprite</td>
+<td class="address-2"><span id="cf43"></span>CF43</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the sprite ID and position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf44"></span>CF44</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="2">Set a counter of 10 in <span class="register">B</span>, which is the length of each entry in the sprite table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf46"></span>CF46</td>
+<td class="instruction">SUB A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cf47"></span>
+<div class="comments">
+<div class="paragraph">
+The offset is worked out by adding, as there is no multiply instruction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Sprite_Position_Loop</td>
+<td class="address-2"><span id="cf47"></span>CF47</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the position in the sprite table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf48"></span>CF48</td>
+<td class="instruction">DJNZ <a href="CF43.html#cf47">Set_Up_Sprite_Position_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="CF43.html#cf47">Set_Up_Sprite_Position_Loop</a> until the offset is found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf4a"></span>CF4A</td>
+<td class="instruction">JR NC,<a href="CF43.html#cf4d">Set_Up_Sprite_SetID</a></td>
+<td class="comment-1" rowspan="2">Add any carry to the high byte of the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf4c"></span>CF4C</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cf4d"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">B</span> has the high byte of the offset, which is 00 from the end of the loop unless there was a carry.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Sprite_SetID</td>
+<td class="address-2"><span id="cf4d"></span>CF4D</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at this entry in <a href="5CB6.html">Table_SpritePositions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf4e"></span>CF4E</td>
+<td class="instruction">LD IX,$5CB6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf52"></span>CF52</td>
+<td class="instruction">ADD IX,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf54"></span>CF54</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the sprite ID and position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf55"></span>CF55</td>
+<td class="instruction">LD (IX+$00),B</td>
+<td class="comment-1" rowspan="1">Write the sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf58"></span>CF58</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at this sprite in <a href="AEE1.html">Table_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf59"></span>CF59</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf5b"></span>CF5B</td>
+<td class="instruction">SLA C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf5d"></span>CF5D</td>
+<td class="instruction">LD HL,$AEE1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf60"></span>CF60</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf61"></span>CF61</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of its graphics into <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf62"></span>CF62</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf63"></span>CF63</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf64"></span>CF64</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf65"></span>CF65</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the width into <span class="register">B</span>, and move on to the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf66"></span>CF66</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf67"></span>CF67</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Start the total from 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf68"></span>CF68</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cf69"></span>
+<div class="comments">
+<div class="paragraph">
+The space has to hold every byte of the sprite, so this multiplies the width by the height.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Sprite_Size_Loop</td>
+<td class="address-2"><span id="cf69"></span>CF69</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="3">Add the height, with any carry going into <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf6a"></span>CF6A</td>
+<td class="instruction">JR NC,<a href="CF43.html#cf6d">Set_Up_Sprite_Size_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf6c"></span>CF6C</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cf6d"></span>
+<div class="comments">
+<div class="paragraph">
+The total is kept in <span class="register">C</span> and <span class="register">A</span>, as it can be more than FF.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Sprite_Size_Next</td>
+<td class="address-2"><span id="cf6d"></span>CF6D</td>
+<td class="instruction">DJNZ <a href="CF43.html#cf69">Set_Up_Sprite_Size_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the width by one and loop back to <a href="CF43.html#cf69">Set_Up_Sprite_Size_Loop</a> until the size in bytes is found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf6f"></span>CF6F</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="2">Move the size to <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf70"></span>CF70</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf71"></span>CF71</td>
+<td class="instruction">LD (IX+$0C),E</td>
+<td class="comment-1" rowspan="2">Write the pointer to the space for the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf74"></span>CF74</td>
+<td class="instruction">LD (IX+$0D),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf77"></span>CF77</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="3">Move <span class="register">DE</span> past the end of this space.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf78"></span>CF78</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf79"></span>CF79</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf7a"></span>CF7A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CF2F.html">CF2F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cf43">Map</a></td>
+<td class="next">
+Next: <a href="CF7B.html">CF7B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/53059.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at AD60</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at AD60. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at AD60" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at AD60. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/AD60.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/AD60.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at AD60",
+"name": "Yie Ar Kung Fu 2: Data at AD60",
+"description": "Yie Ar Kung Fu 2: Data at AD60. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/AD60.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at AD60"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/AD60.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AD30.html">AD30</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ad60">Map</a></td>
+<td class="next">
+Next: <a href="AEE0.html">AEE0</a>
+</td>
+</tr>
+</table>
+<div class="description">AD60: Table: Pixel Row Addresses</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The screen address of each of the C0 pixel rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_PixelRowAddresses</td>
+<td class="address-1"><span id="ad60"></span>AD60</td>
+<td class="instruction">DEFW <a href="4000.html">Loading</a>,$4100,$4200,$4300,$4400,$4500,$4600,$4700</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad70"></span>AD70</td>
+<td class="instruction">DEFW <a href="4000.html#4020">$4020</a>,$4120,$4220,$4320,$4420,$4520,$4620,$4720</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad80"></span>AD80</td>
+<td class="instruction">DEFW <a href="4000.html#4040">$4040</a>,$4140,$4240,$4340,$4440,$4540,$4640,$4740</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad90"></span>AD90</td>
+<td class="instruction">DEFW <a href="4000.html#4060">$4060</a>,$4160,$4260,$4360,$4460,$4560,$4660,$4760</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ada0"></span>ADA0</td>
+<td class="instruction">DEFW <a href="4000.html#4080">$4080</a>,$4180,$4280,$4380,$4480,$4580,$4680,$4780</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adb0"></span>ADB0</td>
+<td class="instruction">DEFW <a href="4000.html#40a0">$40A0</a>,$41A0,$42A0,$43A0,$44A0,$45A0,$46A0,$47A0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="adc0"></span>
+<div class="comments">
+<div class="paragraph">
+This is pixel row 30, where the backdrops start.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_PixelRowAddresses_Backdrop</td>
+<td class="address-1"><span id="adc0"></span>ADC0</td>
+<td class="instruction">DEFW <a href="4000.html#40c0">$40C0</a>,$41C0,$42C0,$43C0,$44C0,$45C0,$46C0,$47C0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="add0"></span>ADD0</td>
+<td class="instruction">DEFW <a href="4000.html#40e0">$40E0</a>,$41E0,$42E0,$43E0,$44E0,$45E0,$46E0,$47E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ade0"></span>ADE0</td>
+<td class="instruction">DEFW <a href="4000.html#4800">$4800</a>,$4900,$4A00,$4B00,$4C00,$4D00,$4E00,$4F00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adf0"></span>ADF0</td>
+<td class="instruction">DEFW <a href="4000.html#4820">$4820</a>,$4920,$4A20,$4B20,$4C20,$4D20,$4E20,$4F20</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae00"></span>AE00</td>
+<td class="instruction">DEFW <a href="4000.html#4840">$4840</a>,$4940,$4A40,$4B40,$4C40,$4D40,$4E40,$4F40</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae10"></span>AE10</td>
+<td class="instruction">DEFW <a href="4000.html#4860">$4860</a>,$4960,$4A60,$4B60,$4C60,$4D60,$4E60,$4F60</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae20"></span>AE20</td>
+<td class="instruction">DEFW <a href="4000.html#4880">$4880</a>,$4980,$4A80,$4B80,$4C80,$4D80,$4E80,$4F80</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae30"></span>AE30</td>
+<td class="instruction">DEFW <a href="4000.html#48a0">$48A0</a>,$49A0,$4AA0,$4BA0,$4CA0,$4DA0,$4EA0,$4FA0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae40"></span>AE40</td>
+<td class="instruction">DEFW <a href="4000.html#48c0">$48C0</a>,$49C0,$4AC0,$4BC0,$4CC0,$4DC0,$4EC0,$4FC0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae50"></span>AE50</td>
+<td class="instruction">DEFW <a href="4000.html#48e0">$48E0</a>,$49E0,$4AE0,$4BE0,$4CE0,$4DE0,$4EE0,$4FE0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae60"></span>AE60</td>
+<td class="instruction">DEFW <a href="4000.html#5000">$5000</a>,$5100,$5200,$5300,$5400,$5500,$5600,$5700</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae70"></span>AE70</td>
+<td class="instruction">DEFW <a href="4000.html#5020">$5020</a>,$5120,$5220,$5320,$5420,$5520,$5620,$5720</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae80"></span>AE80</td>
+<td class="instruction">DEFW <a href="4000.html#5040">$5040</a>,$5140,$5240,$5340,$5440,$5540,$5640,$5740</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae90"></span>AE90</td>
+<td class="instruction">DEFW <a href="4000.html#5060">$5060</a>,$5160,$5260,$5360,$5460,$5560,$5660,$5760</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aea0"></span>AEA0</td>
+<td class="instruction">DEFW <a href="4000.html#5080">$5080</a>,$5180,$5280,$5380,$5480,$5580,$5680,$5780</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="aeb0"></span>
+<div class="comments">
+<div class="paragraph">
+This is pixel row A8, where the ground starts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_PixelRowAddresses_Ground</td>
+<td class="address-1"><span id="aeb0"></span>AEB0</td>
+<td class="instruction">DEFW <a href="4000.html#50a0">$50A0</a>,$51A0,$52A0,$53A0,$54A0,$55A0,$56A0,$57A0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aec0"></span>AEC0</td>
+<td class="instruction">DEFW <a href="4000.html#50c0">$50C0</a>,$51C0,$52C0,$53C0,$54C0,$55C0,$56C0,$57C0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="aed0"></span>AED0</td>
+<td class="instruction">DEFW <a href="4000.html#50e0">$50E0</a>,$51E0,$52E0,$53E0,$54E0,$55E0,$56E0,$57E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AD30.html">AD30</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ad60">Map</a></td>
+<td class="next">
+Next: <a href="AEE0.html">AEE0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/44384.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

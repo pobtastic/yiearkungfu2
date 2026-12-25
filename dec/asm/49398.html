@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 49398</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 49398. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 49398" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 49398. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49398.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49398.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 49398",
+"name": "Yie Ar Kung Fu 2: Routine at 49398",
+"description": "Yie Ar Kung Fu 2: Routine at 49398. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49398.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 49398"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49398.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49394.html">49394</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49398">Map</a></td>
+<td class="next">
+Next: <a href="49438.html">49438</a>
+</td>
+</tr>
+</table>
+<div class="description">49398: Add Perfect Bonus</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="49260.html">Hit_Opponent</a>.
+</div>
+<div class="paragraph">
+Adds 5,000 points for finishing a fight without losing any energy.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if there is no bonus</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_Perfect_Bonus</td>
+<td class="address-2"><span id="49398"></span>49398</td>
+<td class="instruction">LD A,(53115)</td>
+<td class="comment-1" rowspan="4">Return with the carry flag set if *<a href="53115.html">PlayerEnergy</a> is not full.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49401"></span>49401</td>
+<td class="instruction">CP 88</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49403"></span>49403</td>
+<td class="instruction">SCF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49404"></span>49404</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49405"></span>
+<div class="comments">
+<div class="paragraph">
+The energy bar goes down smoothly, but nothing is added for it here as the bonus is always the same.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_Perfect_Bonus_Energy_Loop</td>
+<td class="address-2"><span id="49405"></span>49405</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="53115.html">PlayerEnergy</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49406"></span>49406</td>
+<td class="instruction">LD (53115),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49409"></span>49409</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the energy on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49410"></span>49410</td>
+<td class="instruction">CALL <a href="53126.html">Draw_Energy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53126.html">Draw_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49413"></span>49413</td>
+<td class="instruction">CALL <a href="56063.html">Wait_For_Frame</a></td>
+<td class="comment-1" rowspan="2">Call <a href="56063.html">Wait_For_Frame</a> twice.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49416"></span>49416</td>
+<td class="instruction">CALL <a href="56063.html">Wait_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49419"></span>49419</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the energy from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49420"></span>49420</td>
+<td class="instruction">JR NZ,<a href="49398.html#49405">Add_Perfect_Bonus_Energy_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="49398.html#49405">Add_Perfect_Bonus_Energy_Loop</a> until it has all gone.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49422"></span>
+<div class="comments">
+<div class="paragraph">
+Now add the points.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49422"></span>49422</td>
+<td class="instruction">LD B,50</td>
+<td class="comment-1" rowspan="1">Set a counter of 50.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49424"></span>
+<div class="comments">
+<div class="paragraph">
+The points are added a bit at a time, so that the score can be seen going up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_Perfect_Bonus_Points_Loop</td>
+<td class="address-2"><span id="49424"></span>49424</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="1">Set the points to add to 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49426"></span>49426</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49427"></span>49427</td>
+<td class="instruction">CALL <a href="53357.html">Add_Points</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53357.html">Add_Points</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49430"></span>49430</td>
+<td class="instruction">CALL <a href="56063.html">Wait_For_Frame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56063.html">Wait_For_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49433"></span>49433</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49434"></span>49434</td>
+<td class="instruction">DJNZ <a href="49398.html#49424">Add_Perfect_Bonus_Points_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="49398.html#49424">Add_Perfect_Bonus_Points_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49436"></span>49436</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Reset the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49437"></span>49437</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49394.html">49394</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49398">Map</a></td>
+<td class="next">
+Next: <a href="49438.html">49438</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/C0F6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

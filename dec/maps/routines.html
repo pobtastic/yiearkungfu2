@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routines</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routines. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routines" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routines. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/maps/routines.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/maps/routines.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routines",
+"name": "Yie Ar Kung Fu 2: Routines",
+"description": "Yie Ar Kung Fu 2: Routines. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/maps/routines.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routines"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/maps/routines.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="RoutinesMap">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-c"><span id="44200"></span><a href="../asm/44200.html">44200</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/44200.html">Controller Menu Entry</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="44230"></span><a href="../asm/44230.html">44230</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/44230.html">Clear Screen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="44918"></span><a href="../asm/44918.html">44918</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/44918.html">Initialise Bowl</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="44947"></span><a href="../asm/44947.html">44947</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/44947.html">Handler: Bowl</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="45126"></span><a href="../asm/45126.html">45126</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/45126.html">Draw Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="45448"></span><a href="../asm/45448.html">45448</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/45448.html">Print Lives</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="45527"></span><a href="../asm/45527.html">45527</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/45527.html">Start Two-Player Game</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="45571"></span><a href="../asm/45571.html">45571</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/45571.html">End Fight</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="45734"></span><a href="../asm/45734.html">45734</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/45734.html">Choose Opponent Move</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="45946"></span><a href="../asm/45946.html">45946</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/45946.html">Opponent Wait</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="45975"></span><a href="../asm/45975.html">45975</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/45975.html">Knock Player Back</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="45992"></span><a href="../asm/45992.html">45992</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/45992.html">Make Click</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="46251"></span><a href="../asm/46251.html">46251</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/46251.html">Print Menu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="46278"></span><a href="../asm/46278.html">46278</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/46278.html">Select Controls</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="46308"></span><a href="../asm/46308.html">46308</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/46308.html">Select Players</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="46370"></span><a href="../asm/46370.html">46370</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/46370.html">Pause</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="46408"></span><a href="../asm/46408.html">46408</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/46408.html">Initialise Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="46639"></span><a href="../asm/46639.html">46639</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/46639.html">Update Pigtail</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="46961"></span><a href="../asm/46961.html">46961</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/46961.html">Attack With Pigtail</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47083"></span><a href="../asm/47083.html">47083</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47083.html">Start Pigtail Attack</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47114"></span><a href="../asm/47114.html">47114</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47114.html">Test Weapon Ready</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47129"></span><a href="../asm/47129.html">47129</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47129.html">Opponent: Start High Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47141"></span><a href="../asm/47141.html">47141</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47141.html">Opponent: Start Middle Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47153"></span><a href="../asm/47153.html">47153</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47153.html">Opponent: Start Low Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47163"></span><a href="../asm/47163.html">47163</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47163.html">Start Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47258"></span><a href="../asm/47258.html">47258</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47258.html">Start Fan</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47292"></span><a href="../asm/47292.html">47292</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47292.html">Start Breath</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47326"></span><a href="../asm/47326.html">47326</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47326.html">Start Mask</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47352"></span><a href="../asm/47352.html">47352</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47352.html">Start Boomerang</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47381"></span><a href="../asm/47381.html">47381</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47381.html">Start Knife</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47408"></span><a href="../asm/47408.html">47408</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47408.html">Start Bomb</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47460"></span><a href="../asm/47460.html">47460</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47460.html">Start Lightning</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47537"></span><a href="../asm/47537.html">47537</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47537.html">Handler: Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47579"></span><a href="../asm/47579.html">47579</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47579.html">Move Fan</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47665"></span><a href="../asm/47665.html">47665</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47665.html">Move Breath</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47707"></span><a href="../asm/47707.html">47707</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47707.html">Move Mask</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47830"></span><a href="../asm/47830.html">47830</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47830.html">Move Boomerang</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47905"></span><a href="../asm/47905.html">47905</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47905.html">Move Knife</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="47929"></span><a href="../asm/47929.html">47929</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/47929.html">Move Bomb</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48074"></span><a href="../asm/48074.html">48074</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48074.html">Move Lightning</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48130"></span><a href="../asm/48130.html">48130</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48130.html">End Lightning</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48133"></span><a href="../asm/48133.html">48133</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48133.html">Release Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48151"></span><a href="../asm/48151.html">48151</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48151.html">Update Attack Pose</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48205"></span><a href="../asm/48205.html">48205</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48205.html">Move Weapon Sideways</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48240"></span><a href="../asm/48240.html">48240</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48240.html">Limit Weapon Animation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48250"></span><a href="../asm/48250.html">48250</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48250.html">Test Weapon Hits Player</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48784"></span><a href="../asm/48784.html">48784</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48784.html">Set Opponent Controls</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48833"></span><a href="../asm/48833.html">48833</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48833.html">Set Up Fight</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48948"></span><a href="../asm/48948.html">48948</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48948.html">Face Opponent Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="48997"></span><a href="../asm/48997.html">48997</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/48997.html">Face Opponent Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49007"></span><a href="../asm/49007.html">49007</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49007.html">Test Player Hits Opponent</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49126"></span><a href="../asm/49126.html">49126</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49126.html">Shake Opponent Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49193"></span><a href="../asm/49193.html">49193</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49193.html">Shake Opponent Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49260"></span><a href="../asm/49260.html">49260</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49260.html">Hit Opponent</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49394"></span><a href="../asm/49394.html">49394</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49394.html">Update Victory Animation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49398"></span><a href="../asm/49398.html">49398</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49398.html">Add Perfect Bonus</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49465"></span><a href="../asm/49465.html">49465</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49465.html">Handler: Opponent</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49500"></span><a href="../asm/49500.html">49500</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49500.html">Opponent: Walk</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49572"></span><a href="../asm/49572.html">49572</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49572.html">Fetch Attack Shift</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49598"></span><a href="../asm/49598.html">49598</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49598.html">Opponent: First Attack</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49665"></span><a href="../asm/49665.html">49665</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49665.html">Opponent: Second Attack</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49729"></span><a href="../asm/49729.html">49729</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49729.html">Opponent: Third Attack</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49792"></span><a href="../asm/49792.html">49792</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49792.html">Opponent: Crouch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="49812"></span><a href="../asm/49812.html">49812</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/49812.html">Opponent: Choose Move</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50198"></span><a href="../asm/50198.html">50198</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50198.html">Limit Opponent Speed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50216"></span><a href="../asm/50216.html">50216</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50216.html">Test Opponent Hits Player</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50298"></span><a href="../asm/50298.html">50298</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50298.html">Hit Player</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50476"></span><a href="../asm/50476.html">50476</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50476.html">Read Second Player Keys</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50533"></span><a href="../asm/50533.html">50533</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50533.html">Reduce Player Energy</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50572"></span><a href="../asm/50572.html">50572</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50572.html">Stop Opponent Attacks</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50615"></span><a href="../asm/50615.html">50615</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50615.html">Initialise Small Enemies</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50636"></span><a href="../asm/50636.html">50636</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50636.html">Handler: Small Enemies</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50937"></span><a href="../asm/50937.html">50937</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50937.html">Animate Small Enemy</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="50974"></span><a href="../asm/50974.html">50974</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/50974.html">Random Number</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51009"></span><a href="../asm/51009.html">51009</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51009.html">Launch Formation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51126"></span><a href="../asm/51126.html">51126</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51126.html">Test Formation Finished</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51157"></span><a href="../asm/51157.html">51157</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51157.html">Start Formation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51178"></span><a href="../asm/51178.html">51178</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51178.html">Test Player Attack</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51276"></span><a href="../asm/51276.html">51276</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51276.html">Handler: Player Attack</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51441"></span><a href="../asm/51441.html">51441</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51441.html">Reduce Opponent Energy</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51458"></span><a href="../asm/51458.html">51458</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51458.html">Test Small Enemies Hit Player</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51570"></span><a href="../asm/51570.html">51570</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51570.html">Test Small Enemy Position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51646"></span><a href="../asm/51646.html">51646</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51646.html">Add Energy Refill</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51676"></span><a href="../asm/51676.html">51676</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51676.html">Print Energy Icons</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51698"></span><a href="../asm/51698.html">51698</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51698.html">Clear Energy Icons</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51716"></span><a href="../asm/51716.html">51716</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51716.html">Cancel Player Moves</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51771"></span><a href="../asm/51771.html">51771</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51771.html">Mirror Sprite</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="51929"></span><a href="../asm/51929.html">51929</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/51929.html">Draw Sprites</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53033"></span><a href="../asm/53033.html">53033</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53033.html">Sort Pair</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53039"></span><a href="../asm/53039.html">53039</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53039.html">Remove Sprites</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53059"></span><a href="../asm/53059.html">53059</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53059.html">Set Up Sprite</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53117"></span><a href="../asm/53117.html">53117</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53117.html">Reset Energy</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53126"></span><a href="../asm/53126.html">53126</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53126.html">Draw Energy</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53303"></span><a href="../asm/53303.html">53303</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53303.html">Start Next Section</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53357"></span><a href="../asm/53357.html">53357</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53357.html">Add Points</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53449"></span><a href="../asm/53449.html">53449</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53449.html">Print Scores</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53545"></span><a href="../asm/53545.html">53545</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53545.html">Print Two Digits</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53690"></span><a href="../asm/53690.html">53690</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53690.html">Draw Stage</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53976"></span><a href="../asm/53976.html">53976</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53976.html">Print String</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54036"></span><a href="../asm/54036.html">54036</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54036.html">Draw Energy Frames</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54112"></span><a href="../asm/54112.html">54112</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54112.html">Draw Energy Frame Edge</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54147"></span><a href="../asm/54147.html">54147</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54147.html">Draw Progress</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54208"></span><a href="../asm/54208.html">54208</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54208.html">Handler: Game Keys</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54296"></span><a href="../asm/54296.html">54296</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54296.html">Control Not Pressed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54301"></span><a href="../asm/54301.html">54301</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54301.html">Control Pressed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54304"></span><a href="../asm/54304.html">54304</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54304.html">Test Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54314"></span><a href="../asm/54314.html">54314</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54314.html">Test Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54324"></span><a href="../asm/54324.html">54324</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54324.html">Test Up</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54334"></span><a href="../asm/54334.html">54334</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54334.html">Test Down</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54344"></span><a href="../asm/54344.html">54344</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54344.html">Test Fire</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54354"></span><a href="../asm/54354.html">54354</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54354.html">Read Controls</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54546"></span><a href="../asm/54546.html">54546</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54546.html">Set Up Section</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54670"></span><a href="../asm/54670.html">54670</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54670.html">Handler: Player</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54725"></span><a href="../asm/54725.html">54725</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54725.html">Face Player Left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54745"></span><a href="../asm/54745.html">54745</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54745.html">Face Player Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54766"></span><a href="../asm/54766.html">54766</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54766.html">Player: Punch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54839"></span><a href="../asm/54839.html">54839</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54839.html">Player: Crouch</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54899"></span><a href="../asm/54899.html">54899</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54899.html">Player: Low Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54990"></span><a href="../asm/54990.html">54990</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54990.html">Move Player For Frame</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55090"></span><a href="../asm/55090.html">55090</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55090.html">Player: High Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55186"></span><a href="../asm/55186.html">55186</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55186.html">Player: Walk</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55301"></span><a href="../asm/55301.html">55301</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55301.html">Player: Jump</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55472"></span><a href="../asm/55472.html">55472</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55472.html">Move Player In Jump</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55527"></span><a href="../asm/55527.html">55527</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55527.html">Start Jump Sideways</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55548"></span><a href="../asm/55548.html">55548</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55548.html">Player: Flying Kick</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55625"></span><a href="../asm/55625.html">55625</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55625.html">Animate Defeated Player</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55647"></span><a href="../asm/55647.html">55647</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55647.html">Start Player Defeated</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55709"></span><a href="../asm/55709.html">55709</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55709.html">Animate Victory</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55766"></span><a href="../asm/55766.html">55766</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55766.html">Stand Player Facing Right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55974"></span><a href="../asm/55974.html">55974</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55974.html">Set Print Position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55985"></span><a href="../asm/55985.html">55985</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55985.html">Print Character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56063"></span><a href="../asm/56063.html">56063</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56063.html">Wait For Frame</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56107"></span><a href="../asm/56107.html">56107</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56107.html">New Game</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56239"></span><a href="../asm/56239.html">56239</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56239.html">Player Defeated</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56297"></span><a href="../asm/56297.html">56297</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56297.html">Handler: Energy Refill</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="65319"></span><a href="../asm/65319.html">65319</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/65319.html">Game Entry Point</a></div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../maps/routines.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

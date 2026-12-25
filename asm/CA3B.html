@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at CA3B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at CA3B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at CA3B" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at CA3B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CA3B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CA3B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at CA3B",
+"name": "Yie Ar Kung Fu 2: Routine at CA3B",
+"description": "Yie Ar Kung Fu 2: Routine at CA3B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CA3B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CA3B"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CA3B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CA04.html">CA04</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ca3b">Map</a></td>
+<td class="next">
+Next: <a href="CAD7.html">CAD7</a>
+</td>
+</tr>
+</table>
+<div class="description">CA3B: Mirror Sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="BF34.html">Face_Opponent_Left</a>, <a href="D5C5.html">Face_Player_Left</a> and <a href="D5D9.html">Face_Player_Right</a>.
+</div>
+<div class="paragraph">
+Flips the graphics of a sprite in place, so that it faces the other way.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Sprite ID</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mirror_Sprite</td>
+<td class="address-2"><span id="ca3b"></span>CA3B</td>
+<td class="instruction">LD HL,$AEE1</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at this sprite in <a href="AEE1.html">Table_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca3e"></span>CA3E</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca40"></span>CA40</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca41"></span>CA41</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca42"></span>CA42</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca43"></span>CA43</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the address of its graphics into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca44"></span>CA44</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca45"></span>CA45</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca46"></span>CA46</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Copy the address to <span class="register">HL</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca47"></span>CA47</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca48"></span>CA48</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="5">Fetch the width into <span class="register">B</span> and the height into <span class="register">C</span>, with <span class="register">HL</span> left pointing at the first row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4a"></span>CA4A</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4b"></span>CA4B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4c"></span>CA4C</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4d"></span>CA4D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4e"></span>CA4E</td>
+<td class="instruction">LD E,B</td>
+<td class="comment-1" rowspan="2">Write the width to *<a href="CAD7.html">MirrorSpriteWidth</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4f"></span>CA4F</td>
+<td class="instruction">LD ($CAD7),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca53"></span>CA53</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IX</span> at the last byte of the first row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca54"></span>CA54</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca55"></span>CA55</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca57"></span>CA57</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca59"></span>CA59</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="1">Halve the width, for the number of pairs of bytes in each row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca5b"></span>CA5B</td>
+<td class="instruction">JR NC,<a href="CA3B.html#ca5e">Mirror_Sprite_Row_Loop</a></td>
+<td class="comment-1" rowspan="2">Set <span class="register">D</span> to 01 if the width is odd, as there is also a byte in the middle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca5d"></span>CA5D</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca5e"></span>
+<div class="comments">
+<div class="paragraph">
+Each row is flipped by swapping the bytes at each end, working in towards the middle. The bits in each byte are reversed too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mirror_Sprite_Row_Loop</td>
+<td class="address-2"><span id="ca5e"></span>CA5E</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Stash the pointers to each end of the row, and the pair and row counters on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca5f"></span>CA5F</td>
+<td class="instruction">PUSH IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca61"></span>CA61</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca62"></span>
+<div class="comments">
+<div class="paragraph">
+The bits are moved out of one end of a register and into the other end of another, which turns them around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mirror_Sprite_Pair_Loop</td>
+<td class="address-2"><span id="ca62"></span>CA62</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Copy the byte from the left to <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca63"></span>CA63</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca64"></span>CA64</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="1">Start with an empty byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca65"></span>CA65</td>
+<td class="instruction">SRL E</td>
+<td class="comment-1" rowspan="16">Move each bit out of the right of <span class="register">E</span> and into the right of <span class="register">A</span>, which puts them in the opposite order.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca67"></span>CA67</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca68"></span>CA68</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca6a"></span>CA6A</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca6b"></span>CA6B</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca6d"></span>CA6D</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca6e"></span>CA6E</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca70"></span>CA70</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca71"></span>CA71</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca73"></span>CA73</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca74"></span>CA74</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca76"></span>CA76</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca77"></span>CA77</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca79"></span>CA79</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca7a"></span>CA7A</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca7c"></span>CA7C</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca7d"></span>CA7D</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the reversed byte on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca7e"></span>CA7E</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Copy the byte from the right to <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca81"></span>CA81</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca82"></span>CA82</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="1">Start with an empty byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca83"></span>CA83</td>
+<td class="instruction">SRL E</td>
+<td class="comment-1" rowspan="16">Move each bit out of the right of <span class="register">E</span> and into the right of <span class="register">A</span>, which puts them in the opposite order.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca85"></span>CA85</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca86"></span>CA86</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca88"></span>CA88</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca89"></span>CA89</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8b"></span>CA8B</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8c"></span>CA8C</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8e"></span>CA8E</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8f"></span>CA8F</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca91"></span>CA91</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca92"></span>CA92</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca94"></span>CA94</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca95"></span>CA95</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca97"></span>CA97</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca98"></span>CA98</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca9a"></span>CA9A</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca9b"></span>CA9B</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write it to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca9c"></span>CA9C</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the byte which came from the left from the stack, and write it to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca9d"></span>CA9D</td>
+<td class="instruction">LD (IX+$00),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa0"></span>CAA0</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move both of the pointers in by one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa1"></span>CAA1</td>
+<td class="instruction">DEC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa3"></span>CAA3</td>
+<td class="instruction">DJNZ <a href="CA3B.html#ca62">Mirror_Sprite_Pair_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pair counter by one and loop back to <a href="CA3B.html#ca62">Mirror_Sprite_Pair_Loop</a> until the whole row is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa5"></span>CAA5</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CA3B.html#cac5">Mirror_Sprite_NextRow</a> if there is no byte in the middle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa6"></span>CAA6</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa7"></span>CAA7</td>
+<td class="instruction">JR Z,<a href="CA3B.html#cac5">Mirror_Sprite_NextRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa9"></span>CAA9</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Copy the byte in the middle to <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caaa"></span>CAAA</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caab"></span>CAAB</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="1">Start with an empty byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caac"></span>CAAC</td>
+<td class="instruction">SRL E</td>
+<td class="comment-1" rowspan="16">Move each bit out of the right of <span class="register">E</span> and into the right of <span class="register">A</span>, which puts them in the opposite order.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caae"></span>CAAE</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caaf"></span>CAAF</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab1"></span>CAB1</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab2"></span>CAB2</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab4"></span>CAB4</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab5"></span>CAB5</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab7"></span>CAB7</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab8"></span>CAB8</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caba"></span>CABA</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabb"></span>CABB</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabd"></span>CABD</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabe"></span>CABE</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac0"></span>CAC0</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac1"></span>CAC1</td>
+<td class="instruction">SRL E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac3"></span>CAC3</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac4"></span>CAC4</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write it back.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cac5"></span>
+<div class="comments">
+<div class="paragraph">
+Both halves have been swapped over, so move on to the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mirror_Sprite_NextRow</td>
+<td class="address-2"><span id="cac5"></span>CAC5</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Restore the pair and row counters, and the pointers to each end of the row from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac6"></span>CAC6</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac8"></span>CAC8</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac9"></span>CAC9</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the middle byte flag on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caca"></span>CACA</td>
+<td class="instruction">LD DE,($CAD7)</td>
+<td class="comment-1" rowspan="3">Move both of the pointers down to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cace"></span>CACE</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad0"></span>CAD0</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad1"></span>CAD1</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the middle byte flag from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad2"></span>CAD2</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and loop back to <a href="CA3B.html#ca5e">Mirror_Sprite_Row_Loop</a> until the whole sprite is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad3"></span>CAD3</td>
+<td class="instruction">JP NZ,<a href="CA3B.html#ca5e">Mirror_Sprite_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad6"></span>CAD6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CA04.html">CA04</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ca3b">Map</a></td>
+<td class="next">
+Next: <a href="CAD7.html">CAD7</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/51771.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

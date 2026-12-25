@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at C127</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at C127. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at C127" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at C127. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C127.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C127.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at C127",
+"name": "Yie Ar Kung Fu 2: Data at C127",
+"description": "Yie Ar Kung Fu 2: Data at C127. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C127.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at C127"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C127.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C11E.html">C11E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c127">Map</a></td>
+<td class="next">
+Next: <a href="C139.html">C139</a>
+</td>
+</tr>
+</table>
+<div class="description">C127: Jump Table: Opponent Moves</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The routine for each move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JumpTable_OpponentMoves</td>
+<td class="address-1"><span id="c127"></span>C127</td>
+<td class="instruction">DEFW <a href="C15C.html">Opponent_Walk</a></td>
+<td class="comment-1" rowspan="1"><a href="C15C.html">Opponent_Walk</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c129"></span>C129</td>
+<td class="instruction">DEFW <a href="C1BE.html">Opponent_FirstAttack</a></td>
+<td class="comment-1" rowspan="1"><a href="C1BE.html">Opponent_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c12b"></span>C12B</td>
+<td class="instruction">DEFW <a href="C201.html">Opponent_SecondAttack</a></td>
+<td class="comment-1" rowspan="1"><a href="C201.html">Opponent_SecondAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c12d"></span>C12D</td>
+<td class="instruction">DEFW <a href="C241.html">Opponent_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1"><a href="C241.html">Opponent_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c12f"></span>C12F</td>
+<td class="instruction">DEFW <a href="C280.html">Opponent_Crouch</a></td>
+<td class="comment-1" rowspan="1"><a href="C280.html">Opponent_Crouch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c131"></span>C131</td>
+<td class="instruction">DEFW <a href="B819.html">Opponent_StartWeapon_High</a></td>
+<td class="comment-1" rowspan="1"><a href="B819.html">Opponent_StartWeapon_High</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c133"></span>C133</td>
+<td class="instruction">DEFW <a href="B825.html">Opponent_StartWeapon_Middle</a></td>
+<td class="comment-1" rowspan="1"><a href="B825.html">Opponent_StartWeapon_Middle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c135"></span>C135</td>
+<td class="instruction">DEFW <a href="B831.html">Opponent_StartWeapon_Low</a></td>
+<td class="comment-1" rowspan="1"><a href="B831.html">Opponent_StartWeapon_Low</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c137"></span>C137</td>
+<td class="instruction">DEFW <a href="C294.html">Opponent_ChooseMove</a></td>
+<td class="comment-1" rowspan="1"><a href="C294.html">Opponent_ChooseMove</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C11E.html">C11E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c127">Map</a></td>
+<td class="next">
+Next: <a href="C139.html">C139</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/49447.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

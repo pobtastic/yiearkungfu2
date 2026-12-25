@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at B930</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at B930. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at B930" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at B930. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B930.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B930.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at B930",
+"name": "Yie Ar Kung Fu 2: Routine at B930",
+"description": "Yie Ar Kung Fu 2: Routine at B930. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B930.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B930"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B930.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B915.html">B915</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b930">Map</a></td>
+<td class="next">
+Next: <a href="B962.html">B962</a>
+</td>
+</tr>
+</table>
+<div class="description">B930: Start Bomb</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sets up the bomb for Han-Chen, and works out how far to throw it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Bomb</td>
+<td class="address-2"><span id="b930"></span>B930</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Set the flag for the bomb in <a href="B52A.html#b532">WeaponStatus_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b932"></span>B932</td>
+<td class="instruction">LD ($B537),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b935"></span>B935</td>
+<td class="instruction">LD A,$1B</td>
+<td class="comment-1" rowspan="2">Write <a href="8AA3.html">Graphics_Bomb</a> to *<a href="B52A.html#b52b">WeaponStatus_Sprite</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b937"></span>B937</td>
+<td class="instruction">LD ($B52B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b93a"></span>B93A</td>
+<td class="instruction">LD A,$76</td>
+<td class="comment-1" rowspan="2">Set the vertical position of the bomb to 76.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b93c"></span>B93C</td>
+<td class="instruction">LD ($5D09),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b93f"></span>
+<div class="comments">
+<div class="paragraph">
+The bomb moves 04 pixels sideways on each turn, and spends half of the turns going up and the other half coming down. The number of turns is worked out from the distance between the opponent and the player, so that it lands where the player is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b93f"></span>B93F</td>
+<td class="instruction">LD A,($5CE8)</td>
+<td class="comment-1" rowspan="2">Fetch the opponent's horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b942"></span>B942</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b943"></span>B943</td>
+<td class="instruction">LD A,($5CD8)</td>
+<td class="comment-1" rowspan="2">Fetch the player's horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b946"></span>B946</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b947"></span>B947</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="2">Work out the distance, and jump to <a href="B930.html#b94c">Start_Bomb_SetCounters</a> if it is positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b948"></span>B948</td>
+<td class="instruction">JR NC,<a href="B930.html#b94c">Start_Bomb_SetCounters</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b94a"></span>B94A</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Work it out the other way around.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b94b"></span>B94B</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b94c"></span>
+<div class="comments">
+<div class="paragraph">
+The direction doesn't matter here, only how far the bomb has to go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Bomb_SetCounters</td>
+<td class="address-2"><span id="b94c"></span>B94C</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Divide the distance by 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b94e"></span>B94E</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b950"></span>B950</td>
+<td class="instruction">AND %11111110</td>
+<td class="comment-1" rowspan="1">Make this an even number, as the counters go down by 02 each time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b952"></span>B952</td>
+<td class="instruction">LD ($B962),A</td>
+<td class="comment-1" rowspan="2">Write this to *<a href="B962.html">BombRiseCounter</a> and *<a href="B963.html">BombFallCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b955"></span>B955</td>
+<td class="instruction">LD ($B963),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b958"></span>B958</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Write 05 to *<a href="BBC8.html">ExplosionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b95a"></span>B95A</td>
+<td class="instruction">LD ($BBC8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b95d"></span>B95D</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="BB38.html">BombLandedFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b95e"></span>B95E</td>
+<td class="instruction">LD ($BB38),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b961"></span>B961</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B915.html">B915</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b930">Map</a></td>
+<td class="next">
+Next: <a href="B962.html">B962</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/47408.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Game status buffer entry at B52A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Game status buffer entry at B52A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Game status buffer entry at B52A" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Game status buffer entry at B52A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B52A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B52A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Game status buffer entry at B52A",
+"name": "Yie Ar Kung Fu 2: Game status buffer entry at B52A",
+"description": "Yie Ar Kung Fu 2: Game status buffer entry at B52A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B52A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at B52A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B52A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B522.html">B522</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b52a">Map</a></td>
+<td class="next">
+Next: <a href="B53A.html">B53A</a>
+</td>
+</tr>
+</table>
+<div class="description">B52A: Weapon Status</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The state of the opponent's weapon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus</td>
+<td class="address-1"><span id="b52a"></span>B52A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attack pose timer.</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus_Sprite</td>
+<td class="address-1"><span id="b52b"></span>B52B</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Sprite ID of the weapon.</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus_Timer</td>
+<td class="address-1"><span id="b52c"></span>B52C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Counts down until the weapon moves again.</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus_InUse</td>
+<td class="address-1"><span id="b52d"></span>B52D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Set when a weapon is in use.</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus_PigtailCanHit</td>
+<td class="address-1"><span id="b52e"></span>B52E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Set until the pigtail has hit the player.</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus_Pose</td>
+<td class="address-1"><span id="b52f"></span>B52F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Sprite ID of the attack pose.</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus_PigtailPosition</td>
+<td class="address-1"><span id="b530"></span>B530</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Horizontal position of where the pigtail joins on.</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus_PigtailStep</td>
+<td class="address-1"><span id="b531"></span>B531</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Position in the table of pigtail lengths.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b532"></span>
+<div class="comments">
+<div class="paragraph">
+There is one flag here for each opponent after Yen-Pei, set when their weapon is in use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponStatus_Flags</td>
+<td class="address-1"><span id="b532"></span>B532</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b533"></span>B533</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b534"></span>B534</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b535"></span>B535</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b536"></span>B536</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b537"></span>B537</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b538"></span>B538</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b539"></span>B539</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B522.html">B522</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b52a">Map</a></td>
+<td class="next">
+Next: <a href="B53A.html">B53A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/46378.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

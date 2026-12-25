@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 49500</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 49500. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 49500" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 49500. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49500.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49500.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 49500",
+"name": "Yie Ar Kung Fu 2: Routine at 49500",
+"description": "Yie Ar Kung Fu 2: Routine at 49500. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49500.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 49500"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49500.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49499.html">49499</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49500">Map</a></td>
+<td class="next">
+Next: <a href="49572.html">49572</a>
+</td>
+</tr>
+</table>
+<div class="description">49500: Opponent: Walk</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Walks the opponent forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Walk</td>
+<td class="address-2"><span id="49500"></span>49500</td>
+<td class="instruction">CALL <a href="50198.html">Limit_Opponent_Speed</a></td>
+<td class="comment-1" rowspan="1">Call <a href="50198.html">Limit_Opponent_Speed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49503"></span>49503</td>
+<td class="instruction">LD A,(49499)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="49500.html#49524">Opponent_Walk_Move</a> if *<a href="49499.html">OpponentWalkTimer</a> is not 0, as the step has already started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49506"></span>49506</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49507"></span>49507</td>
+<td class="instruction">JR NZ,<a href="49500.html#49524">Opponent_Walk_Move</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49509"></span>
+<div class="comments">
+<div class="paragraph">
+Swap between the two walking frames for a new step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49509"></span>49509</td>
+<td class="instruction">LD HL,23782</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the opponent's sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49512"></span>49512</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Use the <a href="48345.html">walking</a> frame if the current one is <a href="48345.html">standing</a>, or the <a href="48345.html">standing</a> frame if it is anything else.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49513"></span>49513</td>
+<td class="instruction">CP 43</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49515"></span>49515</td>
+<td class="instruction">LD A,44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49517"></span>49517</td>
+<td class="instruction">JR Z,<a href="49500.html#49521">Opponent_Walk_SetFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49519"></span>49519</td>
+<td class="instruction">LD A,43</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49521"></span>
+<div class="comments">
+<div class="paragraph">
+The two walking frames take turns, one for each step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Walk_SetFrame</td>
+<td class="address-2"><span id="49521"></span>49521</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the new frame to the opponent's sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49522"></span>49522</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Set the length of the step to 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49524"></span>
+<div class="comments">
+<div class="paragraph">
+The step is over when the timer gets to zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Walk_Move</td>
+<td class="address-2"><span id="49524"></span>49524</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="49499.html">OpponentWalkTimer</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49525"></span>49525</td>
+<td class="instruction">LD (49499),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49528"></span>49528</td>
+<td class="instruction">JR Z,<a href="49500.html#49562">Opponent_Walk_Finished</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49500.html#49562">Opponent_Walk_Finished</a> if the step is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49530"></span>49530</td>
+<td class="instruction">LD A,(49006)</td>
+<td class="comment-1" rowspan="2">Test *<a href="49006.html">OpponentDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49533"></span>49533</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49534"></span>49534</td>
+<td class="instruction">LD C,3</td>
+<td class="comment-1" rowspan="1">Set the distance to move to 3 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49536"></span>49536</td>
+<td class="instruction">LD A,(23784)</td>
+<td class="comment-1" rowspan="1">Fetch the opponent's horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49539"></span>49539</td>
+<td class="instruction">JR Z,<a href="49500.html#49549">Opponent_Walk_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49500.html#49549">Opponent_Walk_Left</a> if the opponent is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49541"></span>49541</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="3">Move right, and jump to <a href="49500.html#49555">Opponent_Walk_SetPosition</a> if this is less than 204.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49542"></span>49542</td>
+<td class="instruction">CP 204</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49544"></span>49544</td>
+<td class="instruction">JR C,<a href="49500.html#49555">Opponent_Walk_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49546"></span>49546</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1">Take the distance off again, as this is too close to the edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49547"></span>49547</td>
+<td class="instruction">JR <a href="49500.html#49555">Opponent_Walk_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49500.html#49555">Opponent_Walk_SetPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49549"></span>
+<div class="comments">
+<div class="paragraph">
+Move left instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Walk_Left</td>
+<td class="address-2"><span id="49549"></span>49549</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="3">Move left, and jump to <a href="49500.html#49555">Opponent_Walk_SetPosition</a> if this is not less than 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49550"></span>49550</td>
+<td class="instruction">CP 18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49552"></span>49552</td>
+<td class="instruction">JR NC,<a href="49500.html#49555">Opponent_Walk_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49554"></span>49554</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the distance back on, as this is too close to the edge.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49555"></span>
+<div class="comments">
+<div class="paragraph">
+The opponent has either moved, or been stopped by the edge of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Walk_SetPosition</td>
+<td class="address-2"><span id="49555"></span>49555</td>
+<td class="instruction">LD (23784),A</td>
+<td class="comment-1" rowspan="1">Write the new horizontal position of the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49558"></span>49558</td>
+<td class="instruction">CALL <a href="45992.html">Make_Click</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45992.html">Make_Click</a> for the sound of the step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49561"></span>49561</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49562"></span>
+<div class="comments">
+<div class="paragraph">
+Finish the step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Walk_Finished</td>
+<td class="address-2"><span id="49562"></span>49562</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="49438.html">OpponentMoveFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49563"></span>49563</td>
+<td class="instruction">LD (49438),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49566"></span>49566</td>
+<td class="instruction">CALL <a href="48784.html#48788">Set_Opponent_Height</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48784.html#48788">Set_Opponent_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49569"></span>49569</td>
+<td class="instruction">JP <a href="46639.html#46664">Update_Pigtail_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46639.html#46664">Update_Pigtail_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/bank7/58270.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49499.html">49499</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49500">Map</a></td>
+<td class="next">
+Next: <a href="49572.html">49572</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/C15C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

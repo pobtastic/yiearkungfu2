@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Graphics</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Graphics" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/graphics/graphics.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/graphics/graphics.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Graphics",
+"name": "Yie Ar Kung Fu 2: Graphics",
+"description": "Yie Ar Kung Fu 2: Graphics. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/graphics/graphics.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Graphics"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/graphics/graphics.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Graphics">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Graphics</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#lee-young">Lee-Young</a></li>
+<li><a href="#yen-pei">Yen-Pei</a></li>
+<li><a href="#lan-fang">Lan-Fang</a></li>
+<li><a href="#po-chin">Po-Chin</a></li>
+<li><a href="#wen-hu">Wen-Hu</a></li>
+<li><a href="#wei-chin">Wei-Chin</a></li>
+<li><a href="#mei-ling">Mei-Ling</a></li>
+<li><a href="#han-chen">Han-Chen</a></li>
+<li><a href="#li-jen">Li-Jen</a></li>
+<li><a href="#pigtail">Pigtail</a></li>
+<li><a href="#fan">Fan</a></li>
+<li><a href="#breath">Breath</a></li>
+<li><a href="#mask">Mask</a></li>
+<li><a href="#boomerang">Boomerang</a></li>
+<li><a href="#knife">Knife</a></li>
+<li><a href="#bomb">Bomb</a></li>
+<li><a href="#lightning">Lightning</a></li>
+<li><a href="#small-enemies">Small Enemies</a></li>
+<li><a href="#impacts">Impacts</a></li>
+<li><a href="#bowl">Bowl</a></li>
+<li><a href="#energy-icons">Energy Icons</a></li>
+</ul>
+<div><span id="lee-young"></span></div>
+<div class="box box-1">
+<div class="box-title">Lee-Young</div>
+<div class="paragraph">
+The player, who has nine frames at <a href="../asm/84D0.html">Graphics_LeeYoung</a>. They are mirrored in place by
+<a href="../asm/CA3B.html">Mirror_Sprite</a> when the player turns around.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-1" src="../images/udgs/lee-young-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-2" src="../images/udgs/lee-young-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-punch" src="../images/udgs/lee-young-punch.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-high-kick" src="../images/udgs/lee-young-high-kick.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-low-kick" src="../images/udgs/lee-young-low-kick.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-crouch" src="../images/udgs/lee-young-crouch.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-flying-kick" src="../images/udgs/lee-young-flying-kick.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-defeated-1" src="../images/udgs/lee-young-defeated-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-defeated-2" src="../images/udgs/lee-young-defeated-2.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="lee-young-walk" src="../images/udgs/lee-young-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="yen-pei"></span></div>
+<div class="box box-2">
+<div class="box-title">Yen-Pei</div>
+<div class="paragraph">
+The first opponent, who has eight frames at <a href="../asm/A788.html">Graphics_YenPei</a>, and one more for flying at <a href="../asm/D9E4.html">Graphics_YenPeiFlying</a>. The weapon is
+the <a href="graphics.html#pigtail">pigtail</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-1" src="../images/udgs/yen-pei-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-2" src="../images/udgs/yen-pei-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-3" src="../images/udgs/yen-pei-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-4" src="../images/udgs/yen-pei-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-5" src="../images/udgs/yen-pei-5.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-6" src="../images/udgs/yen-pei-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-7" src="../images/udgs/yen-pei-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-8" src="../images/udgs/yen-pei-8.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-flying" src="../images/udgs/yen-pei-flying.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="yen-pei-walk" src="../images/udgs/yen-pei-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="lan-fang"></span></div>
+<div class="box box-1">
+<div class="box-title">Lan-Fang</div>
+<div class="paragraph">
+The second opponent, who has seven frames at <a href="../asm/969E.html">Graphics_LanFang</a>. The weapon is
+the <a href="graphics.html#fan">fan</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="lan-fang-1" src="../images/udgs/lan-fang-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lan-fang-2" src="../images/udgs/lan-fang-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lan-fang-3" src="../images/udgs/lan-fang-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lan-fang-4" src="../images/udgs/lan-fang-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lan-fang-5" src="../images/udgs/lan-fang-5.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="lan-fang-6" src="../images/udgs/lan-fang-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lan-fang-7" src="../images/udgs/lan-fang-7.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="lan-fang-walk" src="../images/udgs/lan-fang-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="po-chin"></span></div>
+<div class="box box-2">
+<div class="box-title">Po-Chin</div>
+<div class="paragraph">
+The third opponent, who has eight frames at <a href="../asm/9DE1.html">Graphics_PoChin</a>. The weapon is
+<a href="graphics.html#breath">breath</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-1" src="../images/udgs/po-chin-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-2" src="../images/udgs/po-chin-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-3" src="../images/udgs/po-chin-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-4" src="../images/udgs/po-chin-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-5" src="../images/udgs/po-chin-5.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-6" src="../images/udgs/po-chin-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-7" src="../images/udgs/po-chin-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-8" src="../images/udgs/po-chin-8.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="po-chin-walk" src="../images/udgs/po-chin-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="wen-hu"></span></div>
+<div class="box box-1">
+<div class="box-title">Wen-Hu</div>
+<div class="paragraph">
+The fourth opponent, who has eight frames at <a href="../asm/9266.html">Graphics_WenHu</a>. The weapon is
+the <a href="graphics.html#mask">mask</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-1" src="../images/udgs/wen-hu-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-2" src="../images/udgs/wen-hu-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-3" src="../images/udgs/wen-hu-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-4" src="../images/udgs/wen-hu-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-5" src="../images/udgs/wen-hu-5.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-6" src="../images/udgs/wen-hu-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-7" src="../images/udgs/wen-hu-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-8" src="../images/udgs/wen-hu-8.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="wen-hu-walk" src="../images/udgs/wen-hu-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="wei-chin"></span></div>
+<div class="box box-2">
+<div class="box-title">Wei-Chin</div>
+<div class="paragraph">
+The fifth opponent, who has nine frames at <a href="../asm/A269.html">Graphics_WeiChin</a>. The weapon is
+the <a href="graphics.html#boomerang">boomerang</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-1" src="../images/udgs/wei-chin-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-2" src="../images/udgs/wei-chin-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-3" src="../images/udgs/wei-chin-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-4" src="../images/udgs/wei-chin-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-5" src="../images/udgs/wei-chin-5.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-6" src="../images/udgs/wei-chin-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-7" src="../images/udgs/wei-chin-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-8" src="../images/udgs/wei-chin-8.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-9" src="../images/udgs/wei-chin-9.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="wei-chin-walk" src="../images/udgs/wei-chin-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="mei-ling"></span></div>
+<div class="box box-1">
+<div class="box-title">Mei-Ling</div>
+<div class="paragraph">
+The sixth opponent, who has nine frames at <a href="../asm/99A0.html">Graphics_MeiLing</a>. The weapon is
+the <a href="graphics.html#knife">knife</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-1" src="../images/udgs/mei-ling-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-2" src="../images/udgs/mei-ling-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-3" src="../images/udgs/mei-ling-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-4" src="../images/udgs/mei-ling-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-5" src="../images/udgs/mei-ling-5.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-6" src="../images/udgs/mei-ling-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-7" src="../images/udgs/mei-ling-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-8" src="../images/udgs/mei-ling-8.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-9" src="../images/udgs/mei-ling-9.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="mei-ling-walk" src="../images/udgs/mei-ling-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="han-chen"></span></div>
+<div class="box box-2">
+<div class="box-title">Han-Chen</div>
+<div class="paragraph">
+The seventh opponent, who has eight frames at <a href="../asm/8D71.html">Graphics_HanChen</a>. The weapon is
+the <a href="graphics.html#bomb">bomb</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-1" src="../images/udgs/han-chen-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-2" src="../images/udgs/han-chen-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-3" src="../images/udgs/han-chen-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-4" src="../images/udgs/han-chen-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-5" src="../images/udgs/han-chen-5.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-6" src="../images/udgs/han-chen-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-7" src="../images/udgs/han-chen-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-8" src="../images/udgs/han-chen-8.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Walking:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="han-chen-walk" src="../images/udgs/han-chen-walk.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="li-jen"></span></div>
+<div class="box box-1">
+<div class="box-title">Li-Jen</div>
+<div class="paragraph">
+The last opponent, who has three frames at <a href="../asm/8C26.html">Graphics_LiJen</a>. The weapon is
+<a href="graphics.html#lightning">lightning</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="li-jen-1" src="../images/udgs/li-jen-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="li-jen-2" src="../images/udgs/li-jen-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="li-jen-3" src="../images/udgs/li-jen-3.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="pigtail"></span></div>
+<div class="box box-2">
+<div class="box-title">Pigtail</div>
+<div class="paragraph">
+Yen-Pei's weapon, which has a graphic for each length at <a href="../asm/B55A.html">Graphics_Pigtail</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pigtail-1" src="../images/udgs/pigtail-1.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pigtail-2" src="../images/udgs/pigtail-2.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pigtail-3" src="../images/udgs/pigtail-3.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pigtail-4" src="../images/udgs/pigtail-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pigtail-5" src="../images/udgs/pigtail-5.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pigtail-6" src="../images/udgs/pigtail-6.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pigtail-7" src="../images/udgs/pigtail-7.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="fan"></span></div>
+<div class="box box-1">
+<div class="box-title">Fan</div>
+<div class="paragraph">
+Lan-Fang's weapon at <a href="../asm/8961.html">Graphics_Fan</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-1" src="../images/udgs/fan-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-2" src="../images/udgs/fan-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-3" src="../images/udgs/fan-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-4" src="../images/udgs/fan-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-5" src="../images/udgs/fan-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-6" src="../images/udgs/fan-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-7" src="../images/udgs/fan-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="fan-8" src="../images/udgs/fan-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="breath"></span></div>
+<div class="box box-2">
+<div class="box-title">Breath</div>
+<div class="paragraph">
+Po-Chin's weapon at <a href="../asm/8A17.html">Graphics_Breath</a>. This stuns the player instead of taking energy.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="breath-1" src="../images/udgs/breath-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="breath-2" src="../images/udgs/breath-2.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="mask"></span></div>
+<div class="box box-1">
+<div class="box-title">Mask</div>
+<div class="paragraph">
+Wen-Hu's weapon at <a href="../asm/8A76.html">Graphics_Mask</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="mask" src="../images/udgs/mask.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="boomerang"></span></div>
+<div class="box box-2">
+<div class="box-title">Boomerang</div>
+<div class="paragraph">
+Wei-Chin's weapon at <a href="../asm/8A4B.html">Graphics_Boomerang</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="boomerang-1" src="../images/udgs/boomerang-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="boomerang-2" src="../images/udgs/boomerang-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="boomerang-3" src="../images/udgs/boomerang-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="boomerang-4" src="../images/udgs/boomerang-4.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="knife"></span></div>
+<div class="box box-1">
+<div class="box-title">Knife</div>
+<div class="paragraph">
+Mei-Ling's weapon at <a href="../asm/8A87.html">Graphics_Knife</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="knife-1" src="../images/udgs/knife-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="knife-2" src="../images/udgs/knife-2.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="bomb"></span></div>
+<div class="box box-2">
+<div class="box-title">Bomb</div>
+<div class="paragraph">
+Han-Chen's weapon at <a href="../asm/8AA3.html">Graphics_Bomb</a>, and the explosion at <a href="../asm/8AFF.html">Graphics_Explosion</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bomb" src="../images/udgs/bomb.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="explosion" src="../images/udgs/explosion.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="lightning"></span></div>
+<div class="box box-1">
+<div class="box-title">Lightning</div>
+<div class="paragraph">
+Li-Jen's weapon at <a href="../asm/8AB5.html">Graphics_Lightning</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="lightning-1" src="../images/udgs/lightning-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="lightning-2" src="../images/udgs/lightning-2.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="small-enemies"></span></div>
+<div class="box box-2">
+<div class="box-title">Small Enemies</div>
+<div class="paragraph">
+These appear during the walks. The graphics are at <a href="../asm/8B56.html">Graphics_SmallEnemies</a>, and the last four are
+the ones which roll along.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="small-enemy-1" src="../images/udgs/small-enemy-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="small-enemy-2" src="../images/udgs/small-enemy-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="small-enemy-3" src="../images/udgs/small-enemy-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="small-enemy-4" src="../images/udgs/small-enemy-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="small-enemy-5" src="../images/udgs/small-enemy-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="small-enemy-6" src="../images/udgs/small-enemy-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="impacts"></span></div>
+<div class="box box-1">
+<div class="box-title">Impacts</div>
+<div class="paragraph">
+Shown when a small enemy hits the player, and when the player hits a small
+enemy. The graphics are at <a href="../asm/8ACF.html">Graphics_SmallEnemyImpacts</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="impact-1" src="../images/udgs/impact-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="impact-2" src="../images/udgs/impact-2.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="bowl"></span></div>
+<div class="box box-2">
+<div class="box-title">Bowl</div>
+<div class="paragraph">
+This makes the player safe from the opponent for a while. The graphic is at
+<a href="../asm/8B1F.html">Graphics_Bowl</a>, and it is moved by <a href="../asm/AF93.html">Handler_Bowl</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bowl" src="../images/udgs/bowl.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="energy-icons"></span></div>
+<div class="box box-1">
+<div class="box-title">Energy Icons</div>
+<div class="paragraph">
+The energy refill, and the icon for each step towards earning one. These are the
+first two characters at <a href="../asm/D14A.html">Graphics_ExtraCharacters</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="energy-refill" src="../images/udgs/energy-refill.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="energy-icon" src="../images/udgs/energy-icon.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/graphics/graphics.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

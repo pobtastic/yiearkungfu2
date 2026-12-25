@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 45448</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 45448. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 45448" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 45448. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45448.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45448.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 45448",
+"name": "Yie Ar Kung Fu 2: Routine at 45448",
+"description": "Yie Ar Kung Fu 2: Routine at 45448. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45448.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 45448"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45448.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45447.html">45447</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45448">Map</a></td>
+<td class="next">
+Next: <a href="45522.html">45522</a>
+</td>
+</tr>
+</table>
+<div class="description">45448: Print Lives</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="53449.html">Print_Scores</a> and <a href="53690.html">Draw_Stage</a>.
+</div>
+<div class="paragraph">
+Prints the number of lives left. In a two-player game, this prints a marker for each round which has been won instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Lives</td>
+<td class="address-2"><span id="45448"></span>45448</td>
+<td class="instruction">LD A,(56106)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45448.html#45498">Print_Lives_OnePlayer</a> if this is a one-player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45451"></span>45451</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45452"></span>45452</td>
+<td class="instruction">JR Z,<a href="45448.html#45498">Print_Lives_OnePlayer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45454"></span>45454</td>
+<td class="instruction">LD HL,2821</td>
+<td class="comment-1" rowspan="2">Call <a href="55974.html">Set_Print_Position</a> for column 11 on row 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45457"></span>45457</td>
+<td class="instruction">CALL <a href="55974.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45460"></span>45460</td>
+<td class="instruction">LD A,(45443)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45448.html#45476">Print_Lives_RightRounds</a> if *<a href="45443.html">PlayerRoundsWon_Left</a> is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45463"></span>45463</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45464"></span>45464</td>
+<td class="instruction">JR Z,<a href="45448.html#45476">Print_Lives_RightRounds</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45466"></span>45466</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Copy the number of rounds to <span class="register">B</span> as a counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45467"></span>
+<div class="comments">
+<div class="paragraph">
+These are the rounds won by the second player, who controls the opponent on the left of the panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Lives_LeftRounds_Loop</td>
+<td class="address-2"><span id="45467"></span>45467</td>
+<td class="instruction">LD A,111</td>
+<td class="comment-1" rowspan="3">Call <a href="55985.html">Print_Character</a> to print a marker, with the counter kept on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45469"></span>45469</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45470"></span>45470</td>
+<td class="instruction">CALL <a href="55985.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45473"></span>45473</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the round counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45474"></span>45474</td>
+<td class="instruction">DJNZ <a href="45448.html#45467">Print_Lives_LeftRounds_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the round counter by one and loop back to <a href="45448.html#45467">Print_Lives_LeftRounds_Loop</a> until all of them are printed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45476"></span>
+<div class="comments">
+<div class="paragraph">
+Now do the same for the first player, on the right of the panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Lives_RightRounds</td>
+<td class="address-2"><span id="45476"></span>45476</td>
+<td class="instruction">LD HL,4357</td>
+<td class="comment-1" rowspan="2">Call <a href="55974.html">Set_Print_Position</a> for column 17 on row 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45479"></span>45479</td>
+<td class="instruction">CALL <a href="55974.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45482"></span>45482</td>
+<td class="instruction">LD A,(45442)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="45442.html">PlayerRoundsWon_Right</a> is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45485"></span>45485</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45486"></span>45486</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45487"></span>45487</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Copy the number of rounds to <span class="register">B</span> as a counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45488"></span>
+<div class="comments">
+<div class="paragraph">
+There is one marker for each round won.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Lives_RightRounds_Loop</td>
+<td class="address-2"><span id="45488"></span>45488</td>
+<td class="instruction">LD A,111</td>
+<td class="comment-1" rowspan="3">Call <a href="55985.html">Print_Character</a> to print a marker, with the counter kept on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45490"></span>45490</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45491"></span>45491</td>
+<td class="instruction">CALL <a href="55985.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45494"></span>45494</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the round counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45495"></span>45495</td>
+<td class="instruction">DJNZ <a href="45448.html#45488">Print_Lives_RightRounds_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the round counter by one and loop back to <a href="45448.html#45488">Print_Lives_RightRounds_Loop</a> until all of them are printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45497"></span>45497</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45498"></span>
+<div class="comments">
+<div class="paragraph">
+This is a one-player game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Lives_OnePlayer</td>
+<td class="address-2"><span id="45498"></span>45498</td>
+<td class="instruction">LD HL,4375</td>
+<td class="comment-1" rowspan="2">Call <a href="55974.html">Set_Print_Position</a> for column 17 on row 23.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45501"></span>45501</td>
+<td class="instruction">CALL <a href="55974.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45504"></span>45504</td>
+<td class="instruction">LD HL,45522</td>
+<td class="comment-1" rowspan="3">Call <a href="53976.html">Print_String</a> to print the 5 characters of <a href="45522.html">Messaging_Rest</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45507"></span>45507</td>
+<td class="instruction">LD B,5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45509"></span>45509</td>
+<td class="instruction">CALL <a href="53976.html">Print_String</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45512"></span>45512</td>
+<td class="instruction">LD A,(45445)</td>
+<td class="comment-1" rowspan="2">Take one from *<a href="45445.html">Lives</a>, as the life being used isn't shown.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45515"></span>45515</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45516"></span>45516</td>
+<td class="instruction">ADD A,48</td>
+<td class="comment-1" rowspan="2">Call <a href="55985.html">Print_Character</a> to print the digit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45518"></span>45518</td>
+<td class="instruction">CALL <a href="55985.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45521"></span>45521</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/47092.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45447.html">45447</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45448">Map</a></td>
+<td class="next">
+Next: <a href="45522.html">45522</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/B188.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

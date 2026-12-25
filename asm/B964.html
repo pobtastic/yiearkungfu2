@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at B964</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at B964. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at B964" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at B964. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B964.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B964.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at B964",
+"name": "Yie Ar Kung Fu 2: Routine at B964",
+"description": "Yie Ar Kung Fu 2: Routine at B964. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B964.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B964"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B964.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B963.html">B963</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b964">Map</a></td>
+<td class="next">
+Next: <a href="B9B0.html">B9B0</a>
+</td>
+</tr>
+</table>
+<div class="description">B964: Start Lightning</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sets up the lightning for Li-Jen, and aims it at the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Lightning</td>
+<td class="address-2"><span id="b964"></span>B964</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Set the flag for the lightning in <a href="B52A.html#b532">WeaponStatus_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b966"></span>B966</td>
+<td class="instruction">LD ($B538),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b969"></span>B969</td>
+<td class="instruction">LD A,$40</td>
+<td class="comment-1" rowspan="2">Set the vertical position of the lightning to 40.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b96b"></span>B96B</td>
+<td class="instruction">LD ($5D09),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b96e"></span>
+<div class="comments">
+<div class="paragraph">
+Pick which side of the screen it comes from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b96e"></span>B96E</td>
+<td class="instruction">CALL <a href="C71E.html">Random_Number</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C71E.html">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b971"></span>B971</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b973"></span>B973</td>
+<td class="instruction">JR Z,<a href="B964.html#b97b">Start_Lightning_FromLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B964.html#b97b">Start_Lightning_FromLeft</a> if this is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b975"></span>B975</td>
+<td class="instruction">LD A,$E6</td>
+<td class="comment-1" rowspan="2">Start from the right, using <a href="8AB5.html#8ac2">Graphics_Lightning_FromRight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b977"></span>B977</td>
+<td class="instruction">LD B,$1D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b979"></span>B979</td>
+<td class="instruction">JR <a href="B964.html#b97f">Start_Lightning_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B964.html#b97f">Start_Lightning_SetPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b97b"></span>
+<div class="comments">
+<div class="paragraph">
+Come from the left instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Lightning_FromLeft</td>
+<td class="address-2"><span id="b97b"></span>B97B</td>
+<td class="instruction">LD A,$0C</td>
+<td class="comment-1" rowspan="2">Start from the left, using <a href="8AB5.html">Graphics_Lightning</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b97d"></span>B97D</td>
+<td class="instruction">LD B,$1C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b97f"></span>
+<div class="comments">
+<div class="paragraph">
+Both sides of the screen are set up in the same way from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Lightning_SetPosition</td>
+<td class="address-2"><span id="b97f"></span>B97F</td>
+<td class="instruction">LD ($5D08),A</td>
+<td class="comment-1" rowspan="1">Write the horizontal position of the lightning.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b982"></span>B982</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Write the sprite ID to the weapon and to *<a href="B52A.html#b52b">WeaponStatus_Sprite</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b983"></span>B983</td>
+<td class="instruction">LD ($5D06),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b986"></span>B986</td>
+<td class="instruction">LD ($B52B),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b989"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the speed from how far away the player is, so that it comes down near them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b989"></span>B989</td>
+<td class="instruction">LD E,$00</td>
+<td class="comment-1" rowspan="1">Set the direction to right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b98b"></span>B98B</td>
+<td class="instruction">LD A,($5CD8)</td>
+<td class="comment-1" rowspan="2">Fetch the player's horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b98e"></span>B98E</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b98f"></span>B98F</td>
+<td class="instruction">LD A,($5D08)</td>
+<td class="comment-1" rowspan="2">Fetch the lightning's horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b992"></span>B992</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b993"></span>B993</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Work out the distance, and jump to <a href="B964.html#b99a">Start_Lightning_Speed</a> if the player is to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b994"></span>B994</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b995"></span>B995</td>
+<td class="instruction">JR NC,<a href="B964.html#b99a">Start_Lightning_Speed</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b997"></span>B997</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Set the direction to left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b998"></span>B998</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Work out the distance the other way around.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b999"></span>B999</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b99a"></span>
+<div class="comments">
+<div class="paragraph">
+The further away the player is, the faster the lightning has to move sideways.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Lightning_Speed</td>
+<td class="address-2"><span id="b99a"></span>B99A</td>
+<td class="instruction">LD D,$01</td>
+<td class="comment-1" rowspan="1">Start with a speed of 01.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b99c"></span>
+<div class="comments">
+<div class="paragraph">
+Every 14 pixels of distance makes the lightning one pixel faster.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Lightning_Speed_Loop</td>
+<td class="address-2"><span id="b99c"></span>B99C</td>
+<td class="instruction">SUB $14</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B964.html#b9a3">Start_Lightning_Finished</a> if there are less than 14 pixels left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b99e"></span>B99E</td>
+<td class="instruction">JR C,<a href="B964.html#b9a3">Start_Lightning_Finished</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9a0"></span>B9A0</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="1">Increase the speed by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9a1"></span>B9A1</td>
+<td class="instruction">JR <a href="B964.html#b99c">Start_Lightning_Speed_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="B964.html#b99c">Start_Lightning_Speed_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b9a3"></span>
+<div class="comments">
+<div class="paragraph">
+Store the speed and the direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Lightning_Finished</td>
+<td class="address-2"><span id="b9a3"></span>B9A3</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="2">Write the speed to *<a href="B9B0.html">LightningSpeed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9a4"></span>B9A4</td>
+<td class="instruction">LD ($B9B0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9a7"></span>B9A7</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Write the direction to *<a href="B898.html">WeaponDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9a8"></span>B9A8</td>
+<td class="instruction">LD ($B898),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9ab"></span>B9AB</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Flash the border with WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9ad"></span>B9AD</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9af"></span>B9AF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B963.html">B963</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b964">Map</a></td>
+<td class="next">
+Next: <a href="B9B0.html">B9B0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/47460.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

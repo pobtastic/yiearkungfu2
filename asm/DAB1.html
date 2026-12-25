@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at DAB1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at DAB1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at DAB1" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at DAB1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/DAB1.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/DAB1.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at DAB1",
+"name": "Yie Ar Kung Fu 2: Routine at DAB1",
+"description": "Yie Ar Kung Fu 2: Routine at DAB1. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/DAB1.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DAB1"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/DAB1.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DAB0.html">DAB0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dab1">Map</a></td>
+<td class="next">
+Next: <a href="DAFF.html">DAFF</a>
+</td>
+</tr>
+</table>
+<div class="description">DAB1: Print Character</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="B188.html">Print_Lives</a>, <a href="B4AB.html">Print_Menu</a>, <a href="C9BE.html">Add_Energy_Refill</a>, <a href="C9DC.html">Print_Energy_Icons</a>, <a href="C9F2.html">Clear_Energy_Icons</a>, <a href="D0C9.html">Print_Scores</a>, <a href="D129.html">Print_Two_Digits</a>, <a href="D1BA.html">Draw_Stage</a> and <a href="D2D8.html">Print_String</a>.
+</div>
+<div class="paragraph">
+Prints a character and moves on to the next position. Anything from D2 upwards comes from <a href="D14A.html">Graphics_ExtraCharacters</a> instead of the ROM font.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Character to print</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Character</td>
+<td class="address-2"><span id="dab1"></span>DAB1</td>
+<td class="instruction">LD HL,$3D00</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/3D00.html">CHARSET</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab4"></span>DAB4</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="DAB1.html#dabd">Print_Character_FindScreen</a> if this is an ordinary character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab6"></span>DAB6</td>
+<td class="instruction">JR Z,<a href="DAB1.html#dabd">Print_Character_FindScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dab8"></span>DAB8</td>
+<td class="instruction">LD HL,$D14A</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="D14A.html">Graphics_ExtraCharacters</a> instead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dabb"></span>DABB</td>
+<td class="instruction">SUB $D2</td>
+<td class="comment-1" rowspan="1">Take away D2, so that F2 becomes the first character.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dabd"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> is now at the right font for this character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Character_FindScreen</td>
+<td class="address-2"><span id="dabd"></span>DABD</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the character on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dabe"></span>DABE</td>
+<td class="instruction">LD A,($DAAF)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="DAAF.html">PrintColumn</a> to <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac1"></span>DAC1</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac2"></span>DAC2</td>
+<td class="instruction">LD A,($DAB0)</td>
+<td class="comment-1" rowspan="4">Fetch *<a href="DAB0.html">PrintRow</a>, and multiply it by two for the offset into the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac5"></span>DAC5</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac6"></span>DAC6</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac8"></span>DAC8</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dac9"></span>DAC9</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the font pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daca"></span>DACA</td>
+<td class="instruction">LD HL,$AD30</td>
+<td class="comment-1" rowspan="5">Fetch the screen address of this row from <a href="AD30.html">Table_CharacterRowAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dacd"></span>DACD</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dace"></span>DACE</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dacf"></span>DACF</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad0"></span>DAD0</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad1"></span>DAD1</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Add the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad2"></span>DAD2</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad3"></span>DAD3</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad4"></span>DAD4</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the font pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad5"></span>DAD5</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the character from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad6"></span>DAD6</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad7"></span>DAD7</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="3">Take away 20 for the first character in the font, and store this in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dad9"></span>DAD9</td>
+<td class="instruction">SUB $20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dadb"></span>DADB</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dadc"></span>DADC</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="6">Multiply by eight, as each character is eight bytes long.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dade"></span>DADE</td>
+<td class="instruction">RL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dae0"></span>DAE0</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dae2"></span>DAE2</td>
+<td class="instruction">RL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dae4"></span>DAE4</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dae6"></span>DAE6</td>
+<td class="instruction">RL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dae8"></span>DAE8</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add this to the start of the font.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dae9"></span>DAE9</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daea"></span>DAEA</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a counter of 08 pixel rows in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="daec"></span>
+<div class="comments">
+<div class="paragraph">
+The pixel rows of a character are 0100 bytes apart on the screen, so only <span class="register">H</span> needs to change.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Character_Loop</td>
+<td class="address-2"><span id="daec"></span>DAEC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Draw a pixel row and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daed"></span>DAED</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daee"></span>DAEE</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daef"></span>DAEF</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daf0"></span>DAF0</td>
+<td class="instruction">DJNZ <a href="DAB1.html#daec">Print_Character_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="DAB1.html#daec">Print_Character_Loop</a> until the whole character is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daf2"></span>DAF2</td>
+<td class="instruction">LD HL,$DAAF</td>
+<td class="comment-1" rowspan="2">Add one to *<a href="DAAF.html">PrintColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daf5"></span>DAF5</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daf6"></span>DAF6</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Return if this isn't past the end of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daf7"></span>DAF7</td>
+<td class="instruction">CP $20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daf9"></span>DAF9</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dafa"></span>DAFA</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Go back to column 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dafc"></span>DAFC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Add one to *<a href="DAB0.html">PrintRow</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dafd"></span>DAFD</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="dafe"></span>DAFE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/AB7F.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DAB0.html">DAB0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#dab1">Map</a></td>
+<td class="next">
+Next: <a href="DAFF.html">DAFF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/55985.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

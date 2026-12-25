@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at B4AB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at B4AB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at B4AB" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at B4AB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B4AB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B4AB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at B4AB",
+"name": "Yie Ar Kung Fu 2: Routine at B4AB",
+"description": "Yie Ar Kung Fu 2: Routine at B4AB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B4AB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B4AB"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B4AB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B46C.html">B46C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b4ab">Map</a></td>
+<td class="next">
+Next: <a href="B4C6.html">B4C6</a>
+</td>
+</tr>
+</table>
+<div class="description">B4AB: Print Menu</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="B4C6.html">Select_Controls</a> and <a href="B4E4.html">Select_Players</a>.
+</div>
+<div class="paragraph">
+Prints each line of a menu.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the byte before the first line</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Menu</td>
+<td class="address-2"><span id="b4ab"></span>B4AB</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4ac"></span>B4AC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Return if this is another terminator, as the menu is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4ad"></span>B4AD</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4af"></span>B4AF</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b0"></span>B4B0</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="4">Fetch the column and the row, and move on to the text.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b1"></span>B4B1</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b2"></span>B4B2</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b3"></span>B4B3</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b4"></span>B4B4</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the text pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b5"></span>B4B5</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="2">Call <a href="DAA6.html">Set_Print_Position</a> for this position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b6"></span>B4B6</td>
+<td class="instruction">CALL <a href="DAA6.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b4b9"></span>
+<div class="comments">
+<div class="paragraph">
+The print routine changes <span class="register">HL</span>, so the text pointer is kept on the stack between characters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Menu_Text_Loop</td>
+<td class="address-2"><span id="b4b9"></span>B4B9</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the text pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4ba"></span>B4BA</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B4AB.html">Print_Menu</a> if this is the terminator for the line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4bb"></span>B4BB</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4bd"></span>B4BD</td>
+<td class="instruction">JR Z,<a href="B4AB.html#b4ab">Print_Menu</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4bf"></span>B4BF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4c0"></span>B4C0</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the text pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4c1"></span>B4C1</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DAB1.html">Print_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4c4"></span>B4C4</td>
+<td class="instruction">JR <a href="B4AB.html#b4b9">Print_Menu_Text_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B4AB.html#b4b9">Print_Menu_Text_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/asm/AA3D.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B46C.html">B46C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b4ab">Map</a></td>
+<td class="next">
+Next: <a href="B4C6.html">B4C6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/46251.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

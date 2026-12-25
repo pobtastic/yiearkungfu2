@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/maps/data.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/maps/data.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data",
+"name": "Yie Ar Kung Fu 2: Data",
+"description": "Yie Ar Kung Fu 2: Data. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/maps/data.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/maps/data.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="DataMap">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th class="map-page">Page</th>
+<th class="map-byte">Byte</th>
+<th>Address</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-page">64</td>
+<td class="map-byte">0</td>
+<td class="map-b"><span id="4000"></span><a href="../asm/4000.html">4000</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/4000.html">Loading Screen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">93</td>
+<td class="map-byte">192</td>
+<td class="map-b"><span id="5dc0"></span><a href="../asm/5DC0.html">5DC0</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/5DC0.html">Graphics: Cave Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">100</td>
+<td class="map-byte">26</td>
+<td class="map-b"><span id="641a"></span><a href="../asm/641A.html">641A</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/641A.html">Graphics: Cliffs Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">103</td>
+<td class="map-byte">191</td>
+<td class="map-b"><span id="67bf"></span><a href="../asm/67BF.html">67BF</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/67BF.html">Graphics: Mountains Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">106</td>
+<td class="map-byte">241</td>
+<td class="map-b"><span id="6af1"></span><a href="../asm/6AF1.html">6AF1</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/6AF1.html">Graphics: Night Bridge Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">110</td>
+<td class="map-byte">88</td>
+<td class="map-b"><span id="6e58"></span><a href="../asm/6E58.html">6E58</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/6E58.html">Graphics: Pier Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">116</td>
+<td class="map-byte">55</td>
+<td class="map-b"><span id="7437"></span><a href="../asm/7437.html">7437</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/7437.html">Graphics: Throne Room Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">123</td>
+<td class="map-byte">225</td>
+<td class="map-b"><span id="7be1"></span><a href="../asm/7BE1.html">7BE1</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/7BE1.html">Graphics: Windows Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">129</td>
+<td class="map-byte">108</td>
+<td class="map-b"><span id="816c"></span><a href="../asm/816C.html">816C</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/816C.html">Graphics: Night Harbour Backdrop</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">132</td>
+<td class="map-byte">208</td>
+<td class="map-b"><span id="84d0"></span><a href="../asm/84D0.html">84D0</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/84D0.html">Graphics: Lee-Young</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">137</td>
+<td class="map-byte">97</td>
+<td class="map-b"><span id="8961"></span><a href="../asm/8961.html">8961</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8961.html">Graphics: Fan</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">138</td>
+<td class="map-byte">23</td>
+<td class="map-b"><span id="8a17"></span><a href="../asm/8A17.html">8A17</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8A17.html">Graphics: Breath</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">138</td>
+<td class="map-byte">75</td>
+<td class="map-b"><span id="8a4b"></span><a href="../asm/8A4B.html">8A4B</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8A4B.html">Graphics: Boomerang</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">138</td>
+<td class="map-byte">118</td>
+<td class="map-b"><span id="8a76"></span><a href="../asm/8A76.html">8A76</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8A76.html">Graphics: Mask</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">138</td>
+<td class="map-byte">135</td>
+<td class="map-b"><span id="8a87"></span><a href="../asm/8A87.html">8A87</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8A87.html">Graphics: Knife</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">138</td>
+<td class="map-byte">163</td>
+<td class="map-b"><span id="8aa3"></span><a href="../asm/8AA3.html">8AA3</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8AA3.html">Graphics: Bomb</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">138</td>
+<td class="map-byte">181</td>
+<td class="map-b"><span id="8ab5"></span><a href="../asm/8AB5.html">8AB5</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8AB5.html">Graphics: Lightning</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">138</td>
+<td class="map-byte">207</td>
+<td class="map-b"><span id="8acf"></span><a href="../asm/8ACF.html">8ACF</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8ACF.html">Graphics: Small Enemy Impacts</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">138</td>
+<td class="map-byte">255</td>
+<td class="map-b"><span id="8aff"></span><a href="../asm/8AFF.html">8AFF</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8AFF.html">Graphics: Explosion</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">139</td>
+<td class="map-byte">31</td>
+<td class="map-b"><span id="8b1f"></span><a href="../asm/8B1F.html">8B1F</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8B1F.html">Graphics: Bowl</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">139</td>
+<td class="map-byte">63</td>
+<td class="map-b"><span id="8b3f"></span><a href="../asm/8B3F.html">8B3F</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8B3F.html">Graphics: Small Shapes</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">139</td>
+<td class="map-byte">86</td>
+<td class="map-b"><span id="8b56"></span><a href="../asm/8B56.html">8B56</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8B56.html">Graphics: Small Enemies</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">140</td>
+<td class="map-byte">38</td>
+<td class="map-b"><span id="8c26"></span><a href="../asm/8C26.html">8C26</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8C26.html">Graphics: Li-Jen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">141</td>
+<td class="map-byte">113</td>
+<td class="map-b"><span id="8d71"></span><a href="../asm/8D71.html">8D71</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/8D71.html">Graphics: Han-Chen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">146</td>
+<td class="map-byte">102</td>
+<td class="map-b"><span id="9266"></span><a href="../asm/9266.html">9266</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/9266.html">Graphics: Wen-Hu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">150</td>
+<td class="map-byte">158</td>
+<td class="map-b"><span id="969e"></span><a href="../asm/969E.html">969E</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/969E.html">Graphics: Lan-Fang</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">153</td>
+<td class="map-byte">160</td>
+<td class="map-b"><span id="99a0"></span><a href="../asm/99A0.html">99A0</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/99A0.html">Graphics: Mei-Ling</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">157</td>
+<td class="map-byte">225</td>
+<td class="map-b"><span id="9de1"></span><a href="../asm/9DE1.html">9DE1</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/9DE1.html">Graphics: Po-Chin</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">162</td>
+<td class="map-byte">105</td>
+<td class="map-b"><span id="a269"></span><a href="../asm/A269.html">A269</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/A269.html">Graphics: Wei-Chin</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">167</td>
+<td class="map-byte">136</td>
+<td class="map-b"><span id="a788"></span><a href="../asm/A788.html">A788</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/A788.html">Graphics: Yen-Pei</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">173</td>
+<td class="map-byte">48</td>
+<td class="map-w"><span id="ad30"></span><a href="../asm/AD30.html">AD30</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/AD30.html">Table: Character Row Addresses</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">173</td>
+<td class="map-byte">96</td>
+<td class="map-w"><span id="ad60"></span><a href="../asm/AD60.html">AD60</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/AD60.html">Table: Pixel Row Addresses</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">174</td>
+<td class="map-byte">225</td>
+<td class="map-w"><span id="aee1"></span><a href="../asm/AEE1.html">AEE1</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/AEE1.html">Table: Sprites</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">176</td>
+<td class="map-byte">38</td>
+<td class="map-w"><span id="b026"></span><a href="../asm/B026.html">B026</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B026.html">Table: Backdrops</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">176</td>
+<td class="map-byte">54</td>
+<td class="map-w"><span id="b036"></span><a href="../asm/B036.html">B036</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B036.html">Table: Backdrop Attributes</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">179</td>
+<td class="map-byte">42</td>
+<td class="map-b"><span id="b32a"></span><a href="../asm/B32A.html">B32A</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B32A.html">Table: Opponent Moves</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">179</td>
+<td class="map-byte">58</td>
+<td class="map-b"><span id="b33a"></span><a href="../asm/B33A.html">B33A</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B33A.html">Table: Random Moves</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">181</td>
+<td class="map-byte">58</td>
+<td class="map-w"><span id="b53a"></span><a href="../asm/B53A.html">B53A</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B53A.html">Jump Table: Move Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">181</td>
+<td class="map-byte">90</td>
+<td class="map-b"><span id="b55a"></span><a href="../asm/B55A.html">B55A</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B55A.html">Graphics: Pigtail</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">182</td>
+<td class="map-byte">16</td>
+<td class="map-b"><span id="b610"></span><a href="../asm/B610.html">B610</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B610.html">Table: Pigtail Positions</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">182</td>
+<td class="map-byte">38</td>
+<td class="map-b"><span id="b626"></span><a href="../asm/B626.html">B626</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B626.html">Table: Pigtail Lengths</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">183</td>
+<td class="map-byte">99</td>
+<td class="map-b"><span id="b763"></span><a href="../asm/B763.html">B763</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B763.html">Table: Pigtail Attack Lengths</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">184</td>
+<td class="map-byte">136</td>
+<td class="map-w"><span id="b888"></span><a href="../asm/B888.html">B888</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/B888.html">Jump Table: Start Weapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">186</td>
+<td class="map-byte">45</td>
+<td class="map-b"><span id="ba2d"></span><a href="../asm/BA2D.html">BA2D</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BA2D.html">Table: Fan Heights</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">188</td>
+<td class="map-byte">193</td>
+<td class="map-b"><span id="bcc1"></span><a href="../asm/BCC1.html">BCC1</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BCC1.html">Table: Fight Sprites</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">188</td>
+<td class="map-byte">217</td>
+<td class="map-w"><span id="bcd9"></span><a href="../asm/BCD9.html">BCD9</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BCD9.html">Table: Opponent Frames</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">189</td>
+<td class="map-byte">137</td>
+<td class="map-b"><span id="bd89"></span><a href="../asm/BD89.html">BD89</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BD89.html">Table: Mirrored Frames</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">189</td>
+<td class="map-byte">225</td>
+<td class="map-b"><span id="bde1"></span><a href="../asm/BDE1.html">BDE1</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BDE1.html">Table: Frame Heights</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">190</td>
+<td class="map-byte">57</td>
+<td class="map-b"><span id="be39"></span><a href="../asm/BE39.html">BE39</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BE39.html">Table: Attack Shifts</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">190</td>
+<td class="map-byte">81</td>
+<td class="map-b"><span id="be51"></span><a href="../asm/BE51.html">BE51</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BE51.html">Table: Attack Positions</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">190</td>
+<td class="map-byte">191</td>
+<td class="map-b"><span id="bebf"></span><a href="../asm/BEBF.html">BEBF</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BEBF.html">Sprite Size</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">191</td>
+<td class="map-byte">221</td>
+<td class="map-b"><span id="bfdd"></span><a href="../asm/BFDD.html">BFDD</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/BFDD.html">Table: Weapon Points</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">193</td>
+<td class="map-byte">39</td>
+<td class="map-w"><span id="c127"></span><a href="../asm/C127.html">C127</a></td>
+<td class="map-w-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C127.html">Jump Table: Opponent Moves</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">197</td>
+<td class="map-byte">18</td>
+<td class="map-b"><span id="c512"></span><a href="../asm/C512.html">C512</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C512.html">Table: Opponent Victory Animation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">198</td>
+<td class="map-byte">193</td>
+<td class="map-b"><span id="c6c1"></span><a href="../asm/C6C1.html">C6C1</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C6C1.html">Table: Small Enemies</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">200</td>
+<td class="map-byte">28</td>
+<td class="map-b"><span id="c81c"></span><a href="../asm/C81C.html">C81C</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C81C.html">Table: Player Attack Positions</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">201</td>
+<td class="map-byte">172</td>
+<td class="map-b"><span id="c9ac"></span><a href="../asm/C9AC.html">C9AC</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/C9AC.html">Table: Small Enemy Positions</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">209</td>
+<td class="map-byte">74</td>
+<td class="map-b"><span id="d14a"></span><a href="../asm/D14A.html">D14A</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D14A.html">Graphics: Extra Characters</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">213</td>
+<td class="map-byte">116</td>
+<td class="map-b"><span id="d574"></span><a href="../asm/D574.html">D574</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D574.html">Table: Walk Sprites</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">215</td>
+<td class="map-byte">34</td>
+<td class="map-b"><span id="d722"></span><a href="../asm/D722.html">D722</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D722.html">Table: Player Frame Offsets</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">216</td>
+<td class="map-byte">148</td>
+<td class="map-b"><span id="d894"></span><a href="../asm/D894.html">D894</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D894.html">Table: Jump Heights</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">217</td>
+<td class="map-byte">125</td>
+<td class="map-b"><span id="d97d"></span><a href="../asm/D97D.html">D97D</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D97D.html">Table: Victory Animation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-page">217</td>
+<td class="map-byte">228</td>
+<td class="map-b"><span id="d9e4"></span><a href="../asm/D9E4.html">D9E4</a></td>
+<td class="map-b-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/D9E4.html">Graphics: Yen-Pei Flying</a></div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/maps/data.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

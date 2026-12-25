@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 45866</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 45866. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 45866" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 45866. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45866.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45866.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 45866",
+"name": "Yie Ar Kung Fu 2: Data at 45866",
+"description": "Yie Ar Kung Fu 2: Data at 45866. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45866.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 45866"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45866.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45865.html">45865</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45866">Map</a></td>
+<td class="next">
+Next: <a href="45882.html">45882</a>
+</td>
+</tr>
+</table>
+<div class="description">45866: Table: Opponent Moves</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The controls to use for each move, first facing left and then facing right. <a href="45882.html">Table_RandomMoves</a> also uses a move 8, which is past the end. When facing left this is the same as move 0, but when facing right it is left and right together, which does nothing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45866"></span>
+<div class="comments">
+<div class="paragraph">
+Facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_OpponentMoves</td>
+<td class="address-1"><span id="45866"></span>45866</td>
+<td class="instruction">DEFB 16</td>
+<td class="comment-1" rowspan="1">Second attack: fire.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45867"></span>45867</td>
+<td class="instruction">DEFB 10</td>
+<td class="comment-1" rowspan="1">First attack: up and left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45868"></span>45868</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Third attack: down and left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45869"></span>45869</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Crouch: down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45870"></span>45870</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Walk: left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45871"></span>45871</td>
+<td class="instruction">DEFB 8</td>
+<td class="comment-1" rowspan="1">High weapon: up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45872"></span>45872</td>
+<td class="instruction">DEFB 18</td>
+<td class="comment-1" rowspan="1">Middle weapon: left and fire.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45873"></span>45873</td>
+<td class="instruction">DEFB 20</td>
+<td class="comment-1" rowspan="1">Low weapon: down and fire.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45874"></span>
+<div class="comments">
+<div class="paragraph">
+Facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45874"></span>45874</td>
+<td class="instruction">DEFB 16</td>
+<td class="comment-1" rowspan="1">Second attack: fire.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45875"></span>45875</td>
+<td class="instruction">DEFB 9</td>
+<td class="comment-1" rowspan="1">First attack: up and right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45876"></span>45876</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Third attack: down and right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45877"></span>45877</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Crouch: down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45878"></span>45878</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Walk: right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45879"></span>45879</td>
+<td class="instruction">DEFB 8</td>
+<td class="comment-1" rowspan="1">High weapon: up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45880"></span>45880</td>
+<td class="instruction">DEFB 17</td>
+<td class="comment-1" rowspan="1">Middle weapon: right and fire.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45881"></span>45881</td>
+<td class="instruction">DEFB 20</td>
+<td class="comment-1" rowspan="1">Low weapon: down and fire.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45865.html">45865</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45866">Map</a></td>
+<td class="next">
+Next: <a href="45882.html">45882</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/B32A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

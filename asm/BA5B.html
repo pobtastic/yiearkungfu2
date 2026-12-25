@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at BA5B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at BA5B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at BA5B" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at BA5B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BA5B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BA5B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at BA5B",
+"name": "Yie Ar Kung Fu 2: Routine at BA5B",
+"description": "Yie Ar Kung Fu 2: Routine at BA5B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BA5B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at BA5B"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BA5B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BA58.html">BA58</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ba5b">Map</a></td>
+<td class="next">
+Next: <a href="BAD4.html">BAD4</a>
+</td>
+</tr>
+</table>
+<div class="description">BA5B: Move Mask</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the mask and checks if it has hit the player. It bounces around the screen and sometimes changes direction at random. It doesn't go away after hitting the player, so it has to be knocked away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask</td>
+<td class="address-2"><span id="ba5b"></span>BA5B</td>
+<td class="instruction">CALL <a href="BC17.html">Update_Attack_Pose</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BC17.html">Update_Attack_Pose</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba5e"></span>
+<div class="comments">
+<div class="paragraph">
+Move up or down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba5e"></span>BA5E</td>
+<td class="instruction">LD HL,$BA58</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="BA58.html">MaskStatus</a> and <span class="register">DE</span> at the vertical position of the mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba61"></span>BA61</td>
+<td class="instruction">LD DE,$5D09</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba64"></span>BA64</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the position, and jump to <a href="BA5B.html#ba6d">Move_Mask_Up</a> if the mask is moving up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba65"></span>BA65</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba66"></span>BA66</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba67"></span>BA67</td>
+<td class="instruction">JR NZ,<a href="BA5B.html#ba6d">Move_Mask_Up</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba69"></span>BA69</td>
+<td class="instruction">ADD A,$02</td>
+<td class="comment-1" rowspan="1">Move down by 02 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba6b"></span>BA6B</td>
+<td class="instruction">JR <a href="BA5B.html#ba6f">Move_Mask_SetVertical</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BA5B.html#ba6f">Move_Mask_SetVertical</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba6d"></span>
+<div class="comments">
+<div class="paragraph">
+The mask is moving up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_Up</td>
+<td class="address-2"><span id="ba6d"></span>BA6D</td>
+<td class="instruction">SUB $02</td>
+<td class="comment-1" rowspan="1">Move up by 02 pixels.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba6f"></span>
+<div class="comments">
+<div class="paragraph">
+Both directions join up here, to see if the mask needs to bounce.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_SetVertical</td>
+<td class="address-2"><span id="ba6f"></span>BA6F</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write the new vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba70"></span>BA70</td>
+<td class="instruction">CP $32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BA5B.html#ba7e">Move_Mask_TestBottom</a> if the mask isn't at the top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba72"></span>BA72</td>
+<td class="instruction">JR NC,<a href="BA5B.html#ba7e">Move_Mask_TestBottom</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba74"></span>
+<div class="comments">
+<div class="paragraph">
+The mask has got to the top or the bottom, so turn it around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_BounceVertical</td>
+<td class="address-2"><span id="ba74"></span>BA74</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the vertical direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba75"></span>BA75</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba77"></span>BA77</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write it back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba78"></span>BA78</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write a value which isn't zero to *<a href="BA58.html#ba5a">BA5A</a>, so that it moves sideways from now on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba79"></span>BA79</td>
+<td class="instruction">LD ($BA5A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba7c"></span>BA7C</td>
+<td class="instruction">JR <a href="BA5B.html#ba82">Move_Mask_Sideways</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BA5B.html#ba82">Move_Mask_Sideways</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba7e"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't at the top, so try the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_TestBottom</td>
+<td class="address-2"><span id="ba7e"></span>BA7E</td>
+<td class="instruction">CP $96</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BA5B.html#ba74">Move_Mask_BounceVertical</a> if the mask is at the bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba80"></span>BA80</td>
+<td class="instruction">JR NC,<a href="BA5B.html#ba74">Move_Mask_BounceVertical</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba82"></span>
+<div class="comments">
+<div class="paragraph">
+Now move left or right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_Sideways</td>
+<td class="address-2"><span id="ba82"></span>BA82</td>
+<td class="instruction">LD A,($BA5A)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="BA58.html#ba5a">BA5A</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba85"></span>BA85</td>
+<td class="instruction">LD DE,$5D08</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the horizontal position of the mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba88"></span>BA88</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BA5B.html#ba9a">Move_Mask_TestEdges</a> if the mask isn't moving sideways yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba89"></span>BA89</td>
+<td class="instruction">JR Z,<a href="BA5B.html#ba9a">Move_Mask_TestEdges</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba8b"></span>BA8B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="BA5B.html#ba96">Move_Mask_Left</a> if the horizontal direction is left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba8c"></span>BA8C</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba8d"></span>BA8D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba8e"></span>BA8E</td>
+<td class="instruction">JR Z,<a href="BA5B.html#ba96">Move_Mask_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba90"></span>BA90</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Move right by 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba91"></span>BA91</td>
+<td class="instruction">ADD A,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba93"></span>BA93</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba94"></span>BA94</td>
+<td class="instruction">JR <a href="BA5B.html#ba9a">Move_Mask_TestEdges</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BA5B.html#ba9a">Move_Mask_TestEdges</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba96"></span>
+<div class="comments">
+<div class="paragraph">
+The mask is moving left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_Left</td>
+<td class="address-2"><span id="ba96"></span>BA96</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Move left by 05 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba97"></span>BA97</td>
+<td class="instruction">SUB $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba99"></span>BA99</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba9a"></span>
+<div class="comments">
+<div class="paragraph">
+Now see if it needs to bounce off the sides.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_TestEdges</td>
+<td class="address-2"><span id="ba9a"></span>BA9A</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="BA5B.html#bacb">Move_Mask_BounceSideways</a> if the mask is at either side of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba9b"></span>BA9B</td>
+<td class="instruction">CP $DC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba9d"></span>BA9D</td>
+<td class="instruction">JR NC,<a href="BA5B.html#bacb">Move_Mask_BounceSideways</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba9f"></span>BA9F</td>
+<td class="instruction">CP $12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baa1"></span>BAA1</td>
+<td class="instruction">JR C,<a href="BA5B.html#bacb">Move_Mask_BounceSideways</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="baa3"></span>
+<div class="comments">
+<div class="paragraph">
+Flicker the mask by hiding it every other time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baa3"></span>BAA3</td>
+<td class="instruction">LD A,($BAD4)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="BAD4.html">MaskFlashFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baa6"></span>BAA6</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baa8"></span>BAA8</td>
+<td class="instruction">LD ($BAD4),A</td>
+<td class="comment-1" rowspan="1">Write it back to *<a href="BAD4.html">MaskFlashFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baab"></span>BAAB</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BA5B.html#bab0">Move_Mask_SetSprite</a> with <a href="8A76.html">Graphics_Mask</a> if the flag is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baad"></span>BAAD</td>
+<td class="instruction">JR NZ,<a href="BA5B.html#bab0">Move_Mask_SetSprite</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baaf"></span>BAAF</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="1">Use 00 to hide the mask.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bab0"></span>
+<div class="comments">
+<div class="paragraph">
+The mask is only hidden, so it can still hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_SetSprite</td>
+<td class="address-2"><span id="bab0"></span>BAB0</td>
+<td class="instruction">LD ($5D06),A</td>
+<td class="comment-1" rowspan="1">Write the weapon's sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bab3"></span>BAB3</td>
+<td class="instruction">CALL <a href="BC7A.html">Test_Weapon_Hits_Player</a></td>
+<td class="comment-1" rowspan="2">Call <a href="BC7A.html">Test_Weapon_Hits_Player</a> and jump to <a href="BA5B.html#babc">Move_Mask_TestRandomTurn</a> if the mask has missed the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bab6"></span>BAB6</td>
+<td class="instruction">JR NC,<a href="BA5B.html#babc">Move_Mask_TestRandomTurn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bab8"></span>BAB8</td>
+<td class="instruction">CALL <a href="C47A.html">Hit_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C47A.html">Hit_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="babb"></span>BABB</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="babc"></span>
+<div class="comments">
+<div class="paragraph">
+Sometimes it changes direction for no reason. This is a chance of three in 0100.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_TestRandomTurn</td>
+<td class="address-2"><span id="babc"></span>BABC</td>
+<td class="instruction">CALL <a href="C71E.html">Random_Number</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C71E.html">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="babf"></span>BABF</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="2">Return if the random number is not less than 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bac1"></span>BAC1</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bac2"></span>BAC2</td>
+<td class="instruction">LD A,($BA59)</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bac5"></span>BAC5</td>
+<td class="instruction">XOR %10000000</td>
+<td class="comment-1" rowspan="1">Flip bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bac7"></span>BAC7</td>
+<td class="instruction">LD ($BA59),A</td>
+<td class="comment-1" rowspan="1">Write it back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baca"></span>BACA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bacb"></span>
+<div class="comments">
+<div class="paragraph">
+The mask has got to the side of the screen, so turn it around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Mask_BounceSideways</td>
+<td class="address-2"><span id="bacb"></span>BACB</td>
+<td class="instruction">LD A,($BA59)</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bace"></span>BACE</td>
+<td class="instruction">XOR %10000000</td>
+<td class="comment-1" rowspan="1">Flip bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bad0"></span>BAD0</td>
+<td class="instruction">LD ($BA59),A</td>
+<td class="comment-1" rowspan="1">Write it back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bad3"></span>BAD3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BA58.html">BA58</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ba5b">Map</a></td>
+<td class="next">
+Next: <a href="BAD4.html">BAD4</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/47707.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

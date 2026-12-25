@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at C565</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at C565. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at C565" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at C565. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C565.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C565.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at C565",
+"name": "Yie Ar Kung Fu 2: Routine at C565",
+"description": "Yie Ar Kung Fu 2: Routine at C565. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C565.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C565"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C565.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C52C.html">C52C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c565">Map</a></td>
+<td class="next">
+Next: <a href="C58C.html">C58C</a>
+</td>
+</tr>
+</table>
+<div class="description">C565: Reduce Player Energy</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C47A.html">Hit_Player</a>.
+</div>
+<div class="paragraph">
+Takes energy from the player and redraws the bars after each unit, so that they go down smoothly. This is always 07 units during a walk. In a fight it starts at 06 units, and goes up by one for each stage until it gets to 0F.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reduce_Player_Energy</td>
+<td class="address-2"><span id="c565"></span>C565</td>
+<td class="instruction">LD A,($DB06)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="DB06.html">CurrentSection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c568"></span>C568</td>
+<td class="instruction">LD B,$07</td>
+<td class="comment-1" rowspan="1">Take 07 units during a walk.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c56a"></span>C56A</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C565.html#c57a">Reduce_Player_Energy_Loop</a> if this isn't a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c56c"></span>C56C</td>
+<td class="instruction">JR NZ,<a href="C565.html#c57a">Reduce_Player_Energy_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c56e"></span>C56E</td>
+<td class="instruction">LD A,($DB07)</td>
+<td class="comment-1" rowspan="2">Take 06 units plus one for each stage in a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c571"></span>C571</td>
+<td class="instruction">ADD A,$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c573"></span>C573</td>
+<td class="instruction">CP $0F</td>
+<td class="comment-1" rowspan="3">Limit this to 0F units.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c575"></span>C575</td>
+<td class="instruction">JR C,<a href="C565.html#c579">Reduce_Player_Energy_SetCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c577"></span>C577</td>
+<td class="instruction">LD A,$0F</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c579"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> has the number of units for a fight, which is never more than 0F.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reduce_Player_Energy_SetCounter</td>
+<td class="address-2"><span id="c579"></span>C579</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Store the number of units in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c57a"></span>
+<div class="comments">
+<div class="paragraph">
+Take the units off one at a time, so that the bar can be seen going down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reduce_Player_Energy_Loop</td>
+<td class="address-2"><span id="c57a"></span>C57A</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the unit counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c57b"></span>C57B</td>
+<td class="instruction">LD A,($CF7B)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C565.html#c585">Reduce_Player_Energy_Draw</a> if *<a href="CF7B.html">PlayerEnergy</a> is already 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c57e"></span>C57E</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c57f"></span>C57F</td>
+<td class="instruction">JR Z,<a href="C565.html#c585">Reduce_Player_Energy_Draw</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c581"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_energy">Infinite Energy</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c581"></span>C581</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="CF7B.html">PlayerEnergy</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c582"></span>C582</td>
+<td class="instruction">LD ($CF7B),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c585"></span>
+<div class="comments">
+<div class="paragraph">
+The bar is redrawn even when it is empty, so this always takes the same amount of time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reduce_Player_Energy_Draw</td>
+<td class="address-2"><span id="c585"></span>C585</td>
+<td class="instruction">CALL <a href="CF86.html">Draw_Energy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CF86.html">Draw_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c588"></span>C588</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the unit counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c589"></span>C589</td>
+<td class="instruction">DJNZ <a href="C565.html#c57a">Reduce_Player_Energy_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the unit counter by one and loop back to <a href="C565.html#c57a">Reduce_Player_Energy_Loop</a> until they have all gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c58b"></span>C58B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C52C.html">C52C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c565">Map</a></td>
+<td class="next">
+Next: <a href="C58C.html">C58C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/50533.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

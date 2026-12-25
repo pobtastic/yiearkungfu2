@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 54644</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 54644. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 54644" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 54644. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54644.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54644.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 54644",
+"name": "Yie Ar Kung Fu 2: Data at 54644",
+"description": "Yie Ar Kung Fu 2: Data at 54644. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54644.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 54644"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54644.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54546.html">54546</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54644">Map</a></td>
+<td class="next">
+Next: <a href="54668.html">54668</a>
+</td>
+</tr>
+</table>
+<div class="description">54644: Table: Walk Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+How the first eight sprites in <a href="23734.html">Table_SpritePositions</a> are set up for a walk. Only the player is shown to begin with.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54644"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite ID to reserve space for, which is the largest size that each sprite needs.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_WalkSprites</td>
+<td class="address-1"><span id="54644"></span>54644</td>
+<td class="instruction">DEFB 31</td>
+<td class="comment-1" rowspan="1">Unused: <a href="35535.html#35559">Graphics_SmallEnemyImpacts_EnemyHit</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54645"></span>54645</td>
+<td class="instruction">DEFB 30</td>
+<td class="comment-1" rowspan="1">Unused: <a href="35535.html">Graphics_SmallEnemyImpacts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54646"></span>54646</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Player: <a href="34000.html#34262">Graphics_LeeYoung_Punching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54647"></span>54647</td>
+<td class="instruction">DEFB 33</td>
+<td class="comment-1" rowspan="1">Unused: <a href="35615.html">Graphics_Bowl</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54648"></span>54648</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Small enemy 1: <a href="35670.html">Graphics_SmallEnemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54649"></span>54649</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Small enemy 2: <a href="35670.html">Graphics_SmallEnemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54650"></span>54650</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Small enemy 3: <a href="35670.html">Graphics_SmallEnemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54651"></span>54651</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Small enemy 4: <a href="35670.html">Graphics_SmallEnemies</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54652"></span>
+<div class="comments">
+<div class="paragraph">
+The starting position of each sprite, horizontal then vertical.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54652"></span>54652</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54654"></span>54654</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54656"></span>54656</td>
+<td class="instruction">DEFB 150,125</td>
+<td class="comment-1" rowspan="1">Player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54658"></span>54658</td>
+<td class="instruction">DEFB 100,140</td>
+<td class="comment-1" rowspan="1">Unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54660"></span>54660</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Small enemy 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54662"></span>54662</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Small enemy 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54664"></span>54664</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Small enemy 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54666"></span>54666</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Small enemy 4.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54546.html">54546</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54644">Map</a></td>
+<td class="next">
+Next: <a href="54668.html">54668</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/D574.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

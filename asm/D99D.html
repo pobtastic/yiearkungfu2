@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at D99D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at D99D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at D99D" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at D99D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D99D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D99D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at D99D",
+"name": "Yie Ar Kung Fu 2: Routine at D99D",
+"description": "Yie Ar Kung Fu 2: Routine at D99D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D99D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D99D"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D99D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D97D.html">D97D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d99d">Map</a></td>
+<td class="next">
+Next: <a href="D9D6.html">D9D6</a>
+</td>
+</tr>
+</table>
+<div class="description">D99D: Animate Victory</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C0F2.html">Update_Victory_Animation</a> and <a href="D58E.html">Handler_Player</a>.
+</div>
+<div class="paragraph">
+Shows the next frame of the victory animation. This returns past the caller while it is being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Victory</td>
+<td class="address-2"><span id="d99d"></span>D99D</td>
+<td class="instruction">LD A,($D50E)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="D50E.html">VictoryAnimationStep</a> is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a0"></span>D9A0</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a1"></span>D9A1</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a2"></span>D9A2</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Take the return address off the stack, as nothing else needs to be done for the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a3"></span>D9A3</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="6">Point <span class="register">DE</span> at this step in <a href="D97D.html">Table_VictoryAnimation</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a5"></span>D9A5</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a6"></span>D9A6</td>
+<td class="instruction">LD HL,$D97D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a9"></span>D9A9</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9aa"></span>D9AA</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9ab"></span>D9AB</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9ac"></span>D9AC</td>
+<td class="instruction">LD HL,$D50D</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="D50D.html">PlayerAnimationTimer</a> by one, and return if it isn't 00 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9af"></span>D9AF</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b0"></span>D9B0</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b1"></span>D9B1</td>
+<td class="instruction">LD (HL),$04</td>
+<td class="comment-1" rowspan="1">Reset the timer to 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b3"></span>D9B3</td>
+<td class="instruction">LD A,($D50E)</td>
+<td class="comment-1" rowspan="3">Move *<a href="D50E.html">VictoryAnimationStep</a> on to the next step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b6"></span>D9B6</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b7"></span>D9B7</td>
+<td class="instruction">LD ($D50E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9ba"></span>D9BA</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="3">Copy the frame to the player's sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9bb"></span>D9BB</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9bc"></span>D9BC</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9bf"></span>D9BF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Write the direction to *<a href="D50F.html">VictoryAnimationFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9c0"></span>D9C0</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9c1"></span>D9C1</td>
+<td class="instruction">LD ($D50F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9c4"></span>D9C4</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D99D.html#d9d0">Animate_Victory_Finished</a> if this is the terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9c5"></span>D9C5</td>
+<td class="instruction">JR Z,<a href="D99D.html#d9d0">Animate_Victory_Finished</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9c7"></span>D9C7</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the direction on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9c8"></span>D9C8</td>
+<td class="instruction">CALL M,<a href="D5C5.html">Face_Player_Left</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D5C5.html">Face_Player_Left</a> if the direction is negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9cb"></span>D9CB</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the direction from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9cc"></span>D9CC</td>
+<td class="instruction">CALL P,<a href="D5D9.html">Face_Player_Right</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D5D9.html">Face_Player_Right</a> if the direction is positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9cf"></span>D9CF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d9d0"></span>
+<div class="comments">
+<div class="paragraph">
+The animation has finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Victory_Finished</td>
+<td class="address-2"><span id="d9d0"></span>D9D0</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="84D0.html">Graphics_LeeYoung</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9d2"></span>D9D2</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9d5"></span>D9D5</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D97D.html">D97D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d99d">Map</a></td>
+<td class="next">
+Next: <a href="D9D6.html">D9D6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/55709.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

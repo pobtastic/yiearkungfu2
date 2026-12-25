@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at FF27</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at FF27. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at FF27" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at FF27. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/FF27.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/FF27.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at FF27",
+"name": "Yie Ar Kung Fu 2: Routine at FF27",
+"description": "Yie Ar Kung Fu 2: Routine at FF27. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/FF27.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at FF27"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/FF27.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FCE0.html">FCE0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ff27">Map</a></td>
+<td class="next">
+Next: <a href="FF43.html">FF43</a>
+</td>
+</tr>
+</table>
+<div class="description">FF27: Game Entry Point</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Everything below here is where the loader was, so it is overwritten with part of the ROM.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GameEntryPoint</td>
+<td class="address-2"><span id="ff27"></span>FF27</td>
+<td class="instruction">LD HL,$053F</td>
+<td class="comment-1" rowspan="4">Copy 022F bytes of the ROM from <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/053F.html">SA_LD_RET</a> to <a href="FCE0.html">FCE0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff2a"></span>FF2A</td>
+<td class="instruction">LD DE,$FCE0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff2d"></span>FF2D</td>
+<td class="instruction">LD BC,$022F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff30"></span>FF30</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff32"></span>FF32</td>
+<td class="instruction">LD IY,$5C3A</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3A.html">ERR_NR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff36"></span>FF36</td>
+<td class="instruction">IM 1</td>
+<td class="comment-1" rowspan="1">Set interrupt mode 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff38"></span>FF38</td>
+<td class="instruction">LD HL,$2758</td>
+<td class="comment-1" rowspan="2">Write 2758 to <span class="register">HL'</span>, which is what BASIC expects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff3b"></span>FF3B</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff3c"></span>FF3C</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the refresh register to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff3d"></span>FF3D</td>
+<td class="instruction">LD R,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff3f"></span>FF3F</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff40"></span>FF40</td>
+<td class="instruction">JP <a href="ACA8.html">Controller_Menu</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ACA8.html">Controller_Menu</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/FDAE.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/asm/A6E6.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FCE0.html">FCE0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ff27">Map</a></td>
+<td class="next">
+Next: <a href="FF43.html">FF43</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/65319.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at B53A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at B53A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at B53A" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at B53A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B53A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B53A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at B53A",
+"name": "Yie Ar Kung Fu 2: Data at B53A",
+"description": "Yie Ar Kung Fu 2: Data at B53A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B53A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at B53A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B53A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B52A.html">B52A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b53a">Map</a></td>
+<td class="next">
+Next: <a href="B548.html">B548</a>
+</td>
+</tr>
+</table>
+<div class="description">B53A: Jump Table: Move Weapon</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The routine which moves the weapon for each opponent after Yen-Pei.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JumpTable_MoveWeapon</td>
+<td class="address-1"><span id="b53a"></span>B53A</td>
+<td class="instruction">DEFW <a href="B9DB.html">Move_Fan</a></td>
+<td class="comment-1" rowspan="1"><a href="B9DB.html">Move_Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b53c"></span>B53C</td>
+<td class="instruction">DEFW <a href="BA31.html">Move_Breath</a></td>
+<td class="comment-1" rowspan="1"><a href="BA31.html">Move_Breath</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b53e"></span>B53E</td>
+<td class="instruction">DEFW <a href="BA5B.html">Move_Mask</a></td>
+<td class="comment-1" rowspan="1"><a href="BA5B.html">Move_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b540"></span>B540</td>
+<td class="instruction">DEFW <a href="BAD6.html">Move_Boomerang</a></td>
+<td class="comment-1" rowspan="1"><a href="BAD6.html">Move_Boomerang</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b542"></span>B542</td>
+<td class="instruction">DEFW <a href="BB21.html">Move_Knife</a></td>
+<td class="comment-1" rowspan="1"><a href="BB21.html">Move_Knife</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b544"></span>B544</td>
+<td class="instruction">DEFW <a href="BB39.html">Move_Bomb</a></td>
+<td class="comment-1" rowspan="1"><a href="BB39.html">Move_Bomb</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b546"></span>B546</td>
+<td class="instruction">DEFW <a href="BBCA.html">Move_Lightning</a></td>
+<td class="comment-1" rowspan="1"><a href="BBCA.html">Move_Lightning</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B52A.html">B52A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b53a">Map</a></td>
+<td class="next">
+Next: <a href="B548.html">B548</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/46394.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

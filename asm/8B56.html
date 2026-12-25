@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 8B56</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 8B56. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 8B56" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 8B56. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/8B56.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/8B56.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 8B56",
+"name": "Yie Ar Kung Fu 2: Data at 8B56",
+"description": "Yie Ar Kung Fu 2: Data at 8B56. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/8B56.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 8B56"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/8B56.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8B3F.html">8B3F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8b56">Map</a></td>
+<td class="next">
+Next: <a href="8C26.html">8C26</a>
+</td>
+</tr>
+</table>
+<div class="description">8B56: Graphics: Small Enemies</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_SmallEnemies</td>
+<td class="address-1"><span id="8b56"></span>8B56</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b57"></span>8B57</td>
+<td class="instruction">DEFB $11</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b58"></span>8B58</td>
+<td class="instruction">DEFB $3F,$00</td>
+<td class="comment-1" rowspan="17"><img alt="small-enemy-1" src="../images/udgs/small-enemy-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b5a"></span>8B5A</td>
+<td class="instruction">DEFB $40,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b5c"></span>8B5C</td>
+<td class="instruction">DEFB $75,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b5e"></span>8B5E</td>
+<td class="instruction">DEFB $7F,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b60"></span>8B60</td>
+<td class="instruction">DEFB $3F,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b62"></span>8B62</td>
+<td class="instruction">DEFB $3A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b64"></span>8B64</td>
+<td class="instruction">DEFB $1D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b66"></span>8B66</td>
+<td class="instruction">DEFB $3F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b68"></span>8B68</td>
+<td class="instruction">DEFB $7F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b6a"></span>8B6A</td>
+<td class="instruction">DEFB $73,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b6c"></span>8B6C</td>
+<td class="instruction">DEFB $7D,$9C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b6e"></span>8B6E</td>
+<td class="instruction">DEFB $3A,$78</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b70"></span>8B70</td>
+<td class="instruction">DEFB $45,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b72"></span>8B72</td>
+<td class="instruction">DEFB $7F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b74"></span>8B74</td>
+<td class="instruction">DEFB $3F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b76"></span>8B76</td>
+<td class="instruction">DEFB $23,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b78"></span>8B78</td>
+<td class="instruction">DEFB $1C,$00</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_SmallEnemies_Left</td>
+<td class="address-1"><span id="8b7a"></span>8B7A</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b7b"></span>8B7B</td>
+<td class="instruction">DEFB $11</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b7c"></span>8B7C</td>
+<td class="instruction">DEFB $03,$F0</td>
+<td class="comment-1" rowspan="17"><img alt="small-enemy-2" src="../images/udgs/small-enemy-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b7e"></span>8B7E</td>
+<td class="instruction">DEFB $0C,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b80"></span>8B80</td>
+<td class="instruction">DEFB $02,$B8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b82"></span>8B82</td>
+<td class="instruction">DEFB $03,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b84"></span>8B84</td>
+<td class="instruction">DEFB $03,$F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b86"></span>8B86</td>
+<td class="instruction">DEFB $01,$70</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b88"></span>8B88</td>
+<td class="instruction">DEFB $02,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b8a"></span>8B8A</td>
+<td class="instruction">DEFB $07,$F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b8c"></span>8B8C</td>
+<td class="instruction">DEFB $0F,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b8e"></span>8B8E</td>
+<td class="instruction">DEFB $0F,$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b90"></span>8B90</td>
+<td class="instruction">DEFB $F6,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b92"></span>8B92</td>
+<td class="instruction">DEFB $79,$70</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b94"></span>8B94</td>
+<td class="instruction">DEFB $0E,$88</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b96"></span>8B96</td>
+<td class="instruction">DEFB $07,$F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b98"></span>8B98</td>
+<td class="instruction">DEFB $07,$F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b9a"></span>8B9A</td>
+<td class="instruction">DEFB $07,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b9c"></span>8B9C</td>
+<td class="instruction">DEFB $00,$E0</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_SmallEnemies_RollingRight_FirstFrame</td>
+<td class="address-1"><span id="8b9e"></span>8B9E</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b9f"></span>8B9F</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ba0"></span>8BA0</td>
+<td class="instruction">DEFB $0F,$80</td>
+<td class="comment-1" rowspan="16"><img alt="small-enemy-3" src="../images/udgs/small-enemy-3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ba2"></span>8BA2</td>
+<td class="instruction">DEFB $10,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ba4"></span>8BA4</td>
+<td class="instruction">DEFB $1D,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ba6"></span>8BA6</td>
+<td class="instruction">DEFB $3F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ba8"></span>8BA8</td>
+<td class="instruction">DEFB $4F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8baa"></span>8BAA</td>
+<td class="instruction">DEFB $73,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bac"></span>8BAC</td>
+<td class="instruction">DEFB $7D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bae"></span>8BAE</td>
+<td class="instruction">DEFB $7E,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb0"></span>8BB0</td>
+<td class="instruction">DEFB $7F,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb2"></span>8BB2</td>
+<td class="instruction">DEFB $7F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb4"></span>8BB4</td>
+<td class="instruction">DEFB $7F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb6"></span>8BB6</td>
+<td class="instruction">DEFB $7F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb8"></span>8BB8</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bba"></span>8BBA</td>
+<td class="instruction">DEFB $7E,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bbc"></span>8BBC</td>
+<td class="instruction">DEFB $1F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bbe"></span>8BBE</td>
+<td class="instruction">DEFB $07,$00</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_SmallEnemies_RollingRight_SecondFrame</td>
+<td class="address-1"><span id="8bc0"></span>8BC0</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc1"></span>8BC1</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc2"></span>8BC2</td>
+<td class="instruction">DEFB $07,$00</td>
+<td class="comment-1" rowspan="16"><img alt="small-enemy-4" src="../images/udgs/small-enemy-4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc4"></span>8BC4</td>
+<td class="instruction">DEFB $1F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc6"></span>8BC6</td>
+<td class="instruction">DEFB $3B,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc8"></span>8BC8</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bca"></span>8BCA</td>
+<td class="instruction">DEFB $2F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bcc"></span>8BCC</td>
+<td class="instruction">DEFB $1F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bce"></span>8BCE</td>
+<td class="instruction">DEFB $2F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd0"></span>8BD0</td>
+<td class="instruction">DEFB $37,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd2"></span>8BD2</td>
+<td class="instruction">DEFB $1B,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd4"></span>8BD4</td>
+<td class="instruction">DEFB $0C,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd6"></span>8BD6</td>
+<td class="instruction">DEFB $3F,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd8"></span>8BD8</td>
+<td class="instruction">DEFB $3F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bda"></span>8BDA</td>
+<td class="instruction">DEFB $3F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bdc"></span>8BDC</td>
+<td class="instruction">DEFB $2B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bde"></span>8BDE</td>
+<td class="instruction">DEFB $C1,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be0"></span>8BE0</td>
+<td class="instruction">DEFB $3E,$00</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_SmallEnemies_RollingLeft_FirstFrame</td>
+<td class="address-1"><span id="8be2"></span>8BE2</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be3"></span>8BE3</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be4"></span>8BE4</td>
+<td class="instruction">DEFB $1F,$00</td>
+<td class="comment-1" rowspan="16"><img alt="small-enemy-5" src="../images/udgs/small-enemy-5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be6"></span>8BE6</td>
+<td class="instruction">DEFB $60,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be8"></span>8BE8</td>
+<td class="instruction">DEFB $2B,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bea"></span>8BEA</td>
+<td class="instruction">DEFB $3F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bec"></span>8BEC</td>
+<td class="instruction">DEFB $3F,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bee"></span>8BEE</td>
+<td class="instruction">DEFB $3C,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf0"></span>8BF0</td>
+<td class="instruction">DEFB $0B,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf2"></span>8BF2</td>
+<td class="instruction">DEFB $17,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf4"></span>8BF4</td>
+<td class="instruction">DEFB $2F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf6"></span>8BF6</td>
+<td class="instruction">DEFB $1F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf8"></span>8BF8</td>
+<td class="instruction">DEFB $3F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bfa"></span>8BFA</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bfc"></span>8BFC</td>
+<td class="instruction">DEFB $2F,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bfe"></span>8BFE</td>
+<td class="instruction">DEFB $37,$E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c00"></span>8C00</td>
+<td class="instruction">DEFB $1F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c02"></span>8C02</td>
+<td class="instruction">DEFB $06,$00</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_SmallEnemies_RollingLeft_SecondFrame</td>
+<td class="address-1"><span id="8c04"></span>8C04</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c05"></span>8C05</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c06"></span>8C06</td>
+<td class="instruction">DEFB $0E,$00</td>
+<td class="comment-1" rowspan="16"><img alt="small-enemy-6" src="../images/udgs/small-enemy-6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c08"></span>8C08</td>
+<td class="instruction">DEFB $3F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c0a"></span>8C0A</td>
+<td class="instruction">DEFB $7D,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c0c"></span>8C0C</td>
+<td class="instruction">DEFB $7E,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c0e"></span>8C0E</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c10"></span>8C10</td>
+<td class="instruction">DEFB $7F,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c12"></span>8C12</td>
+<td class="instruction">DEFB $7F,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c14"></span>8C14</td>
+<td class="instruction">DEFB $7E,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c16"></span>8C16</td>
+<td class="instruction">DEFB $7D,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c18"></span>8C18</td>
+<td class="instruction">DEFB $73,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c1a"></span>8C1A</td>
+<td class="instruction">DEFB $4F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c1c"></span>8C1C</td>
+<td class="instruction">DEFB $3F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c1e"></span>8C1E</td>
+<td class="instruction">DEFB $1F,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c20"></span>8C20</td>
+<td class="instruction">DEFB $0D,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c22"></span>8C22</td>
+<td class="instruction">DEFB $08,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c24"></span>8C24</td>
+<td class="instruction">DEFB $07,$C0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8B3F.html">8B3F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8b56">Map</a></td>
+<td class="next">
+Next: <a href="8C26.html">8C26</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/35670.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

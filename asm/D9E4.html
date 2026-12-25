@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at D9E4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at D9E4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at D9E4" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at D9E4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D9E4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D9E4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at D9E4",
+"name": "Yie Ar Kung Fu 2: Data at D9E4",
+"description": "Yie Ar Kung Fu 2: Data at D9E4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D9E4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D9E4"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D9E4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D9D6.html">D9D6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d9e4">Map</a></td>
+<td class="next">
+Next: <a href="DAA6.html">DAA6</a>
+</td>
+</tr>
+</table>
+<div class="description">D9E4: Graphics: Yen-Pei Flying</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d9e4"></span>
+<div class="comments">
+<div class="paragraph">
+Second attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_YenPeiFlying</td>
+<td class="address-1"><span id="d9e4"></span>D9E4</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9e5"></span>D9E5</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9e6"></span>D9E6</td>
+<td class="instruction">DEFB $00,$00,$00,$E0,$00,$00</td>
+<td class="comment-1" rowspan="32"><img alt="yen-pei-flying" src="../images/udgs/yen-pei-flying.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9ec"></span>D9EC</td>
+<td class="instruction">DEFB $00,$00,$01,$FC,$C0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9f2"></span>D9F2</td>
+<td class="instruction">DEFB $00,$00,$00,$1F,$6F,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9f8"></span>D9F8</td>
+<td class="instruction">DEFB $00,$00,$07,$C7,$77,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9fe"></span>D9FE</td>
+<td class="instruction">DEFB $00,$00,$0F,$F1,$FF,$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da04"></span>DA04</td>
+<td class="instruction">DEFB $00,$00,$3F,$FF,$BF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da0a"></span>DA0A</td>
+<td class="instruction">DEFB $00,$00,$00,$3F,$DE,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da10"></span>DA10</td>
+<td class="instruction">DEFB $06,$01,$FF,$08,$6C,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da16"></span>DA16</td>
+<td class="instruction">DEFB $7F,$83,$FF,$F3,$88,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da1c"></span>DA1C</td>
+<td class="instruction">DEFB $9F,$77,$FF,$FB,$E0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da22"></span>DA22</td>
+<td class="instruction">DEFB $3E,$EF,$FF,$FB,$FC,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da28"></span>DA28</td>
+<td class="instruction">DEFB $0F,$EF,$FF,$FD,$FC,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da2e"></span>DA2E</td>
+<td class="instruction">DEFB $0F,$DF,$FF,$FD,$FC,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da34"></span>DA34</td>
+<td class="instruction">DEFB $07,$DF,$FF,$FE,$E0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da3a"></span>DA3A</td>
+<td class="instruction">DEFB $01,$DF,$FF,$FE,$C0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da40"></span>DA40</td>
+<td class="instruction">DEFB $00,$DF,$FF,$FF,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da46"></span>DA46</td>
+<td class="instruction">DEFB $00,$6F,$FF,$FE,$C0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da4c"></span>DA4C</td>
+<td class="instruction">DEFB $00,$0F,$FF,$FD,$C0,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da52"></span>DA52</td>
+<td class="instruction">DEFB $00,$16,$0F,$FB,$80,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da58"></span>DA58</td>
+<td class="instruction">DEFB $00,$35,$F7,$F7,$80,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da5e"></span>DA5E</td>
+<td class="instruction">DEFB $00,$3B,$BB,$CF,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da64"></span>DA64</td>
+<td class="instruction">DEFB $00,$77,$BC,$3F,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da6a"></span>DA6A</td>
+<td class="instruction">DEFB $00,$76,$ED,$FE,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da70"></span>DA70</td>
+<td class="instruction">DEFB $00,$77,$5D,$FC,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da76"></span>DA76</td>
+<td class="instruction">DEFB $00,$7B,$FB,$F8,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da7c"></span>DA7C</td>
+<td class="instruction">DEFB $00,$7C,$E7,$F0,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da82"></span>DA82</td>
+<td class="instruction">DEFB $00,$7F,$1F,$E0,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da88"></span>DA88</td>
+<td class="instruction">DEFB $00,$7F,$FF,$C0,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da8e"></span>DA8E</td>
+<td class="instruction">DEFB $00,$7F,$FE,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da94"></span>DA94</td>
+<td class="instruction">DEFB $00,$3F,$E0,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da9a"></span>DA9A</td>
+<td class="instruction">DEFB $00,$38,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="daa0"></span>DAA0</td>
+<td class="instruction">DEFB $00,$78,$00,$00,$00,$00</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D9D6.html">D9D6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d9e4">Map</a></td>
+<td class="next">
+Next: <a href="DAA6.html">DAA6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/55780.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

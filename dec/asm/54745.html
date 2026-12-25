@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 54745</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 54745. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 54745" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 54745. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54745.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54745.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 54745",
+"name": "Yie Ar Kung Fu 2: Routine at 54745",
+"description": "Yie Ar Kung Fu 2: Routine at 54745. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54745.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 54745"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54745.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54725.html">54725</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54745">Map</a></td>
+<td class="next">
+Next: <a href="54766.html">54766</a>
+</td>
+</tr>
+</table>
+<div class="description">54745: Face Player Right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="54899.html">Player_LowKick</a>, <a href="54990.html">Move_Player_For_Frame</a>, <a href="55090.html">Player_HighKick</a>, <a href="55186.html">Player_Walk</a>, <a href="55472.html">Move_Player_In_Jump</a>, <a href="55709.html">Animate_Victory</a> and <a href="55766.html">Stand_Player_Facing_Right</a>.
+</div>
+<div class="paragraph">
+Mirrors all of the player's frames, if they aren't already facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Face_Player_Right</td>
+<td class="address-2"><span id="54745"></span>54745</td>
+<td class="instruction">LD A,(54529)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="54529.html">PlayerDirection</a> is already set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54748"></span>54748</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54749"></span>54749</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54750"></span>54750</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="54529.html">PlayerDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54752"></span>54752</td>
+<td class="instruction">LD (54529),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54755"></span>54755</td>
+<td class="instruction">LD B,7</td>
+<td class="comment-1" rowspan="1">Start from <a href="34000.html#34863">Graphics_LeeYoung_FlyingKick</a>. This is also the counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54757"></span>
+<div class="comments">
+<div class="paragraph">
+The graphics are changed in place, so this only happens when the player turns around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Face_Player_Right_Loop</td>
+<td class="address-2"><span id="54757"></span>54757</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Call <a href="51771.html">Mirror_Sprite</a> for this sprite, with the counter kept on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54758"></span>54758</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54759"></span>54759</td>
+<td class="instruction">CALL <a href="51771.html">Mirror_Sprite</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54762"></span>54762</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54763"></span>54763</td>
+<td class="instruction">DJNZ <a href="54745.html#54757">Face_Player_Right_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="54745.html#54757">Face_Player_Right_Loop</a> until all of the sprites are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54765"></span>54765</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54725.html">54725</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54745">Map</a></td>
+<td class="next">
+Next: <a href="54766.html">54766</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/D5D9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

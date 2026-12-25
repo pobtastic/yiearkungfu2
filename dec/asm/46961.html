@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 46961</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 46961. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 46961" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 46961. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/46961.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/46961.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 46961",
+"name": "Yie Ar Kung Fu 2: Routine at 46961",
+"description": "Yie Ar Kung Fu 2: Routine at 46961. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/46961.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46961"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/46961.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46947.html">46947</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46961">Map</a></td>
+<td class="next">
+Next: <a href="47083.html">47083</a>
+</td>
+</tr>
+</table>
+<div class="description">46961: Attack With Pigtail</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="46639.html">Update_Pigtail</a>.
+</div>
+<div class="paragraph">
+Extends the pigtail, and checks if the end of it has touched the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Attack_With_Pigtail</td>
+<td class="address-2"><span id="46961"></span>46961</td>
+<td class="instruction">LD A,(46385)</td>
+<td class="comment-1" rowspan="3">Move *<a href="46378.html#46385">WeaponStatus_PigtailStep</a> on to the next step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46964"></span>46964</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46965"></span>46965</td>
+<td class="instruction">LD (46385),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46968"></span>46968</td>
+<td class="instruction">LD HL,46947</td>
+<td class="comment-1" rowspan="5">Fetch the length for this step from <a href="46947.html">Table_PigtailAttackLengths</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46971"></span>46971</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46973"></span>46973</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46974"></span>46974</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46975"></span>46975</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46976"></span>46976</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46961.html#47054">Attack_With_Pigtail_Finished</a> if this is the end of the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46977"></span>46977</td>
+<td class="instruction">JP Z,<a href="46961.html#47054">Attack_With_Pigtail_Finished</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46980"></span>46980</td>
+<td class="instruction">LD (46637),A</td>
+<td class="comment-1" rowspan="1">Write the length to *<a href="46637.html">PigtailLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46983"></span>46983</td>
+<td class="instruction">CALL <a href="46639.html#46877">Update_Pigtail_TrimGraphics</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46639.html#46877">Update_Pigtail_TrimGraphics</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46986"></span>46986</td>
+<td class="instruction">LD A,(46382)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="46378.html#46382">WeaponStatus_PigtailCanHit</a> is not set, as it has already hit the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46989"></span>46989</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46990"></span>46990</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46991"></span>46991</td>
+<td class="instruction">LD A,(23814)</td>
+<td class="comment-1" rowspan="2">Fetch the length which is on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46994"></span>46994</td>
+<td class="instruction">SUB 54</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46996"></span>46996</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Return if this is less than 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46998"></span>46998</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46999"></span>
+<div class="comments">
+<div class="paragraph">
+Look at the screen just past the end of the pigtail, on the row above it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46999"></span>46999</td>
+<td class="instruction">LD HL,44384</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44384.html">Table_PixelRowAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47002"></span>47002</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="2">Store the width of the pigtail in bytes in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47003"></span>47003</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47004"></span>47004</td>
+<td class="instruction">LD A,(23817)</td>
+<td class="comment-1" rowspan="2">Fetch the pigtail's vertical position, and move up by one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47007"></span>47007</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47008"></span>47008</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="4">Move to the entry for this row in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47010"></span>47010</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47011"></span>47011</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47012"></span>47012</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47013"></span>47013</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the screen address of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47014"></span>47014</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47015"></span>47015</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47016"></span>47016</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47017"></span>47017</td>
+<td class="instruction">LD A,(23816)</td>
+<td class="comment-1" rowspan="7">Add the column which the pigtail is in.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47020"></span>47020</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47022"></span>47022</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47024"></span>47024</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47026"></span>47026</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47028"></span>47028</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47029"></span>47029</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47030"></span>47030</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">Store the width of the pigtail in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47032"></span>47032</td>
+<td class="instruction">LD E,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47033"></span>47033</td>
+<td class="instruction">LD B,240</td>
+<td class="comment-1" rowspan="1">Use the left half of the byte when facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47035"></span>47035</td>
+<td class="instruction">LD A,(49006)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46961.html#47044">Attack_With_Pigtail_TestHit</a> if the opponent is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47038"></span>47038</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47039"></span>47039</td>
+<td class="instruction">JR Z,<a href="46961.html#47044">Attack_With_Pigtail_TestHit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47041"></span>47041</td>
+<td class="instruction">LD B,15</td>
+<td class="comment-1" rowspan="1">Use the right half of the byte when facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47043"></span>47043</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the far end of the pigtail.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47044"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> is now at the far end of the pigtail, on the row above it. <span class="register">B</span> picks one half of this byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Attack_With_Pigtail_TestHit</td>
+<td class="address-2"><span id="47044"></span>47044</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Return if there is nothing there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47045"></span>47045</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47046"></span>47046</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47047"></span>47047</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="46378.html#46382">WeaponStatus_PigtailCanHit</a>, so that it can only hit the player once.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47048"></span>47048</td>
+<td class="instruction">LD (46382),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47051"></span>47051</td>
+<td class="instruction">JP <a href="50298.html">Hit_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="50298.html">Hit_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47054"></span>
+<div class="comments">
+<div class="paragraph">
+The attack is over, so the pigtail goes back to waving around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Attack_With_Pigtail_Finished</td>
+<td class="address-2"><span id="47054"></span>47054</td>
+<td class="instruction">LD (46381),A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="46378.html#46381">WeaponStatus_InUse</a> and *<a href="46378.html#46385">WeaponStatus_PigtailStep</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47057"></span>47057</td>
+<td class="instruction">LD (46385),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47060"></span>47060</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="46637.html">PigtailLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47061"></span>47061</td>
+<td class="instruction">LD (46637),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47064"></span>47064</td>
+<td class="instruction">LD A,(46636)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="46636.html">PigtailDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47067"></span>47067</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0, to point behind the opponent again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47069"></span>47069</td>
+<td class="instruction">LD (46636),A</td>
+<td class="comment-1" rowspan="1">Write it back to *<a href="46636.html">PigtailDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47072"></span>47072</td>
+<td class="instruction">LD A,43</td>
+<td class="comment-1" rowspan="2">Put the opponent back to the <a href="48345.html">standing</a> frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47074"></span>47074</td>
+<td class="instruction">LD (23782),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47077"></span>47077</td>
+<td class="instruction">CALL <a href="48784.html#48788">Set_Opponent_Height</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48784.html#48788">Set_Opponent_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47080"></span>47080</td>
+<td class="instruction">JP <a href="46639.html#46664">Update_Pigtail_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46639.html#46664">Update_Pigtail_Draw</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46947.html">46947</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46961">Map</a></td>
+<td class="next">
+Next: <a href="47083.html">47083</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/B771.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

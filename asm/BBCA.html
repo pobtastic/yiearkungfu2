@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at BBCA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at BBCA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at BBCA" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at BBCA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BBCA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BBCA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at BBCA",
+"name": "Yie Ar Kung Fu 2: Routine at BBCA",
+"description": "Yie Ar Kung Fu 2: Routine at BBCA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BBCA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at BBCA"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BBCA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BBC9.html">BBC9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bbca">Map</a></td>
+<td class="next">
+Next: <a href="BC02.html">BC02</a>
+</td>
+</tr>
+</table>
+<div class="description">BBCA: Move Lightning</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the lightning and checks if it has hit the player. It travels diagonally towards the ground.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Lightning</td>
+<td class="address-2"><span id="bbca"></span>BBCA</td>
+<td class="instruction">CALL <a href="BC17.html">Update_Attack_Pose</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BC17.html">Update_Attack_Pose</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbcd"></span>BBCD</td>
+<td class="instruction">CALL <a href="BC7A.html">Test_Weapon_Hits_Player</a></td>
+<td class="comment-1" rowspan="2">Call <a href="BC7A.html">Test_Weapon_Hits_Player</a> and jump to <a href="BBCA.html#bbd8">Move_Lightning_Sideways</a> if the lightning has missed the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbd0"></span>BBD0</td>
+<td class="instruction">JR NC,<a href="BBCA.html#bbd8">Move_Lightning_Sideways</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbd2"></span>BBD2</td>
+<td class="instruction">CALL <a href="C47A.html">Hit_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C47A.html">Hit_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbd5"></span>BBD5</td>
+<td class="instruction">JP <a href="BC02.html">End_Lightning</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BC02.html">End_Lightning</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bbd8"></span>
+<div class="comments">
+<div class="paragraph">
+Move towards where the player was.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Lightning_Sideways</td>
+<td class="address-2"><span id="bbd8"></span>BBD8</td>
+<td class="instruction">LD A,($B9B0)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="B9B0.html">LightningSpeed</a> to <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbdb"></span>BBDB</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbdc"></span>BBDC</td>
+<td class="instruction">LD HL,$5D08</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the horizontal position of the lightning.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbdf"></span>BBDF</td>
+<td class="instruction">LD A,($B898)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="BBCA.html#bbea">Move_Lightning_Right</a> if *<a href="B898.html">WeaponDirection</a> is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbe2"></span>BBE2</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbe3"></span>BBE3</td>
+<td class="instruction">JR Z,<a href="BBCA.html#bbea">Move_Lightning_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbe5"></span>BBE5</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbe6"></span>BBE6</td>
+<td class="instruction">SUB D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbe7"></span>BBE7</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbe8"></span>BBE8</td>
+<td class="instruction">JR <a href="BBCA.html#bbed">Move_Lightning_TestEdges</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BBCA.html#bbed">Move_Lightning_TestEdges</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bbea"></span>
+<div class="comments">
+<div class="paragraph">
+The lightning is moving right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Lightning_Right</td>
+<td class="address-2"><span id="bbea"></span>BBEA</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbeb"></span>BBEB</td>
+<td class="instruction">ADD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbec"></span>BBEC</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bbed"></span>
+<div class="comments">
+<div class="paragraph">
+The lightning has moved across, so see if it is still on the screen before moving it down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Lightning_TestEdges</td>
+<td class="address-2"><span id="bbed"></span>BBED</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="BC02.html">End_Lightning</a> if the lightning is at either side of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbee"></span>BBEE</td>
+<td class="instruction">CP $F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbf0"></span>BBF0</td>
+<td class="instruction">JR NC,<a href="BC02.html">End_Lightning</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbf2"></span>BBF2</td>
+<td class="instruction">CP $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbf4"></span>BBF4</td>
+<td class="instruction">JR C,<a href="BC02.html">End_Lightning</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbf6"></span>BBF6</td>
+<td class="instruction">LD HL,$5D09</td>
+<td class="comment-1" rowspan="4">Move down by 04 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbf9"></span>BBF9</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbfa"></span>BBFA</td>
+<td class="instruction">ADD A,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbfc"></span>BBFC</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbfd"></span>BBFD</td>
+<td class="instruction">CP $99</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BC02.html">End_Lightning</a> if the lightning has reached the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bbff"></span>BBFF</td>
+<td class="instruction">JR NC,<a href="BC02.html">End_Lightning</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bc01"></span>BC01</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BBC9.html">BBC9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bbca">Map</a></td>
+<td class="next">
+Next: <a href="BC02.html">BC02</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/48074.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

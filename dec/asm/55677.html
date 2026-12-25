@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 55677</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 55677. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 55677" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 55677. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/55677.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/55677.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 55677",
+"name": "Yie Ar Kung Fu 2: Data at 55677",
+"description": "Yie Ar Kung Fu 2: Data at 55677. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/55677.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 55677"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/55677.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55647.html">55647</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55677">Map</a></td>
+<td class="next">
+Next: <a href="55709.html">55709</a>
+</td>
+</tr>
+</table>
+<div class="description">55677: Table: Victory Animation</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The frames to use when the player wins. Each one is a sprite ID and a direction, where 1 is right and 255 is left. The first entry isn't used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_VictoryAnimation</td>
+<td class="address-1"><span id="55677"></span>55677</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55679"></span>55679</td>
+<td class="instruction">DEFB 3,255</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34262">Graphics_LeeYoung_Punching</a>, facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55681"></span>55681</td>
+<td class="instruction">DEFB 5,1</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34515">Graphics_LeeYoung_LowKick</a>, facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55683"></span>55683</td>
+<td class="instruction">DEFB 5,255</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34515">Graphics_LeeYoung_LowKick</a>, facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55685"></span>55685</td>
+<td class="instruction">DEFB 3,1</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34262">Graphics_LeeYoung_Punching</a>, facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55687"></span>55687</td>
+<td class="instruction">DEFB 6,255</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34689">Graphics_LeeYoung_HighKick</a>, facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55689"></span>55689</td>
+<td class="instruction">DEFB 6,1</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34689">Graphics_LeeYoung_HighKick</a>, facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55691"></span>55691</td>
+<td class="instruction">DEFB 1,255</td>
+<td class="comment-1" rowspan="1"><a href="34000.html">Graphics_LeeYoung</a>, facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55693"></span>55693</td>
+<td class="instruction">DEFB 3,1</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34262">Graphics_LeeYoung_Punching</a>, facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55695"></span>55695</td>
+<td class="instruction">DEFB 5,255</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34515">Graphics_LeeYoung_LowKick</a>, facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55697"></span>55697</td>
+<td class="instruction">DEFB 5,1</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34515">Graphics_LeeYoung_LowKick</a>, facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55699"></span>55699</td>
+<td class="instruction">DEFB 3,255</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34262">Graphics_LeeYoung_Punching</a>, facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55701"></span>55701</td>
+<td class="instruction">DEFB 6,1</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34689">Graphics_LeeYoung_HighKick</a>, facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55703"></span>55703</td>
+<td class="instruction">DEFB 6,255</td>
+<td class="comment-1" rowspan="1"><a href="34000.html#34689">Graphics_LeeYoung_HighKick</a>, facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55705"></span>55705</td>
+<td class="instruction">DEFB 1,1</td>
+<td class="comment-1" rowspan="1"><a href="34000.html">Graphics_LeeYoung</a>, facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55707"></span>55707</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55647.html">55647</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55677">Map</a></td>
+<td class="next">
+Next: <a href="55709.html">55709</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/D97D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at D8FC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at D8FC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at D8FC" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at D8FC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D8FC.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D8FC.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at D8FC",
+"name": "Yie Ar Kung Fu 2: Routine at D8FC",
+"description": "Yie Ar Kung Fu 2: Routine at D8FC. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D8FC.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D8FC"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D8FC.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D8E7.html">D8E7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d8fc">Map</a></td>
+<td class="next">
+Next: <a href="D949.html">D949</a>
+</td>
+</tr>
+</table>
+<div class="description">D8FC: Player: Flying Kick</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D805.html">Player_Jump</a>.
+</div>
+<div class="paragraph">
+Handles the flying kick, which is fire in the middle of a jump.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Jump counter</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_FlyingKick</td>
+<td class="address-2"><span id="d8fc"></span>D8FC</td>
+<td class="instruction">LD ($D50A),A</td>
+<td class="comment-1" rowspan="1">Write the step to *<a href="D50A.html">JumpCounterCopy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ff"></span>D8FF</td>
+<td class="instruction">LD A,($D508)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D8FC.html#d934">Player_FlyingKick_Continue</a> if the player is already kicking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d902"></span>D902</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d903"></span>D903</td>
+<td class="instruction">JR NZ,<a href="D8FC.html#d934">Player_FlyingKick_Continue</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d905"></span>D905</td>
+<td class="instruction">LD A,($D509)</td>
+<td class="comment-1" rowspan="3">Return if a kick has already been used in this jump.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d908"></span>D908</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d909"></span>D909</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d90a"></span>D90A</td>
+<td class="instruction">LD A,($D50A)</td>
+<td class="comment-1" rowspan="3">Return if this is less than 06 steps into the jump.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d90d"></span>D90D</td>
+<td class="instruction">CP $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d90f"></span>D90F</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d910"></span>D910</td>
+<td class="instruction">LD A,($AF6E)</td>
+<td class="comment-1" rowspan="3">Return if fire hasn't been let go since the start of the jump.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d913"></span>D913</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d914"></span>D914</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d915"></span>D915</td>
+<td class="instruction">CALL <a href="D448.html">Test_Fire</a></td>
+<td class="comment-1" rowspan="2">Call <a href="D448.html">Test_Fire</a> and return if fire isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d918"></span>D918</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d919"></span>D919</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Write 04 to *<a href="D508.html">FlyingKickTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d91b"></span>D91B</td>
+<td class="instruction">LD ($D508),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d91e"></span>D91E</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="84D0.html#882f">Graphics_LeeYoung_FlyingKick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d920"></span>D920</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d923"></span>D923</td>
+<td class="instruction">LD ($D509),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="D509.html">FlyingKickUsedFlag</a> as well, as it only needs to be something other than 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d926"></span>D926</td>
+<td class="instruction">LD A,($D501)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="D501.html">PlayerDirection</a> to *<a href="D50B.html">FlyingKickDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d929"></span>D929</td>
+<td class="instruction">LD ($D50B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d92c"></span>D92C</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Return if the player is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d92d"></span>D92D</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d92e"></span>D92E</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="2">Call <a href="D6CE.html">Move_Player_For_Frame</a> for the start of a flying kick.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d930"></span>D930</td>
+<td class="instruction">CALL <a href="D6CE.html">Move_Player_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d933"></span>D933</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d934"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_FlyingKick_Continue</td>
+<td class="address-2"><span id="d934"></span>D934</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="D508.html">FlyingKickTimer</a> by one, and return if it isn't 00 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d935"></span>D935</td>
+<td class="instruction">LD ($D508),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d938"></span>D938</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d939"></span>D939</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Set the player back to <a href="84D0.html#8680">Graphics_LeeYoung_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d93b"></span>D93B</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d93e"></span>D93E</td>
+<td class="instruction">LD A,($D50B)</td>
+<td class="comment-1" rowspan="3">Return if the kick was to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d941"></span>D941</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d942"></span>D942</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d943"></span>D943</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Call <a href="D6CE.html">Move_Player_For_Frame</a> for the end of a flying kick.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d945"></span>D945</td>
+<td class="instruction">CALL <a href="D6CE.html">Move_Player_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d948"></span>D948</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D8E7.html">D8E7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d8fc">Map</a></td>
+<td class="next">
+Next: <a href="D949.html">D949</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/55548.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

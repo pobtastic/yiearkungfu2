@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at C294</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at C294. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at C294" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at C294. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C294.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C294.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at C294",
+"name": "Yie Ar Kung Fu 2: Routine at C294",
+"description": "Yie Ar Kung Fu 2: Routine at C294. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C294.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C294"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C294.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C280.html">C280</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c294">Map</a></td>
+<td class="next">
+Next: <a href="C416.html">C416</a>
+</td>
+</tr>
+</table>
+<div class="description">C294: Opponent: Choose Move</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reads the controls for the opponent, from the second player or from <a href="B2A6.html">Choose_Opponent_Move</a>, and starts the move which they ask for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove</td>
+<td class="address-2"><span id="c294"></span>C294</td>
+<td class="instruction">LD A,($DB2A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C294.html#c2a4">Opponent_ChooseMove_SecondPlayer</a> if *<a href="DB2A.html">TwoPlayerFlag</a> is set, as the second player is in control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c297"></span>C297</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c298"></span>C298</td>
+<td class="instruction">JR NZ,<a href="C294.html#c2a4">Opponent_ChooseMove_SecondPlayer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c29a"></span>C29A</td>
+<td class="instruction">CALL <a href="B2A6.html">Choose_Opponent_Move</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B2A6.html">Choose_Opponent_Move</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c29d"></span>
+<div class="comments">
+<div class="paragraph">
+The computer sets a bit for each control it wants to use, but the keys are the other way around, so flip them to match.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c29d"></span>C29D</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Flip all of the bits.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c29e"></span>C29E</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c29f"></span>C29F</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2a1"></span>C2A1</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Store the controls in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2a2"></span>C2A2</td>
+<td class="instruction">JR <a href="C294.html#c2a7">Opponent_ChooseMove_TestControls</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C294.html#c2a7">Opponent_ChooseMove_TestControls</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2a4"></span>
+<div class="comments">
+<div class="paragraph">
+Read the keyboard for the second player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_SecondPlayer</td>
+<td class="address-2"><span id="c2a4"></span>C2A4</td>
+<td class="instruction">CALL <a href="C52C.html">Read_Second_Player_Keys</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C52C.html">Read_Second_Player_Keys</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2a7"></span>
+<div class="comments">
+<div class="paragraph">
+From here on, <span class="register">C</span> holds the controls with a bit reset for each one in use: right, left, down, up and fire for bits 0-4. <span class="register">B</span> has the attacks which are still being held from last time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestControls</td>
+<td class="address-2"><span id="c2a7"></span>C2A7</td>
+<td class="instruction">LD A,($C427)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="C427.html">OpponentControls</a> to <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2aa"></span>C2AA</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ab"></span>C2AB</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C294.html#c3f9">Opponent_ChooseMove_Stand</a> if no controls are in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ac"></span>C2AC</td>
+<td class="instruction">XOR %00011111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ae"></span>C2AE</td>
+<td class="instruction">JP Z,<a href="C294.html#c3f9">Opponent_ChooseMove_Stand</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b1"></span>C2B1</td>
+<td class="instruction">LD A,($DB07)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="DB07.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b4"></span>C2B4</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b6"></span>C2B6</td>
+<td class="instruction">JR NZ,<a href="C294.html#c2bf">Opponent_ChooseMove_TestUpRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C294.html#c2bf">Opponent_ChooseMove_TestUpRight</a> if this isn't Yen-Pei.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b8"></span>C2B8</td>
+<td class="instruction">LD A,($B52D)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C294.html#c3f9">Opponent_ChooseMove_Stand</a> if *<a href="B52A.html#b52d">WeaponStatus_InUse</a> is set, as Yen-Pei can't move while attacking with the pigtail.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2bb"></span>C2BB</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2bc"></span>C2BC</td>
+<td class="instruction">JP NZ,<a href="C294.html#c3f9">Opponent_ChooseMove_Stand</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2bf"></span>
+<div class="comments">
+<div class="paragraph">
+The first attack is up with left or right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestUpRight</td>
+<td class="address-2"><span id="c2bf"></span>C2BF</td>
+<td class="instruction">BIT 3,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c301">Opponent_ChooseMove_UpLeftReleased</a> if up is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c1"></span>C2C1</td>
+<td class="instruction">JR NZ,<a href="C294.html#c301">Opponent_ChooseMove_UpLeftReleased</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c3"></span>C2C3</td>
+<td class="instruction">BIT 0,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c2ee">Opponent_ChooseMove_UpRightReleased</a> if right is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c5"></span>C2C5</td>
+<td class="instruction">JR NZ,<a href="C294.html#c2ee">Opponent_ChooseMove_UpRightReleased</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c7"></span>C2C7</td>
+<td class="instruction">BIT 0,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c2f2">Opponent_ChooseMove_TestUpLeft</a> if this is still being held from last time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c9"></span>C2C9</td>
+<td class="instruction">JR NZ,<a href="C294.html#c2f2">Opponent_ChooseMove_TestUpLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2cb"></span>C2CB</td>
+<td class="instruction">SET 0,B</td>
+<td class="comment-1" rowspan="1">Set bit 0, so that it only counts once.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2cd"></span>C2CD</td>
+<td class="instruction">CALL <a href="BF65.html">Face_Opponent_Right</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BF65.html">Face_Opponent_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2d0"></span>
+<div class="comments">
+<div class="paragraph">
+Start the first attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_FirstAttack</td>
+<td class="address-2"><span id="c2d0"></span>C2D0</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="C11E.html#c11f">C11F</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2d2"></span>C2D2</td>
+<td class="instruction">LD ($C11F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2d5"></span>C2D5</td>
+<td class="instruction">LD HL,$BE39</td>
+<td class="comment-1" rowspan="2">Call <a href="C1A4.html">Fetch_Attack_Shift</a> with <span class="register">HL</span> pointing at <a href="BE39.html">Table_AttackShifts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2d8"></span>C2D8</td>
+<td class="instruction">CALL <a href="C1A4.html">Fetch_Attack_Shift</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2db"></span>C2DB</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Move the opponent left by this distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2dc"></span>C2DC</td>
+<td class="instruction">LD A,($5CE8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2df"></span>C2DF</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2e0"></span>C2E0</td>
+<td class="instruction">LD ($5CE8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2e3"></span>C2E3</td>
+<td class="instruction">LD A,$2D</td>
+<td class="comment-1" rowspan="2">Set the opponent to the <a href="BCD9.html">first attack</a> frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2e5"></span>C2E5</td>
+<td class="instruction">LD ($5CE6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2e8"></span>C2E8</td>
+<td class="instruction">CALL <a href="BE90.html">Set_Opponent_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BE90.html">Set_Opponent_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2eb"></span>C2EB</td>
+<td class="instruction">JP <a href="B62F.html#b648">Update_Pigtail_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B62F.html#b648">Update_Pigtail_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2ee"></span>
+<div class="comments">
+<div class="paragraph">
+Up and right has been let go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_UpRightReleased</td>
+<td class="address-2"><span id="c2ee"></span>C2EE</td>
+<td class="instruction">LD A,$FE</td>
+<td class="comment-1" rowspan="3">Reset bit 0 of the attacks being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f0"></span>C2F0</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f1"></span>C2F1</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2f2"></span>
+<div class="comments">
+<div class="paragraph">
+Up and right isn't a new attack, so try up and left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestUpLeft</td>
+<td class="address-2"><span id="c2f2"></span>C2F2</td>
+<td class="instruction">BIT 1,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c301">Opponent_ChooseMove_UpLeftReleased</a> if left is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f4"></span>C2F4</td>
+<td class="instruction">JR NZ,<a href="C294.html#c301">Opponent_ChooseMove_UpLeftReleased</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f6"></span>C2F6</td>
+<td class="instruction">BIT 1,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c305">Opponent_ChooseMove_TestDownRight</a> if this is still being held from last time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f8"></span>C2F8</td>
+<td class="instruction">JR NZ,<a href="C294.html#c305">Opponent_ChooseMove_TestDownRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2fa"></span>C2FA</td>
+<td class="instruction">SET 1,B</td>
+<td class="comment-1" rowspan="1">Set bit 1, so that it only counts once.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2fc"></span>C2FC</td>
+<td class="instruction">CALL <a href="BF34.html">Face_Opponent_Left</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BF34.html">Face_Opponent_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ff"></span>C2FF</td>
+<td class="instruction">JR <a href="C294.html#c2d0">Opponent_ChooseMove_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C294.html#c2d0">Opponent_ChooseMove_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c301"></span>
+<div class="comments">
+<div class="paragraph">
+Up and left has been let go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_UpLeftReleased</td>
+<td class="address-2"><span id="c301"></span>C301</td>
+<td class="instruction">LD A,$FD</td>
+<td class="comment-1" rowspan="3">Reset bit 1 of the attacks being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c303"></span>C303</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c304"></span>C304</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c305"></span>
+<div class="comments">
+<div class="paragraph">
+The third attack is down with left or right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestDownRight</td>
+<td class="address-2"><span id="c305"></span>C305</td>
+<td class="instruction">BIT 2,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c347">Opponent_ChooseMove_DownLeftReleased</a> if down is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c307"></span>C307</td>
+<td class="instruction">JR NZ,<a href="C294.html#c347">Opponent_ChooseMove_DownLeftReleased</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c309"></span>C309</td>
+<td class="instruction">BIT 0,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c334">Opponent_ChooseMove_DownRightReleased</a> if right is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c30b"></span>C30B</td>
+<td class="instruction">JR NZ,<a href="C294.html#c334">Opponent_ChooseMove_DownRightReleased</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c30d"></span>C30D</td>
+<td class="instruction">BIT 2,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c338">Opponent_ChooseMove_TestDownLeft</a> if this is still being held from last time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c30f"></span>C30F</td>
+<td class="instruction">JR NZ,<a href="C294.html#c338">Opponent_ChooseMove_TestDownLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c311"></span>C311</td>
+<td class="instruction">SET 2,B</td>
+<td class="comment-1" rowspan="1">Set bit 2, so that it only counts once.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c313"></span>C313</td>
+<td class="instruction">CALL <a href="BF65.html">Face_Opponent_Right</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BF65.html">Face_Opponent_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c316"></span>
+<div class="comments">
+<div class="paragraph">
+Start the third attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_ThirdAttack</td>
+<td class="address-2"><span id="c316"></span>C316</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="C11E.html#c121">C121</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c318"></span>C318</td>
+<td class="instruction">LD ($C121),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c31b"></span>C31B</td>
+<td class="instruction">LD A,$2F</td>
+<td class="comment-1" rowspan="2">Set the opponent to the <a href="BCD9.html">third attack</a> frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c31d"></span>C31D</td>
+<td class="instruction">LD ($5CE6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c320"></span>C320</td>
+<td class="instruction">LD HL,$BE3B</td>
+<td class="comment-1" rowspan="2">Call <a href="C1A4.html">Fetch_Attack_Shift</a> with <span class="register">HL</span> pointing at <a href="BE39.html">BE3B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c323"></span>C323</td>
+<td class="instruction">CALL <a href="C1A4.html">Fetch_Attack_Shift</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c326"></span>C326</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Move the opponent left by this distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c327"></span>C327</td>
+<td class="instruction">LD A,($5CE8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c32a"></span>C32A</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c32b"></span>C32B</td>
+<td class="instruction">LD ($5CE8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c32e"></span>C32E</td>
+<td class="instruction">CALL <a href="BE90.html">Set_Opponent_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BE90.html">Set_Opponent_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c331"></span>C331</td>
+<td class="instruction">JP <a href="B62F.html#b648">Update_Pigtail_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B62F.html#b648">Update_Pigtail_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c334"></span>
+<div class="comments">
+<div class="paragraph">
+Down and right has been let go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_DownRightReleased</td>
+<td class="address-2"><span id="c334"></span>C334</td>
+<td class="instruction">LD A,$FB</td>
+<td class="comment-1" rowspan="3">Reset bit 2 of the attacks being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c336"></span>C336</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c337"></span>C337</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c338"></span>
+<div class="comments">
+<div class="paragraph">
+Down and right isn't a new attack, so try down and left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestDownLeft</td>
+<td class="address-2"><span id="c338"></span>C338</td>
+<td class="instruction">BIT 1,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c347">Opponent_ChooseMove_DownLeftReleased</a> if left is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33a"></span>C33A</td>
+<td class="instruction">JR NZ,<a href="C294.html#c347">Opponent_ChooseMove_DownLeftReleased</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33c"></span>C33C</td>
+<td class="instruction">BIT 3,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c34b">Opponent_ChooseMove_TestFire</a> if this is still being held from last time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33e"></span>C33E</td>
+<td class="instruction">JR NZ,<a href="C294.html#c34b">Opponent_ChooseMove_TestFire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c340"></span>C340</td>
+<td class="instruction">SET 3,B</td>
+<td class="comment-1" rowspan="1">Set bit 3, so that it only counts once.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c342"></span>C342</td>
+<td class="instruction">CALL <a href="BF34.html">Face_Opponent_Left</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BF34.html">Face_Opponent_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c345"></span>C345</td>
+<td class="instruction">JR <a href="C294.html#c316">Opponent_ChooseMove_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C294.html#c316">Opponent_ChooseMove_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c347"></span>
+<div class="comments">
+<div class="paragraph">
+Down and left has been let go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_DownLeftReleased</td>
+<td class="address-2"><span id="c347"></span>C347</td>
+<td class="instruction">LD A,$F7</td>
+<td class="comment-1" rowspan="3">Reset bit 3 of the attacks being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c349"></span>C349</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c34a"></span>C34A</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c34b"></span>
+<div class="comments">
+<div class="paragraph">
+The second attack is fire on its own.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestFire</td>
+<td class="address-2"><span id="c34b"></span>C34B</td>
+<td class="instruction">BIT 4,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c37a">Opponent_ChooseMove_FireReleased</a> if fire is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c34d"></span>C34D</td>
+<td class="instruction">JR NZ,<a href="C294.html#c37a">Opponent_ChooseMove_FireReleased</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c34f"></span>C34F</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="C294.html#c37a">Opponent_ChooseMove_FireReleased</a> if any of the directions are in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c350"></span>C350</td>
+<td class="instruction">AND %00001111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c352"></span>C352</td>
+<td class="instruction">XOR %00001111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c354"></span>C354</td>
+<td class="instruction">JR NZ,<a href="C294.html#c37a">Opponent_ChooseMove_FireReleased</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c356"></span>C356</td>
+<td class="instruction">BIT 4,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c37e">Opponent_ChooseMove_TestDown</a> if this is still being held from last time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c358"></span>C358</td>
+<td class="instruction">JR NZ,<a href="C294.html#c37e">Opponent_ChooseMove_TestDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35a"></span>C35A</td>
+<td class="instruction">SET 4,B</td>
+<td class="comment-1" rowspan="1">Set bit 4, so that it only counts once.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35c"></span>C35C</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="C11E.html#c120">C120</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35e"></span>C35E</td>
+<td class="instruction">LD ($C120),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c361"></span>C361</td>
+<td class="instruction">LD A,$2E</td>
+<td class="comment-1" rowspan="2">Set the opponent to the <a href="BCD9.html">second attack</a> frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c363"></span>C363</td>
+<td class="instruction">LD ($5CE6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c366"></span>C366</td>
+<td class="instruction">LD HL,$BE3A</td>
+<td class="comment-1" rowspan="2">Call <a href="C1A4.html">Fetch_Attack_Shift</a> with <span class="register">HL</span> pointing at <a href="BE39.html">BE3A</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c369"></span>C369</td>
+<td class="instruction">CALL <a href="C1A4.html">Fetch_Attack_Shift</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c36c"></span>C36C</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Move the opponent left by this distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c36d"></span>C36D</td>
+<td class="instruction">LD A,($5CE8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c370"></span>C370</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c371"></span>C371</td>
+<td class="instruction">LD ($5CE8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c374"></span>C374</td>
+<td class="instruction">CALL <a href="BE90.html">Set_Opponent_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BE90.html">Set_Opponent_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c377"></span>C377</td>
+<td class="instruction">JP <a href="B62F.html#b648">Update_Pigtail_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B62F.html#b648">Update_Pigtail_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c37a"></span>
+<div class="comments">
+<div class="paragraph">
+Fire has been let go, or is being used with a direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_FireReleased</td>
+<td class="address-2"><span id="c37a"></span>C37A</td>
+<td class="instruction">LD A,$EF</td>
+<td class="comment-1" rowspan="3">Reset bit 4 of the attacks being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c37c"></span>C37C</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c37d"></span>C37D</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c37e"></span>
+<div class="comments">
+<div class="paragraph">
+Down on its own is to crouch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestDown</td>
+<td class="address-2"><span id="c37e"></span>C37E</td>
+<td class="instruction">BIT 2,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c399">Opponent_ChooseMove_TestRight</a> if down is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c380"></span>C380</td>
+<td class="instruction">JR NZ,<a href="C294.html#c399">Opponent_ChooseMove_TestRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c382"></span>C382</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="C294.html#c399">Opponent_ChooseMove_TestRight</a> if any other controls are in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c383"></span>C383</td>
+<td class="instruction">AND %00011011</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c385"></span>C385</td>
+<td class="instruction">XOR %00011011</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c387"></span>C387</td>
+<td class="instruction">JR NZ,<a href="C294.html#c399">Opponent_ChooseMove_TestRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c389"></span>C389</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="C11E.html#c122">C122</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c38b"></span>C38B</td>
+<td class="instruction">LD ($C122),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c38e"></span>C38E</td>
+<td class="instruction">LD A,$30</td>
+<td class="comment-1" rowspan="2">Set the opponent to the <a href="BCD9.html">crouching</a> frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c390"></span>C390</td>
+<td class="instruction">LD ($5CE6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c393"></span>C393</td>
+<td class="instruction">CALL <a href="BE90.html">Set_Opponent_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BE90.html">Set_Opponent_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c396"></span>C396</td>
+<td class="instruction">JP <a href="B62F.html#b648">Update_Pigtail_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B62F.html#b648">Update_Pigtail_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c399"></span>
+<div class="comments">
+<div class="paragraph">
+Left or right on its own is to walk, or to turn around when the opponent is facing the other way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestRight</td>
+<td class="address-2"><span id="c399"></span>C399</td>
+<td class="instruction">BIT 0,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c3bb">Opponent_ChooseMove_TestLeft</a> if right is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39b"></span>C39B</td>
+<td class="instruction">JR NZ,<a href="C294.html#c3bb">Opponent_ChooseMove_TestLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39d"></span>C39D</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="C294.html#c3bb">Opponent_ChooseMove_TestLeft</a> if any other controls are in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39e"></span>C39E</td>
+<td class="instruction">AND %00011110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a0"></span>C3A0</td>
+<td class="instruction">XOR %00011110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a2"></span>C3A2</td>
+<td class="instruction">JR NZ,<a href="C294.html#c3bb">Opponent_ChooseMove_TestLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a4"></span>C3A4</td>
+<td class="instruction">LD A,($BF6E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C294.html#c3ad">Opponent_ChooseMove_Walk</a> if the opponent is already facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a7"></span>C3A7</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a8"></span>C3A8</td>
+<td class="instruction">JR NZ,<a href="C294.html#c3ad">Opponent_ChooseMove_Walk</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3aa"></span>C3AA</td>
+<td class="instruction">JP <a href="BF65.html">Face_Opponent_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BF65.html">Face_Opponent_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3ad"></span>
+<div class="comments">
+<div class="paragraph">
+Start to walk.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_Walk</td>
+<td class="address-2"><span id="c3ad"></span>C3AD</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Write 01 to *<a href="C11E.html">OpponentMoveFlags</a> and *<a href="C426.html">OpponentSpeedTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3af"></span>C3AF</td>
+<td class="instruction">LD ($C11E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b2"></span>C3B2</td>
+<td class="instruction">LD ($C426),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b5"></span>C3B5</td>
+<td class="instruction">CALL <a href="BE90.html">Set_Opponent_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BE90.html">Set_Opponent_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b8"></span>C3B8</td>
+<td class="instruction">JP <a href="B62F.html#b648">Update_Pigtail_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B62F.html#b648">Update_Pigtail_Draw</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3bb"></span>
+<div class="comments">
+<div class="paragraph">
+Now do the same for left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestLeft</td>
+<td class="address-2"><span id="c3bb"></span>C3BB</td>
+<td class="instruction">BIT 1,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c3cf">Opponent_ChooseMove_TestWeapon</a> if left is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3bd"></span>C3BD</td>
+<td class="instruction">JR NZ,<a href="C294.html#c3cf">Opponent_ChooseMove_TestWeapon</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3bf"></span>C3BF</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="C294.html#c3cf">Opponent_ChooseMove_TestWeapon</a> if any other controls are in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c0"></span>C3C0</td>
+<td class="instruction">AND %00011101</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c2"></span>C3C2</td>
+<td class="instruction">XOR %00011101</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c4"></span>C3C4</td>
+<td class="instruction">JR NZ,<a href="C294.html#c3cf">Opponent_ChooseMove_TestWeapon</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c6"></span>C3C6</td>
+<td class="instruction">LD A,($BF6E)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C294.html#c3ad">Opponent_ChooseMove_Walk</a> if the opponent is already facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c9"></span>C3C9</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ca"></span>C3CA</td>
+<td class="instruction">JR Z,<a href="C294.html#c3ad">Opponent_ChooseMove_Walk</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3cc"></span>C3CC</td>
+<td class="instruction">JP <a href="BF34.html">Face_Opponent_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BF34.html">Face_Opponent_Left</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3cf"></span>
+<div class="comments">
+<div class="paragraph">
+Anything left over is for the weapon: up for a high one, or fire with a direction for the others.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestWeapon</td>
+<td class="address-2"><span id="c3cf"></span>C3CF</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the attacks being held to *<a href="C427.html">OpponentControls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d0"></span>C3D0</td>
+<td class="instruction">LD ($C427),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d3"></span>C3D3</td>
+<td class="instruction">BIT 3,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c3dd">Opponent_ChooseMove_TestLowWeapon</a> if up is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d5"></span>C3D5</td>
+<td class="instruction">JR NZ,<a href="C294.html#c3dd">Opponent_ChooseMove_TestLowWeapon</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d7"></span>C3D7</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="C11E.html#c123">C123</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d9"></span>C3D9</td>
+<td class="instruction">LD ($C123),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3dc"></span>C3DC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3dd"></span>
+<div class="comments">
+<div class="paragraph">
+The other two need fire as well.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestLowWeapon</td>
+<td class="address-2"><span id="c3dd"></span>C3DD</td>
+<td class="instruction">BIT 4,C</td>
+<td class="comment-1" rowspan="2">Return if fire is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3df"></span>C3DF</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e0"></span>C3E0</td>
+<td class="instruction">BIT 2,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c3ea">Opponent_ChooseMove_TestMiddleWeapon</a> if down is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e2"></span>C3E2</td>
+<td class="instruction">JR NZ,<a href="C294.html#c3ea">Opponent_ChooseMove_TestMiddleWeapon</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e4"></span>C3E4</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="C11E.html#c125">C125</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e6"></span>C3E6</td>
+<td class="instruction">LD ($C125),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e9"></span>C3E9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3ea"></span>
+<div class="comments">
+<div class="paragraph">
+Fire with left or right is for the middle weapon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestMiddleWeapon</td>
+<td class="address-2"><span id="c3ea"></span>C3EA</td>
+<td class="instruction">BIT 1,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c3f4">Opponent_ChooseMove_TestMiddleWeaponRight</a> if left is not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ec"></span>C3EC</td>
+<td class="instruction">JR NZ,<a href="C294.html#c3f4">Opponent_ChooseMove_TestMiddleWeaponRight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3ee"></span>
+<div class="comments">
+<div class="paragraph">
+Left and right both use the same weapon, which goes the way that the opponent is already facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_MiddleWeapon</td>
+<td class="address-2"><span id="c3ee"></span>C3EE</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="C11E.html#c124">C124</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f0"></span>C3F0</td>
+<td class="instruction">LD ($C124),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f3"></span>C3F3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3f4"></span>
+<div class="comments">
+<div class="paragraph">
+It wasn't left, so try right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_TestMiddleWeaponRight</td>
+<td class="address-2"><span id="c3f4"></span>C3F4</td>
+<td class="instruction">BIT 0,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C294.html#c3ee">Opponent_ChooseMove_MiddleWeapon</a> if right is in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f6"></span>C3F6</td>
+<td class="instruction">JR Z,<a href="C294.html#c3ee">Opponent_ChooseMove_MiddleWeapon</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f8"></span>C3F8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3f9"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing to do, so the opponent just stands still.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_Stand</td>
+<td class="address-2"><span id="c3f9"></span>C3F9</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="C427.html">OpponentControls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3fa"></span>C3FA</td>
+<td class="instruction">LD ($C427),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3fd"></span>C3FD</td>
+<td class="instruction">LD A,($B52D)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C294.html#c409">Opponent_ChooseMove_SetStanding</a> if *<a href="B52A.html#b52d">WeaponStatus_InUse</a> is not set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c400"></span>C400</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c401"></span>C401</td>
+<td class="instruction">JR Z,<a href="C294.html#c409">Opponent_ChooseMove_SetStanding</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c403"></span>C403</td>
+<td class="instruction">LD A,($DB07)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="DB07.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c406"></span>C406</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c408"></span>C408</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if this is Yen-Pei, who is still attacking with the pigtail.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c409"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the opponent as they are if they are in the middle of using a weapon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ChooseMove_SetStanding</td>
+<td class="address-2"><span id="c409"></span>C409</td>
+<td class="instruction">LD A,($BC4C)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="BC4C.html">OpponentAttackPoseFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40c"></span>C40C</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40d"></span>C40D</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c40e"></span>C40E</td>
+<td class="instruction">LD A,$2B</td>
+<td class="comment-1" rowspan="2">Set the opponent to the <a href="BCD9.html">standing</a> frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c410"></span>C410</td>
+<td class="instruction">LD ($5CE6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c413"></span>C413</td>
+<td class="instruction">JP <a href="BE90.html#be94">Set_Opponent_Height</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BE90.html#be94">Set_Opponent_Height</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/E4FA.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C280.html">C280</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c294">Map</a></td>
+<td class="next">
+Next: <a href="C416.html">C416</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/49812.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

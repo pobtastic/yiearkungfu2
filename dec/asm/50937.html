@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 50937</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 50937. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 50937" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 50937. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/50937.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/50937.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 50937",
+"name": "Yie Ar Kung Fu 2: Routine at 50937",
+"description": "Yie Ar Kung Fu 2: Routine at 50937. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/50937.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 50937"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/50937.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50881.html">50881</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50937">Map</a></td>
+<td class="next">
+Next: <a href="50974.html">50974</a>
+</td>
+</tr>
+</table>
+<div class="description">50937: Animate Small Enemy</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50636.html">Handler_Small_Enemies</a>.
+</div>
+<div class="paragraph">
+Switches between the two frames of the rolling enemies.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the small enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Small_Enemy</td>
+<td class="address-2"><span id="50937"></span>50937</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="50937.html#50949">Animate_Small_Enemy_SecondFrame</a> if this isn't <a href="35670.html#35742">Graphics_SmallEnemies_RollingRight_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50940"></span>50940</td>
+<td class="instruction">CP 38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50942"></span>50942</td>
+<td class="instruction">JR NZ,<a href="50937.html#50949">Animate_Small_Enemy_SecondFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50944"></span>50944</td>
+<td class="instruction">LD (IX+6),39</td>
+<td class="comment-1" rowspan="1">Change it to <a href="35670.html#35776">Graphics_SmallEnemies_RollingRight_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50948"></span>50948</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50949"></span>
+<div class="comments">
+<div class="paragraph">
+Change it back again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Small_Enemy_SecondFrame</td>
+<td class="address-2"><span id="50949"></span>50949</td>
+<td class="instruction">CP 39</td>
+<td class="comment-1" rowspan="2">Jump to <a href="50937.html#50958">Animate_Small_Enemy_Left</a> if this isn't <a href="35670.html#35776">Graphics_SmallEnemies_RollingRight_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50951"></span>50951</td>
+<td class="instruction">JR NZ,<a href="50937.html#50958">Animate_Small_Enemy_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50953"></span>50953</td>
+<td class="instruction">LD (IX+6),38</td>
+<td class="comment-1" rowspan="1">Change it to <a href="35670.html#35742">Graphics_SmallEnemies_RollingRight_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50957"></span>50957</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50958"></span>
+<div class="comments">
+<div class="paragraph">
+The other two frames are for rolling to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Small_Enemy_Left</td>
+<td class="address-2"><span id="50958"></span>50958</td>
+<td class="instruction">CP 40</td>
+<td class="comment-1" rowspan="2">Jump to <a href="50937.html#50966">Animate_Small_Enemy_Left_SecondFrame</a> if this isn't <a href="35670.html#35810">Graphics_SmallEnemies_RollingLeft_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50960"></span>50960</td>
+<td class="instruction">JR NZ,<a href="50937.html#50966">Animate_Small_Enemy_Left_SecondFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50962"></span>50962</td>
+<td class="instruction">LD (IX+6),41</td>
+<td class="comment-1" rowspan="1">Change it to <a href="35670.html#35844">Graphics_SmallEnemies_RollingLeft_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50966"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> still has the old sprite ID, even if the frame has just been changed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Small_Enemy_Left_SecondFrame</td>
+<td class="address-2"><span id="50966"></span>50966</td>
+<td class="instruction">CP 41</td>
+<td class="comment-1" rowspan="2">Return if this wasn't <a href="35670.html#35844">Graphics_SmallEnemies_RollingLeft_SecondFrame</a> to begin with.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50968"></span>50968</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50969"></span>50969</td>
+<td class="instruction">LD (IX+6),40</td>
+<td class="comment-1" rowspan="1">Change it to <a href="35670.html#35810">Graphics_SmallEnemies_RollingLeft_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50973"></span>50973</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50881.html">50881</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50937">Map</a></td>
+<td class="next">
+Next: <a href="50974.html">50974</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/C6F9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

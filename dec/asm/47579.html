@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 47579</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 47579. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 47579" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 47579. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47579.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47579.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 47579",
+"name": "Yie Ar Kung Fu 2: Routine at 47579",
+"description": "Yie Ar Kung Fu 2: Routine at 47579. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47579.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 47579"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47579.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47578.html">47578</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47579">Map</a></td>
+<td class="next">
+Next: <a href="47661.html">47661</a>
+</td>
+</tr>
+</table>
+<div class="description">47579: Move Fan</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the fan and checks if it has hit the player. It spins as it goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Fan</td>
+<td class="address-2"><span id="47579"></span>47579</td>
+<td class="instruction">CALL <a href="48151.html">Update_Attack_Pose</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48151.html">Update_Attack_Pose</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47582"></span>47582</td>
+<td class="instruction">CALL <a href="48250.html">Test_Weapon_Hits_Player</a></td>
+<td class="comment-1" rowspan="2">Call <a href="48250.html">Test_Weapon_Hits_Player</a> and jump to <a href="47579.html#47596">Move_Fan_Sideways</a> if the fan has missed the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47585"></span>47585</td>
+<td class="instruction">JR NC,<a href="47579.html#47596">Move_Fan_Sideways</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47587"></span>47587</td>
+<td class="instruction">CALL <a href="50298.html">Hit_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="50298.html">Hit_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47590"></span>
+<div class="comments">
+<div class="paragraph">
+The fan is finished with, as it has either hit the player or left the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Fan_Release</td>
+<td class="address-2"><span id="47590"></span>47590</td>
+<td class="instruction">LD HL,46386</td>
+<td class="comment-1" rowspan="2">Jump to <a href="48133.html">Release_Weapon</a> with <span class="register">HL</span> pointing at <a href="46378.html#46386">WeaponStatus_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47593"></span>47593</td>
+<td class="instruction">JP <a href="48133.html">Release_Weapon</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47596"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the fan moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Fan_Sideways</td>
+<td class="address-2"><span id="47596"></span>47596</td>
+<td class="instruction">CALL <a href="48205.html">Move_Weapon_Sideways</a></td>
+<td class="comment-1" rowspan="2">Call <a href="48205.html">Move_Weapon_Sideways</a> and jump to <a href="47579.html#47590">Move_Fan_Release</a> if the fan has left the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47599"></span>47599</td>
+<td class="instruction">JR C,<a href="47579.html#47590">Move_Fan_Release</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47601"></span>47601</td>
+<td class="instruction">CALL <a href="48240.html">Limit_Weapon_Animation</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48240.html">Limit_Weapon_Animation</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47604"></span>
+<div class="comments">
+<div class="paragraph">
+Go through the four frames in order, and then back again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47604"></span>47604</td>
+<td class="instruction">LD HL,47577</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="47577.html">WeaponFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47607"></span>47607</td>
+<td class="instruction">LD A,(47578)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="47579.html#47616">Move_Fan_NextFrame</a> if *<a href="47578.html">WeaponFrameDirection</a> is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47610"></span>47610</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47611"></span>47611</td>
+<td class="instruction">JR Z,<a href="47579.html#47616">Move_Fan_NextFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47613"></span>47613</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Go back one frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47614"></span>47614</td>
+<td class="instruction">JR <a href="47579.html#47617">Move_Fan_TestFirstFrame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47579.html#47617">Move_Fan_TestFirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47616"></span>
+<div class="comments">
+<div class="paragraph">
+The frames are going forwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Fan_NextFrame</td>
+<td class="address-2"><span id="47616"></span>47616</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Go forward one frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47617"></span>
+<div class="comments">
+<div class="paragraph">
+The frame has moved on in one direction or the other, so see if it has reached the end.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Fan_TestFirstFrame</td>
+<td class="address-2"><span id="47617"></span>47617</td>
+<td class="instruction">JR NZ,<a href="47579.html#47626">Move_Fan_TestLastFrame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47579.html#47626">Move_Fan_TestLastFrame</a> if this isn't the first frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47619"></span>47619</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0 of the direction, to go forwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47621"></span>47621</td>
+<td class="instruction">LD (47578),A</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="47578.html">WeaponFrameDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47624"></span>47624</td>
+<td class="instruction">JR <a href="47579.html#47638">Move_Fan_SetFrame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47579.html#47638">Move_Fan_SetFrame</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47626"></span>
+<div class="comments">
+<div class="paragraph">
+Turn around at the other end too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Fan_TestLastFrame</td>
+<td class="address-2"><span id="47626"></span>47626</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Store the direction in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47627"></span>47627</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="47579.html#47638">Move_Fan_SetFrame</a> if this isn't the last frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47628"></span>47628</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47630"></span>47630</td>
+<td class="instruction">JR NZ,<a href="47579.html#47638">Move_Fan_SetFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47632"></span>47632</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Copy the direction back to <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47633"></span>47633</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0 of the direction, to go backwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47635"></span>47635</td>
+<td class="instruction">LD (47578),A</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="47578.html">WeaponFrameDirection</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47638"></span>
+<div class="comments">
+<div class="paragraph">
+The animation is ready for next time. The frames aren't all the same height, so the fan has to be moved to match.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Fan_SetFrame</td>
+<td class="address-2"><span id="47638"></span>47638</td>
+<td class="instruction">LD A,(46379)</td>
+<td class="comment-1" rowspan="3">Add the frame to *<a href="46378.html#46379">WeaponStatus_Sprite</a>, and write it to the weapon's sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47641"></span>47641</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47642"></span>47642</td>
+<td class="instruction">LD (23814),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47645"></span>47645</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL</span> at the height for this frame in <a href="47661.html">Table_FanHeights</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47646"></span>47646</td>
+<td class="instruction">LD HL,47661</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47649"></span>47649</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47651"></span>47651</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47652"></span>47652</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47653"></span>47653</td>
+<td class="instruction">LD A,(47257)</td>
+<td class="comment-1" rowspan="3">Add this to *<a href="47257.html">WeaponVerticalPosition</a> and write it as the vertical position of the fan.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47656"></span>47656</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47657"></span>47657</td>
+<td class="instruction">LD (23817),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47660"></span>47660</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/61753.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/62205.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47578.html">47578</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47579">Map</a></td>
+<td class="next">
+Next: <a href="47661.html">47661</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/B9DB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

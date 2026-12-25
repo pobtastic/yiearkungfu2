@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at D512</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at D512. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at D512" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at D512. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D512.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D512.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at D512",
+"name": "Yie Ar Kung Fu 2: Routine at D512",
+"description": "Yie Ar Kung Fu 2: Routine at D512. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D512.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D512"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D512.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D511.html">D511</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d512">Map</a></td>
+<td class="next">
+Next: <a href="D574.html">D574</a>
+</td>
+</tr>
+</table>
+<div class="description">D512: Set Up Section</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D037.html">Start_Next_Section</a>.
+</div>
+<div class="paragraph">
+Prepares all of the sprites for the start of a section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Section</td>
+<td class="address-2"><span id="d512"></span>D512</td>
+<td class="instruction">LD A,($DB06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="BEC1.html">Set_Up_Fight</a> if *<a href="DB06.html">CurrentSection</a> is 03, as this is a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d515"></span>D515</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d517"></span>D517</td>
+<td class="instruction">JP Z,<a href="BEC1.html">Set_Up_Fight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d51a"></span>D51A</td>
+<td class="instruction">LD A,($DB2A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="BEC1.html">Set_Up_Fight</a> if *<a href="DB2A.html">TwoPlayerFlag</a> is set, as there are only fights in a two-player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d51d"></span>D51D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d51e"></span>D51E</td>
+<td class="instruction">JP NZ,<a href="BEC1.html">Set_Up_Fight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d521"></span>
+<div class="comments">
+<div class="paragraph">
+Reserve the space to save the background behind each of the sprites.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d521"></span>D521</td>
+<td class="instruction">LD DE,$DC0B</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="DC0B.html">Buffer_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d524"></span>D524</td>
+<td class="instruction">LD HL,$D574</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="D574.html">Table_WalkSprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d527"></span>D527</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="2">Start from the first sprite, with a counter of 08 sprites in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d529"></span>D529</td>
+<td class="instruction">LD C,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d52b"></span>
+<div class="comments">
+<div class="paragraph">
+The size of the graphics decides how much space each sprite needs.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Section_Sprites_Loop</td>
+<td class="address-2"><span id="d52b"></span>D52B</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the sprite counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d52c"></span>D52C</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the sprite ID from the table, and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d52d"></span>D52D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d52e"></span>D52E</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the table pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d52f"></span>D52F</td>
+<td class="instruction">CALL <a href="CF43.html">Set_Up_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CF43.html">Set_Up_Sprite</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d532"></span>D532</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the table pointer and the sprite counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d533"></span>D533</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d534"></span>D534</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d535"></span>D535</td>
+<td class="instruction">DJNZ <a href="D512.html#d52b">Set_Up_Section_Sprites_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sprite counter by one and loop back to <a href="D512.html#d52b">Set_Up_Section_Sprites_Loop</a> until all of them are set up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d537"></span>D537</td>
+<td class="instruction">LD ($AF63),DE</td>
+<td class="comment-1" rowspan="1">Write the end of the reserved space to *<a href="AF63.html">SpriteWorkspacePointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d53b"></span>
+<div class="comments">
+<div class="paragraph">
+Put each sprite in its starting position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d53b"></span>D53B</td>
+<td class="instruction">LD IX,$5CB6</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="5CB6.html">Table_SpritePositions</a>, with the length of each entry in <span class="register">DE</span>, and point <span class="register">HL</span> at the positions in <a href="D574.html#d57c">D57C</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d53f"></span>D53F</td>
+<td class="instruction">LD DE,$0010</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d542"></span>D542</td>
+<td class="instruction">LD HL,$D57C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d545"></span>D545</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a counter of 08 sprites.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d547"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is shown until all of the sprites are in place.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Section_Positions_Loop</td>
+<td class="address-2"><span id="d547"></span>D547</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Copy the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d548"></span>D548</td>
+<td class="instruction">LD (IX+$02),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d54b"></span>D54B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d54c"></span>D54C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Copy the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d54d"></span>D54D</td>
+<td class="instruction">LD (IX+$03),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d550"></span>D550</td>
+<td class="instruction">LD (IX+$00),$00</td>
+<td class="comment-1" rowspan="1">Write 00 to the sprite ID, so that it isn't shown yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d554"></span>D554</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="2">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d556"></span>D556</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d557"></span>D557</td>
+<td class="instruction">DJNZ <a href="D512.html#d547">Set_Up_Section_Positions_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sprite counter by one and loop back to <a href="D512.html#d547">Set_Up_Section_Positions_Loop</a> until all of them are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d559"></span>D559</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="84D0.html">Graphics_LeeYoung</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d55b"></span>D55B</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d55e"></span>D55E</td>
+<td class="instruction">CALL <a href="D5C5.html">Face_Player_Left</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D5C5.html">Face_Player_Left</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d561"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="BEC1.html">Set_Up_Fight</a>.
+</div>
+<div class="paragraph">
+This part is also used at the end of <a href="BEC1.html">Set_Up_Fight</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Section_ClearStatus</td>
+<td class="address-2"><span id="d561"></span>D561</td>
+<td class="instruction">LD HL,$D502</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="D502.html">PunchTimer</a> with a counter of 0E bytes in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d564"></span>D564</td>
+<td class="instruction">LD B,$0E</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d566"></span>
+<div class="comments">
+<div class="paragraph">
+This stops any move which was still going at the end of the last section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Up_Section_ClearStatus_Loop</td>
+<td class="address-2"><span id="d566"></span>D566</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="2">Write 00 to this byte and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d568"></span>D568</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d569"></span>D569</td>
+<td class="instruction">DJNZ <a href="D512.html#d566">Set_Up_Section_ClearStatus_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="D512.html#d566">Set_Up_Section_ClearStatus_Loop</a> until all of them are clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d56b"></span>D56B</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="3">Write 01 to *<a href="D510.html">WalkTimer</a> and *<a href="D511.html">WalkFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d56d"></span>D56D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d56e"></span>D56E</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d570"></span>D570</td>
+<td class="instruction">CALL <a href="CAD9.html">Draw_Sprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CAD9.html">Draw_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d573"></span>D573</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D511.html">D511</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d512">Map</a></td>
+<td class="next">
+Next: <a href="D574.html">D574</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/54546.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

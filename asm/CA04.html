@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at CA04</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at CA04. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at CA04" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at CA04. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CA04.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CA04.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at CA04",
+"name": "Yie Ar Kung Fu 2: Routine at CA04",
+"description": "Yie Ar Kung Fu 2: Routine at CA04. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CA04.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CA04"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/CA04.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C9F2.html">C9F2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ca04">Map</a></td>
+<td class="next">
+Next: <a href="CA3B.html">CA3B</a>
+</td>
+</tr>
+</table>
+<div class="description">CA04: Cancel Player Moves</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="BA31.html">Move_Breath</a>.
+</div>
+<div class="paragraph">
+Ends whatever the player is doing on the next turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cancel_Player_Moves</td>
+<td class="address-2"><span id="ca04"></span>CA04</td>
+<td class="instruction">LD A,($D505)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CA04.html#ca0f">Cancel_Player_Moves_OnGround</a> if the player isn't jumping.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca07"></span>CA07</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca08"></span>CA08</td>
+<td class="instruction">JR Z,<a href="CA04.html#ca0f">Cancel_Player_Moves_OnGround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca0a"></span>CA0A</td>
+<td class="instruction">LD A,$1B</td>
+<td class="comment-1" rowspan="2">Skip to the last step of the jump.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca0c"></span>CA0C</td>
+<td class="instruction">LD ($D505),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca0f"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="C06C.html">Hit_Opponent</a>, <a href="C47A.html">Hit_Player</a> and <a href="C84C.html">Handler_Player_Attack</a>.
+</div>
+<div class="paragraph">
+A timer of 81 means that the move ends on the next turn, and can't start again until the key is let go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cancel_Player_Moves_OnGround</td>
+<td class="address-2"><span id="ca0f"></span>CA0F</td>
+<td class="instruction">LD B,$81</td>
+<td class="comment-1" rowspan="1">Set <span class="register">B</span> to 81.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca11"></span>CA11</td>
+<td class="instruction">LD A,($D502)</td>
+<td class="comment-1" rowspan="5">Write 81 to *<a href="D502.html">PunchTimer</a> if it is not 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca14"></span>CA14</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca15"></span>CA15</td>
+<td class="instruction">JR Z,<a href="CA04.html#ca1b">Cancel_Player_Moves_LowKick</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca17"></span>CA17</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca18"></span>CA18</td>
+<td class="instruction">LD ($D502),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca1b"></span>
+<div class="comments">
+<div class="paragraph">
+A move which isn't being used is left alone, so that it doesn't start by mistake.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cancel_Player_Moves_LowKick</td>
+<td class="address-2"><span id="ca1b"></span>CA1B</td>
+<td class="instruction">LD A,($D503)</td>
+<td class="comment-1" rowspan="5">Write 81 to *<a href="D503.html">LowKickTimer</a> if it is not 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca1e"></span>CA1E</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca1f"></span>CA1F</td>
+<td class="instruction">JR Z,<a href="CA04.html#ca25">Cancel_Player_Moves_HighKick</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca21"></span>CA21</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca22"></span>CA22</td>
+<td class="instruction">LD ($D503),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca25"></span>
+<div class="comments">
+<div class="paragraph">
+Now do the same for the high kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cancel_Player_Moves_HighKick</td>
+<td class="address-2"><span id="ca25"></span>CA25</td>
+<td class="instruction">LD A,($D504)</td>
+<td class="comment-1" rowspan="5">Write 81 to *<a href="D504.html">HighKickTimer</a> if it is not 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca28"></span>CA28</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca29"></span>CA29</td>
+<td class="instruction">JR Z,<a href="CA04.html#ca2f">Cancel_Player_Moves_FlyingKick</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca2b"></span>CA2B</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca2c"></span>CA2C</td>
+<td class="instruction">LD ($D504),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca2f"></span>
+<div class="comments">
+<div class="paragraph">
+The flying kick is different, as it counts down to 00 without using bit 7.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cancel_Player_Moves_FlyingKick</td>
+<td class="address-2"><span id="ca2f"></span>CA2F</td>
+<td class="instruction">LD A,($D508)</td>
+<td class="comment-1" rowspan="5">Write 01 to *<a href="D508.html">FlyingKickTimer</a> if it is not 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca32"></span>CA32</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca33"></span>CA33</td>
+<td class="instruction">JR Z,<a href="CA04.html#ca3a">Cancel_Player_Moves_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca35"></span>CA35</td>
+<td class="instruction">LD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca37"></span>CA37</td>
+<td class="instruction">LD ($D508),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca3a"></span>
+<div class="comments">
+<div class="paragraph">
+Every move has been dealt with.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Cancel_Player_Moves_Return</td>
+<td class="address-2"><span id="ca3a"></span>CA3A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C9F2.html">C9F2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ca04">Map</a></td>
+<td class="next">
+Next: <a href="CA3B.html">CA3B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/51716.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

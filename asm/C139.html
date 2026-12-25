@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at C139</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at C139. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at C139" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at C139. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C139.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C139.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at C139",
+"name": "Yie Ar Kung Fu 2: Routine at C139",
+"description": "Yie Ar Kung Fu 2: Routine at C139. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C139.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C139"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C139.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C127.html">C127</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c139">Map</a></td>
+<td class="next">
+Next: <a href="C15B.html">C15B</a>
+</td>
+</tr>
+</table>
+<div class="description">C139: Handler: Opponent</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="DB2B.html">New_Game</a>.
+</div>
+<div class="paragraph">
+Continues with the current move of the opponent, or picks a new one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Opponent</td>
+<td class="address-2"><span id="c139"></span>C139</td>
+<td class="instruction">LD A,($DB06)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="DB06.html">CurrentSection</a> is not 03 (this is a walk, so there is no opponent).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c13c"></span>C13C</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c13e"></span>C13E</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c13f"></span>C13F</td>
+<td class="instruction">CALL <a href="B62F.html#b641">Update_Pigtail_Tick</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B62F.html#b641">Update_Pigtail_Tick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c142"></span>C142</td>
+<td class="instruction">LD HL,$C11E</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="C11E.html">OpponentMoveFlags</a> and <span class="register">IX</span> at <a href="C127.html">JumpTable_OpponentMoves</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c145"></span>C145</td>
+<td class="instruction">LD IX,$C127</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c149"></span>
+<div class="comments">
+<div class="paragraph">
+Find the first move which has its flag set. There is always one, as the flag for choosing a new move never changes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Opponent_Loop</td>
+<td class="address-2"><span id="c149"></span>C149</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C139.html#c154">Handler_Opponent_Found</a> if the flag for this move is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14a"></span>C14A</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14b"></span>C14B</td>
+<td class="instruction">JR NZ,<a href="C139.html#c154">Handler_Opponent_Found</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14d"></span>C14D</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="3">Move on to the next routine and the next flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c14f"></span>C14F</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c151"></span>C151</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c152"></span>C152</td>
+<td class="instruction">JR <a href="C139.html#c149">Handler_Opponent_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="C139.html#c149">Handler_Opponent_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c154"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Opponent_Found</td>
+<td class="address-2"><span id="c154"></span>C154</td>
+<td class="instruction">LD L,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Fetch the address of the routine and jump to it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c157"></span>C157</td>
+<td class="instruction">LD H,(IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c15a"></span>C15A</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C127.html">C127</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c139">Map</a></td>
+<td class="next">
+Next: <a href="C15B.html">C15B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/49465.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

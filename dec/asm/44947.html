@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 44947</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 44947. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 44947" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 44947. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44947.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44947.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 44947",
+"name": "Yie Ar Kung Fu 2: Routine at 44947",
+"description": "Yie Ar Kung Fu 2: Routine at 44947. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44947.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 44947"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44947.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44918.html">44918</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44947">Map</a></td>
+<td class="next">
+Next: <a href="45094.html">45094</a>
+</td>
+</tr>
+</table>
+<div class="description">44947: Handler: Bowl</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="56107.html">New_Game</a>.
+</div>
+<div class="paragraph">
+Makes the bowl appear in one-player fights, and moves it down to the middle of the screen. If the player jumps up to it, they can't be hit until *<a href="44917.html">InvincibilityTimer</a> has counted down to 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bowl</td>
+<td class="address-2"><span id="44947"></span>44947</td>
+<td class="instruction">LD A,(56070)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="56070.html">CurrentSection</a> is not 3, as this isn't a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44950"></span>44950</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44952"></span>44952</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44953"></span>44953</td>
+<td class="instruction">LD A,(44917)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44947.html#44970">Handler_Bowl_TestAllowed</a> if *<a href="44917.html">InvincibilityTimer</a> is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44956"></span>44956</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44957"></span>44957</td>
+<td class="instruction">JR Z,<a href="44947.html#44970">Handler_Bowl_TestAllowed</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44959"></span>
+<div class="comments">
+<div class="paragraph">
+The player can't be hit at the moment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44959"></span>44959</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="44917.html">InvincibilityTimer</a> by one, and return if it isn't 0 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44960"></span>44960</td>
+<td class="instruction">LD (44917),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44963"></span>44963</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44964"></span>44964</td>
+<td class="instruction">LD (44909),A</td>
+<td class="comment-1" rowspan="2">Set the border back to BLACK and write it to *<a href="44909.html">BorderAndSpeaker</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44967"></span>44967</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44969"></span>44969</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44970"></span>
+<div class="comments">
+<div class="paragraph">
+See if the bowl can be used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bowl_TestAllowed</td>
+<td class="address-2"><span id="44970"></span>44970</td>
+<td class="instruction">LD A,(56106)</td>
+<td class="comment-1" rowspan="3">Return if this is a two-player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44973"></span>44973</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44974"></span>44974</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44975"></span>44975</td>
+<td class="instruction">LD A,(44915)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="44915.html">BowlAllowedFlag</a> is not set, as the opponent hasn't been hit yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44978"></span>44978</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44979"></span>44979</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44980"></span>44980</td>
+<td class="instruction">LD A,(44916)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="44916.html">BowlUsedFlag</a> is set, as the bowl has already been used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44983"></span>44983</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44984"></span>44984</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44985"></span>44985</td>
+<td class="instruction">LD A,(44911)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45005">Handler_Bowl_Move</a> if the bowl is on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44988"></span>44988</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44989"></span>44989</td>
+<td class="instruction">JR NZ,<a href="44947.html#45005">Handler_Bowl_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44991"></span>44991</td>
+<td class="instruction">CALL <a href="50974.html">Random_Number</a></td>
+<td class="comment-1" rowspan="2">Call <a href="50974.html">Random_Number</a> and store the result in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44994"></span>44994</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44995"></span>44995</td>
+<td class="instruction">LD A,(44914)</td>
+<td class="comment-1" rowspan="3">Return if this doesn't match *<a href="44914.html">BowlRandomMatch</a>, which is a one in 256 chance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44998"></span>44998</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44999"></span>44999</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45000"></span>45000</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="44911.html">BowlActiveFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45002"></span>45002</td>
+<td class="instruction">LD (44911),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45005"></span>
+<div class="comments">
+<div class="paragraph">
+Move the bowl. It flickers, as it is only shown on every other turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bowl_Move</td>
+<td class="address-2"><span id="45005"></span>45005</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="2">Set the bowl's horizontal position to 128, which is the middle of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45007"></span>45007</td>
+<td class="instruction">LD (23752),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45010"></span>45010</td>
+<td class="instruction">LD A,(44912)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="44912.html">BowlVerticalPosition</a> to the bowl's sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45013"></span>45013</td>
+<td class="instruction">LD (23753),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45016"></span>45016</td>
+<td class="instruction">LD B,33</td>
+<td class="comment-1" rowspan="1">Set <span class="register">B</span> to <a href="35615.html">Graphics_Bowl</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45018"></span>45018</td>
+<td class="instruction">LD A,(23750)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45026">Handler_Bowl_SetFrame</a> if the bowl was hidden on the last turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45021"></span>45021</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45022"></span>45022</td>
+<td class="instruction">JR Z,<a href="44947.html#45026">Handler_Bowl_SetFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45024"></span>45024</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">Hide the bowl on this turn instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45026"></span>
+<div class="comments">
+<div class="paragraph">
+This is either the bowl or nothing, for the flicker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bowl_SetFrame</td>
+<td class="address-2"><span id="45026"></span>45026</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the bowl's sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45027"></span>45027</td>
+<td class="instruction">LD (23750),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45030"></span>45030</td>
+<td class="instruction">LD A,(44912)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45042">Handler_Bowl_Wait</a> if the bowl has stopped moving down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45033"></span>45033</td>
+<td class="instruction">CP 100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45035"></span>45035</td>
+<td class="instruction">JR Z,<a href="44947.html#45042">Handler_Bowl_Wait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45037"></span>45037</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Move the bowl down by one pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45038"></span>45038</td>
+<td class="instruction">LD (44912),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45041"></span>45041</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45042"></span>
+<div class="comments">
+<div class="paragraph">
+The bowl waits here for the player to jump up to it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bowl_Wait</td>
+<td class="address-2"><span id="45042"></span>45042</td>
+<td class="instruction">LD A,(44913)</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="44913.html">BowlTimer</a> by one, and jump to <a href="44947.html#45063">Handler_Bowl_TestPlayer</a> if it isn't 0 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45045"></span>45045</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45046"></span>45046</td>
+<td class="instruction">LD (44913),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45049"></span>45049</td>
+<td class="instruction">JR NZ,<a href="44947.html#45063">Handler_Bowl_TestPlayer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45051"></span>
+<div class="comments">
+<div class="paragraph">
+The bowl has been collected, or it has been there for too long.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bowl_Remove</td>
+<td class="address-2"><span id="45051"></span>45051</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="3">Write 0 to *<a href="44911.html">BowlActiveFlag</a> and the bowl's sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45052"></span>45052</td>
+<td class="instruction">LD (44911),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45055"></span>45055</td>
+<td class="instruction">LD (23750),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45058"></span>45058</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="44916.html">BowlUsedFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45059"></span>45059</td>
+<td class="instruction">LD (44916),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45062"></span>45062</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45063"></span>
+<div class="comments">
+<div class="paragraph">
+See if the player has reached the bowl.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bowl_TestPlayer</td>
+<td class="address-2"><span id="45063"></span>45063</td>
+<td class="instruction">LD A,(23769)</td>
+<td class="comment-1" rowspan="3">Return if the player isn't high enough.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45066"></span>45066</td>
+<td class="instruction">CP 115</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45068"></span>45068</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45069"></span>45069</td>
+<td class="instruction">LD A,(23768)</td>
+<td class="comment-1" rowspan="2">Add 11 to the player's horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45072"></span>45072</td>
+<td class="instruction">ADD A,11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45074"></span>45074</td>
+<td class="instruction">CP 124</td>
+<td class="comment-1" rowspan="4">Return if the player isn't lined up with the bowl.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45076"></span>45076</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45077"></span>45077</td>
+<td class="instruction">CP 144</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45079"></span>45079</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45080"></span>45080</td>
+<td class="instruction">LD A,200</td>
+<td class="comment-1" rowspan="2">Write 200 to *<a href="44917.html">InvincibilityTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45082"></span>45082</td>
+<td class="instruction">LD (44917),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45085"></span>45085</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="3">Set the border to BLUE and write it to *<a href="44909.html">BorderAndSpeaker</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45087"></span>45087</td>
+<td class="instruction">LD (44909),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45090"></span>45090</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45092"></span>45092</td>
+<td class="instruction">JR <a href="44947.html#45051">Handler_Bowl_Remove</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44947.html#45051">Handler_Bowl_Remove</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44918.html">44918</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44947">Map</a></td>
+<td class="next">
+Next: <a href="45094.html">45094</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/AF93.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 34000</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 34000. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 34000" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 34000. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/34000.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/34000.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 34000",
+"name": "Yie Ar Kung Fu 2: Data at 34000",
+"description": "Yie Ar Kung Fu 2: Data at 34000. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/34000.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 34000"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/34000.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33805.html">33805</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34000">Map</a></td>
+<td class="next">
+Next: <a href="35169.html">35169</a>
+</td>
+</tr>
+</table>
+<div class="description">34000: Graphics: Lee-Young</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34000"></span>
+<div class="comments">
+<div class="paragraph">
+Standing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung</td>
+<td class="address-1"><span id="34000"></span>34000</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34001"></span>34001</td>
+<td class="instruction">DEFB 43</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34002"></span>34002</td>
+<td class="instruction">DEFB 0,3,248</td>
+<td class="comment-1" rowspan="43"><img alt="lee-young-1" src="../../images/udgs/lee-young-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34005"></span>34005</td>
+<td class="instruction">DEFB 0,15,254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34008"></span>34008</td>
+<td class="instruction">DEFB 0,25,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34011"></span>34011</td>
+<td class="instruction">DEFB 0,21,254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34014"></span>34014</td>
+<td class="instruction">DEFB 0,46,48</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34017"></span>34017</td>
+<td class="instruction">DEFB 0,63,204</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34020"></span>34020</td>
+<td class="instruction">DEFB 0,63,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34023"></span>34023</td>
+<td class="instruction">DEFB 0,58,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34026"></span>34026</td>
+<td class="instruction">DEFB 96,63,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34029"></span>34029</td>
+<td class="instruction">DEFB 240,31,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34032"></span>34032</td>
+<td class="instruction">DEFB 176,27,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34035"></span>34035</td>
+<td class="instruction">DEFB 110,29,200</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34038"></span>34038</td>
+<td class="instruction">DEFB 31,47,156</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34041"></span>34041</td>
+<td class="instruction">DEFB 31,246,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34044"></span>34044</td>
+<td class="instruction">DEFB 31,248,126</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34047"></span>34047</td>
+<td class="instruction">DEFB 15,253,238</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34050"></span>34050</td>
+<td class="instruction">DEFB 15,253,174</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34053"></span>34053</td>
+<td class="instruction">DEFB 7,253,222</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34056"></span>34056</td>
+<td class="instruction">DEFB 3,253,222</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34059"></span>34059</td>
+<td class="instruction">DEFB 1,253,190</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34062"></span>34062</td>
+<td class="instruction">DEFB 0,221,62</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34065"></span>34065</td>
+<td class="instruction">DEFB 0,61,126</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34068"></span>34068</td>
+<td class="instruction">DEFB 0,48,254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34071"></span>34071</td>
+<td class="instruction">DEFB 0,61,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34074"></span>34074</td>
+<td class="instruction">DEFB 0,35,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34077"></span>34077</td>
+<td class="instruction">DEFB 0,43,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34080"></span>34080</td>
+<td class="instruction">DEFB 0,43,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34083"></span>34083</td>
+<td class="instruction">DEFB 0,51,246</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34086"></span>34086</td>
+<td class="instruction">DEFB 0,61,238</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34089"></span>34089</td>
+<td class="instruction">DEFB 0,125,215</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34092"></span>34092</td>
+<td class="instruction">DEFB 0,221,59</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34095"></span>34095</td>
+<td class="instruction">DEFB 0,220,125</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34098"></span>34098</td>
+<td class="instruction">DEFB 1,207,238</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34101"></span>34101</td>
+<td class="instruction">DEFB 1,224,62</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34104"></span>34104</td>
+<td class="instruction">DEFB 1,184,55</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34107"></span>34107</td>
+<td class="instruction">DEFB 1,216,15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34110"></span>34110</td>
+<td class="instruction">DEFB 1,112,31</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34113"></span>34113</td>
+<td class="instruction">DEFB 1,160,15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34116"></span>34116</td>
+<td class="instruction">DEFB 1,208,15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34119"></span>34119</td>
+<td class="instruction">DEFB 1,240,31</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34122"></span>34122</td>
+<td class="instruction">DEFB 0,192,12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34125"></span>34125</td>
+<td class="instruction">DEFB 3,192,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34128"></span>34128</td>
+<td class="instruction">DEFB 3,192,60</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34131"></span>
+<div class="comments">
+<div class="paragraph">
+Walking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung_Walking</td>
+<td class="address-1"><span id="34131"></span>34131</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34132"></span>34132</td>
+<td class="instruction">DEFB 43</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34133"></span>34133</td>
+<td class="instruction">DEFB 0,3,248</td>
+<td class="comment-1" rowspan="43"><img alt="lee-young-2" src="../../images/udgs/lee-young-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34136"></span>34136</td>
+<td class="instruction">DEFB 0,15,254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34139"></span>34139</td>
+<td class="instruction">DEFB 0,25,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34142"></span>34142</td>
+<td class="instruction">DEFB 0,21,254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34145"></span>34145</td>
+<td class="instruction">DEFB 0,46,48</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34148"></span>34148</td>
+<td class="instruction">DEFB 0,63,204</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34151"></span>34151</td>
+<td class="instruction">DEFB 0,63,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34154"></span>34154</td>
+<td class="instruction">DEFB 0,58,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34157"></span>34157</td>
+<td class="instruction">DEFB 96,63,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34160"></span>34160</td>
+<td class="instruction">DEFB 240,31,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34163"></span>34163</td>
+<td class="instruction">DEFB 176,27,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34166"></span>34166</td>
+<td class="instruction">DEFB 110,29,200</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34169"></span>34169</td>
+<td class="instruction">DEFB 31,47,156</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34172"></span>34172</td>
+<td class="instruction">DEFB 31,246,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34175"></span>34175</td>
+<td class="instruction">DEFB 31,248,126</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34178"></span>34178</td>
+<td class="instruction">DEFB 15,253,238</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34181"></span>34181</td>
+<td class="instruction">DEFB 15,253,174</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34184"></span>34184</td>
+<td class="instruction">DEFB 7,253,222</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34187"></span>34187</td>
+<td class="instruction">DEFB 3,253,222</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34190"></span>34190</td>
+<td class="instruction">DEFB 1,253,190</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34193"></span>34193</td>
+<td class="instruction">DEFB 0,221,62</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34196"></span>34196</td>
+<td class="instruction">DEFB 0,61,126</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34199"></span>34199</td>
+<td class="instruction">DEFB 0,48,254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34202"></span>34202</td>
+<td class="instruction">DEFB 0,61,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34205"></span>34205</td>
+<td class="instruction">DEFB 0,35,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34208"></span>34208</td>
+<td class="instruction">DEFB 0,43,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34211"></span>34211</td>
+<td class="instruction">DEFB 0,43,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34214"></span>34214</td>
+<td class="instruction">DEFB 0,35,244</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34217"></span>34217</td>
+<td class="instruction">DEFB 0,61,238</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34220"></span>34220</td>
+<td class="instruction">DEFB 0,109,214</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34223"></span>34223</td>
+<td class="instruction">DEFB 0,93,59</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34226"></span>34226</td>
+<td class="instruction">DEFB 0,92,125</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34229"></span>34229</td>
+<td class="instruction">DEFB 0,111,238</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34232"></span>34232</td>
+<td class="instruction">DEFB 0,112,63</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34235"></span>34235</td>
+<td class="instruction">DEFB 0,63,190</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34238"></span>34238</td>
+<td class="instruction">DEFB 0,63,124</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34241"></span>34241</td>
+<td class="instruction">DEFB 0,31,115</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34244"></span>34244</td>
+<td class="instruction">DEFB 0,15,127</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34247"></span>34247</td>
+<td class="instruction">DEFB 0,7,190</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34250"></span>34250</td>
+<td class="instruction">DEFB 0,7,220</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34253"></span>34253</td>
+<td class="instruction">DEFB 0,3,12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34256"></span>34256</td>
+<td class="instruction">DEFB 0,15,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34259"></span>34259</td>
+<td class="instruction">DEFB 0,15,56</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34262"></span>
+<div class="comments">
+<div class="paragraph">
+Punching.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung_Punching</td>
+<td class="address-1"><span id="34262"></span>34262</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34263"></span>34263</td>
+<td class="instruction">DEFB 42</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34264"></span>34264</td>
+<td class="instruction">DEFB 0,15,224,0</td>
+<td class="comment-1" rowspan="42"><img alt="lee-young-punch" src="../../images/udgs/lee-young-punch.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34268"></span>34268</td>
+<td class="instruction">DEFB 0,63,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34272"></span>34272</td>
+<td class="instruction">DEFB 0,103,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34276"></span>34276</td>
+<td class="instruction">DEFB 0,87,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34280"></span>34280</td>
+<td class="instruction">DEFB 0,184,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34284"></span>34284</td>
+<td class="instruction">DEFB 0,254,48,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34288"></span>34288</td>
+<td class="instruction">DEFB 0,255,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34292"></span>34292</td>
+<td class="instruction">DEFB 0,235,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34296"></span>34296</td>
+<td class="instruction">DEFB 0,255,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34300"></span>34300</td>
+<td class="instruction">DEFB 0,127,128,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34304"></span>34304</td>
+<td class="instruction">DEFB 0,111,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34308"></span>34308</td>
+<td class="instruction">DEFB 0,0,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34312"></span>34312</td>
+<td class="instruction">DEFB 3,255,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34316"></span>34316</td>
+<td class="instruction">DEFB 63,255,240,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34320"></span>34320</td>
+<td class="instruction">DEFB 247,255,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34324"></span>34324</td>
+<td class="instruction">DEFB 247,255,252,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34328"></span>34328</td>
+<td class="instruction">DEFB 247,255,244,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34332"></span>34332</td>
+<td class="instruction">DEFB 79,255,244,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34336"></span>34336</td>
+<td class="instruction">DEFB 14,39,244,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34340"></span>34340</td>
+<td class="instruction">DEFB 0,27,244,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34344"></span>34344</td>
+<td class="instruction">DEFB 0,55,244,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34348"></span>34348</td>
+<td class="instruction">DEFB 0,63,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34352"></span>34352</td>
+<td class="instruction">DEFB 0,63,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34356"></span>34356</td>
+<td class="instruction">DEFB 0,31,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34360"></span>34360</td>
+<td class="instruction">DEFB 0,15,236,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34364"></span>34364</td>
+<td class="instruction">DEFB 0,23,244,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34368"></span>34368</td>
+<td class="instruction">DEFB 0,27,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34372"></span>34372</td>
+<td class="instruction">DEFB 0,47,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34376"></span>34376</td>
+<td class="instruction">DEFB 0,47,227,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34380"></span>34380</td>
+<td class="instruction">DEFB 0,55,221,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34384"></span>34384</td>
+<td class="instruction">DEFB 0,55,94,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34388"></span>34388</td>
+<td class="instruction">DEFB 0,115,62,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34392"></span>34392</td>
+<td class="instruction">DEFB 0,120,63,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34396"></span>34396</td>
+<td class="instruction">DEFB 0,236,31,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34400"></span>34400</td>
+<td class="instruction">DEFB 0,244,31,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34404"></span>34404</td>
+<td class="instruction">DEFB 0,248,15,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34408"></span>34408</td>
+<td class="instruction">DEFB 0,248,7,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34412"></span>34412</td>
+<td class="instruction">DEFB 0,116,7,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34416"></span>34416</td>
+<td class="instruction">DEFB 0,124,3,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34420"></span>34420</td>
+<td class="instruction">DEFB 0,56,1,176</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34424"></span>34424</td>
+<td class="instruction">DEFB 0,240,0,112</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34428"></span>34428</td>
+<td class="instruction">DEFB 0,240,0,224</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34432"></span>
+<div class="comments">
+<div class="paragraph">
+Crouching.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung_Crouching</td>
+<td class="address-1"><span id="34432"></span>34432</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34433"></span>34433</td>
+<td class="instruction">DEFB 27</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34434"></span>34434</td>
+<td class="instruction">DEFB 0,31,192</td>
+<td class="comment-1" rowspan="27"><img alt="lee-young-crouch" src="../../images/udgs/lee-young-crouch.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34437"></span>34437</td>
+<td class="instruction">DEFB 0,127,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34440"></span>34440</td>
+<td class="instruction">DEFB 0,207,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34443"></span>34443</td>
+<td class="instruction">DEFB 0,175,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34446"></span>34446</td>
+<td class="instruction">DEFB 1,113,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34449"></span>34449</td>
+<td class="instruction">DEFB 57,252,96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34452"></span>34452</td>
+<td class="instruction">DEFB 121,255,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34455"></span>34455</td>
+<td class="instruction">DEFB 105,215,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34458"></span>34458</td>
+<td class="instruction">DEFB 177,255,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34461"></span>34461</td>
+<td class="instruction">DEFB 224,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34464"></span>34464</td>
+<td class="instruction">DEFB 240,223,56</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34467"></span>34467</td>
+<td class="instruction">DEFB 240,238,124</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34470"></span>34470</td>
+<td class="instruction">DEFB 249,124,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34473"></span>34473</td>
+<td class="instruction">DEFB 255,187,220</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34476"></span>34476</td>
+<td class="instruction">DEFB 255,207,212</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34479"></span>34479</td>
+<td class="instruction">DEFB 127,216,252</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34482"></span>34482</td>
+<td class="instruction">DEFB 60,231,120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34485"></span>34485</td>
+<td class="instruction">DEFB 11,111,176</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34488"></span>34488</td>
+<td class="instruction">DEFB 3,31,216</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34491"></span>34491</td>
+<td class="instruction">DEFB 7,221,208</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34494"></span>34494</td>
+<td class="instruction">DEFB 7,190,232</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34497"></span>34497</td>
+<td class="instruction">DEFB 15,191,104</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34500"></span>34500</td>
+<td class="instruction">DEFB 15,191,120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34503"></span>34503</td>
+<td class="instruction">DEFB 15,191,120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34506"></span>34506</td>
+<td class="instruction">DEFB 15,223,176</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34509"></span>34509</td>
+<td class="instruction">DEFB 3,199,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34512"></span>34512</td>
+<td class="instruction">DEFB 7,159,0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34515"></span>
+<div class="comments">
+<div class="paragraph">
+Low kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung_LowKick</td>
+<td class="address-1"><span id="34515"></span>34515</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34516"></span>34516</td>
+<td class="instruction">DEFB 43</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34517"></span>34517</td>
+<td class="instruction">DEFB 0,3,248,0</td>
+<td class="comment-1" rowspan="43"><img alt="lee-young-low-kick" src="../../images/udgs/lee-young-low-kick.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34521"></span>34521</td>
+<td class="instruction">DEFB 0,15,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34525"></span>34525</td>
+<td class="instruction">DEFB 0,25,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34529"></span>34529</td>
+<td class="instruction">DEFB 0,21,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34533"></span>34533</td>
+<td class="instruction">DEFB 0,46,48,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34537"></span>34537</td>
+<td class="instruction">DEFB 0,63,140,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34541"></span>34541</td>
+<td class="instruction">DEFB 1,63,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34545"></span>34545</td>
+<td class="instruction">DEFB 0,186,248,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34549"></span>34549</td>
+<td class="instruction">DEFB 1,191,240,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34553"></span>34553</td>
+<td class="instruction">DEFB 1,159,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34557"></span>34557</td>
+<td class="instruction">DEFB 3,155,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34561"></span>34561</td>
+<td class="instruction">DEFB 3,157,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34565"></span>34565</td>
+<td class="instruction">DEFB 3,207,152,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34569"></span>34569</td>
+<td class="instruction">DEFB 3,230,60,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34573"></span>34573</td>
+<td class="instruction">DEFB 3,240,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34577"></span>34577</td>
+<td class="instruction">DEFB 1,251,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34581"></span>34581</td>
+<td class="instruction">DEFB 1,247,255,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34585"></span>34585</td>
+<td class="instruction">DEFB 0,247,223,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34589"></span>34589</td>
+<td class="instruction">DEFB 0,111,239,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34593"></span>34593</td>
+<td class="instruction">DEFB 0,47,246,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34597"></span>34597</td>
+<td class="instruction">DEFB 0,31,226,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34601"></span>34601</td>
+<td class="instruction">DEFB 0,47,227,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34605"></span>34605</td>
+<td class="instruction">DEFB 0,19,225,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34609"></span>34609</td>
+<td class="instruction">DEFB 0,253,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34613"></span>34613</td>
+<td class="instruction">DEFB 0,254,240,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34617"></span>34617</td>
+<td class="instruction">DEFB 1,255,112,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34621"></span>34621</td>
+<td class="instruction">DEFB 3,255,176,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34625"></span>34625</td>
+<td class="instruction">DEFB 3,255,216,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34629"></span>34629</td>
+<td class="instruction">DEFB 7,255,216,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34633"></span>34633</td>
+<td class="instruction">DEFB 14,127,172,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34637"></span>34637</td>
+<td class="instruction">DEFB 15,166,20,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34641"></span>34641</td>
+<td class="instruction">DEFB 31,201,140,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34645"></span>34645</td>
+<td class="instruction">DEFB 31,143,128,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34649"></span>34649</td>
+<td class="instruction">DEFB 31,135,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34653"></span>34653</td>
+<td class="instruction">DEFB 7,7,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34657"></span>34657</td>
+<td class="instruction">DEFB 58,3,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34661"></span>34661</td>
+<td class="instruction">DEFB 122,3,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34665"></span>34665</td>
+<td class="instruction">DEFB 192,3,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34669"></span>34669</td>
+<td class="instruction">DEFB 0,1,224,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34673"></span>34673</td>
+<td class="instruction">DEFB 0,1,240,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34677"></span>34677</td>
+<td class="instruction">DEFB 0,1,240,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34681"></span>34681</td>
+<td class="instruction">DEFB 0,0,192,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34685"></span>34685</td>
+<td class="instruction">DEFB 0,3,192,0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34689"></span>
+<div class="comments">
+<div class="paragraph">
+High kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung_HighKick</td>
+<td class="address-1"><span id="34689"></span>34689</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34690"></span>34690</td>
+<td class="instruction">DEFB 43</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34691"></span>34691</td>
+<td class="instruction">DEFB 0,0,31,128</td>
+<td class="comment-1" rowspan="43"><img alt="lee-young-high-kick" src="../../images/udgs/lee-young-high-kick.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34695"></span>34695</td>
+<td class="instruction">DEFB 0,0,127,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34699"></span>34699</td>
+<td class="instruction">DEFB 0,0,207,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34703"></span>34703</td>
+<td class="instruction">DEFB 0,0,175,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34707"></span>34707</td>
+<td class="instruction">DEFB 0,1,115,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34711"></span>34711</td>
+<td class="instruction">DEFB 0,1,252,96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34715"></span>34715</td>
+<td class="instruction">DEFB 64,9,255,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34719"></span>34719</td>
+<td class="instruction">DEFB 96,5,215,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34723"></span>34723</td>
+<td class="instruction">DEFB 112,5,255,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34727"></span>34727</td>
+<td class="instruction">DEFB 56,4,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34731"></span>34731</td>
+<td class="instruction">DEFB 26,12,223,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34735"></span>34735</td>
+<td class="instruction">DEFB 23,12,239,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34739"></span>34739</td>
+<td class="instruction">DEFB 15,143,121,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34743"></span>34743</td>
+<td class="instruction">DEFB 15,206,167,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34747"></span>34747</td>
+<td class="instruction">DEFB 15,238,223,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34751"></span>34751</td>
+<td class="instruction">DEFB 7,245,223,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34755"></span>34755</td>
+<td class="instruction">DEFB 7,251,191,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34759"></span>34759</td>
+<td class="instruction">DEFB 3,253,190,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34763"></span>34763</td>
+<td class="instruction">DEFB 1,221,125,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34767"></span>34767</td>
+<td class="instruction">DEFB 0,190,123,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34771"></span>34771</td>
+<td class="instruction">DEFB 0,127,119,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34775"></span>34775</td>
+<td class="instruction">DEFB 0,63,183,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34779"></span>34779</td>
+<td class="instruction">DEFB 0,31,152,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34783"></span>34783</td>
+<td class="instruction">DEFB 0,15,239,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34787"></span>34787</td>
+<td class="instruction">DEFB 0,7,247,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34791"></span>34791</td>
+<td class="instruction">DEFB 0,3,251,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34795"></span>34795</td>
+<td class="instruction">DEFB 0,1,253,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34799"></span>34799</td>
+<td class="instruction">DEFB 0,1,254,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34803"></span>34803</td>
+<td class="instruction">DEFB 0,0,254,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34807"></span>34807</td>
+<td class="instruction">DEFB 0,0,253,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34811"></span>34811</td>
+<td class="instruction">DEFB 0,0,252,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34815"></span>34815</td>
+<td class="instruction">DEFB 0,0,124,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34819"></span>34819</td>
+<td class="instruction">DEFB 0,0,124,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34823"></span>34823</td>
+<td class="instruction">DEFB 0,0,62,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34827"></span>34827</td>
+<td class="instruction">DEFB 0,0,62,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34831"></span>34831</td>
+<td class="instruction">DEFB 0,0,30,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34835"></span>34835</td>
+<td class="instruction">DEFB 0,0,31,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34839"></span>34839</td>
+<td class="instruction">DEFB 0,0,31,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34843"></span>34843</td>
+<td class="instruction">DEFB 0,0,15,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34847"></span>34847</td>
+<td class="instruction">DEFB 0,0,15,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34851"></span>34851</td>
+<td class="instruction">DEFB 0,0,9,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34855"></span>34855</td>
+<td class="instruction">DEFB 0,0,6,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34859"></span>34859</td>
+<td class="instruction">DEFB 0,0,30,0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34863"></span>
+<div class="comments">
+<div class="paragraph">
+Flying kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung_FlyingKick</td>
+<td class="address-1"><span id="34863"></span>34863</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34864"></span>34864</td>
+<td class="instruction">DEFB 33</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34865"></span>34865</td>
+<td class="instruction">DEFB 0,0,63,128</td>
+<td class="comment-1" rowspan="33"><img alt="lee-young-flying-kick" src="../../images/udgs/lee-young-flying-kick.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34869"></span>34869</td>
+<td class="instruction">DEFB 0,0,255,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34873"></span>34873</td>
+<td class="instruction">DEFB 0,1,159,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34877"></span>34877</td>
+<td class="instruction">DEFB 0,1,95,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34881"></span>34881</td>
+<td class="instruction">DEFB 0,2,231,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34885"></span>34885</td>
+<td class="instruction">DEFB 0,3,248,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34889"></span>34889</td>
+<td class="instruction">DEFB 0,3,255,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34893"></span>34893</td>
+<td class="instruction">DEFB 0,3,175,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34897"></span>34897</td>
+<td class="instruction">DEFB 0,3,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34901"></span>34901</td>
+<td class="instruction">DEFB 0,1,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34905"></span>34905</td>
+<td class="instruction">DEFB 0,1,190,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34909"></span>34909</td>
+<td class="instruction">DEFB 0,1,220,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34913"></span>34913</td>
+<td class="instruction">DEFB 0,2,249,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34917"></span>34917</td>
+<td class="instruction">DEFB 0,15,99,96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34921"></span>34921</td>
+<td class="instruction">DEFB 0,63,135,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34925"></span>34925</td>
+<td class="instruction">DEFB 0,127,222,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34929"></span>34929</td>
+<td class="instruction">DEFB 0,239,217,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34933"></span>34933</td>
+<td class="instruction">DEFB 1,247,135,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34937"></span>34937</td>
+<td class="instruction">DEFB 2,230,123,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34941"></span>34941</td>
+<td class="instruction">DEFB 7,13,255,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34945"></span>34945</td>
+<td class="instruction">DEFB 0,59,255,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34949"></span>34949</td>
+<td class="instruction">DEFB 1,231,255,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34953"></span>34953</td>
+<td class="instruction">DEFB 7,251,127,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34957"></span>34957</td>
+<td class="instruction">DEFB 31,252,121,96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34961"></span>34961</td>
+<td class="instruction">DEFB 127,246,3,160</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34965"></span>34965</td>
+<td class="instruction">DEFB 127,239,223,160</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34969"></span>34969</td>
+<td class="instruction">DEFB 63,205,231,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34973"></span>34973</td>
+<td class="instruction">DEFB 95,3,247,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34977"></span>34977</td>
+<td class="instruction">DEFB 236,3,255,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34981"></span>34981</td>
+<td class="instruction">DEFB 96,1,255,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34985"></span>34985</td>
+<td class="instruction">DEFB 48,0,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34989"></span>34989</td>
+<td class="instruction">DEFB 16,0,126,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34993"></span>34993</td>
+<td class="instruction">DEFB 0,0,28,0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34997"></span>
+<div class="comments">
+<div class="paragraph">
+Defeated, frame 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung_Defeated_FirstFrame</td>
+<td class="address-1"><span id="34997"></span>34997</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34998"></span>34998</td>
+<td class="instruction">DEFB 21</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34999"></span>34999</td>
+<td class="instruction">DEFB 3,192,15,0</td>
+<td class="comment-1" rowspan="21"><img alt="lee-young-defeated-1" src="../../images/udgs/lee-young-defeated-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35003"></span>35003</td>
+<td class="instruction">DEFB 1,192,14,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35007"></span>35007</td>
+<td class="instruction">DEFB 0,192,12,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35011"></span>35011</td>
+<td class="instruction">DEFB 1,0,2,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35015"></span>35015</td>
+<td class="instruction">DEFB 3,192,15,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35019"></span>35019</td>
+<td class="instruction">DEFB 3,192,15,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35023"></span>35023</td>
+<td class="instruction">DEFB 3,192,15,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35027"></span>35027</td>
+<td class="instruction">DEFB 2,64,9,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35031"></span>35031</td>
+<td class="instruction">DEFB 3,160,23,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35035"></span>35035</td>
+<td class="instruction">DEFB 3,224,31,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35039"></span>35039</td>
+<td class="instruction">DEFB 3,226,31,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35043"></span>35043</td>
+<td class="instruction">DEFB 3,247,127,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35047"></span>35047</td>
+<td class="instruction">DEFB 3,248,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35051"></span>35051</td>
+<td class="instruction">DEFB 1,255,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35055"></span>35055</td>
+<td class="instruction">DEFB 1,255,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35059"></span>35059</td>
+<td class="instruction">DEFB 2,255,253,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35063"></span>35063</td>
+<td class="instruction">DEFB 6,255,253,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35067"></span>35067</td>
+<td class="instruction">DEFB 142,255,253,196</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35071"></span>35071</td>
+<td class="instruction">DEFB 223,127,251,236</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35075"></span>35075</td>
+<td class="instruction">DEFB 111,191,247,216</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35079"></span>35079</td>
+<td class="instruction">DEFB 119,223,239,184</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35083"></span>
+<div class="comments">
+<div class="paragraph">
+Defeated, frame 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_LeeYoung_Defeated_SecondFrame</td>
+<td class="address-1"><span id="35083"></span>35083</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Width in bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35084"></span>35084</td>
+<td class="instruction">DEFB 21</td>
+<td class="comment-1" rowspan="1">Height in pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35085"></span>35085</td>
+<td class="instruction">DEFB 0,240,60,0</td>
+<td class="comment-1" rowspan="21"><img alt="lee-young-defeated-2" src="../../images/udgs/lee-young-defeated-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35089"></span>35089</td>
+<td class="instruction">DEFB 0,112,56,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35093"></span>35093</td>
+<td class="instruction">DEFB 0,16,32,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35097"></span>35097</td>
+<td class="instruction">DEFB 0,224,28,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35101"></span>35101</td>
+<td class="instruction">DEFB 1,240,62,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35105"></span>35105</td>
+<td class="instruction">DEFB 1,240,62,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35109"></span>35109</td>
+<td class="instruction">DEFB 3,224,31,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35113"></span>35113</td>
+<td class="instruction">DEFB 3,32,19,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35117"></span>35117</td>
+<td class="instruction">DEFB 2,192,13,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35121"></span>35121</td>
+<td class="instruction">DEFB 1,224,30,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35125"></span>35125</td>
+<td class="instruction">DEFB 3,226,31,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35129"></span>35129</td>
+<td class="instruction">DEFB 3,247,127,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35133"></span>35133</td>
+<td class="instruction">DEFB 3,248,255,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35137"></span>35137</td>
+<td class="instruction">DEFB 1,255,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35141"></span>35141</td>
+<td class="instruction">DEFB 1,255,254,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35145"></span>35145</td>
+<td class="instruction">DEFB 2,255,253,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35149"></span>35149</td>
+<td class="instruction">DEFB 6,255,253,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35153"></span>35153</td>
+<td class="instruction">DEFB 142,255,253,196</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35157"></span>35157</td>
+<td class="instruction">DEFB 223,127,251,236</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35161"></span>35161</td>
+<td class="instruction">DEFB 111,191,247,216</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35165"></span>35165</td>
+<td class="instruction">DEFB 119,223,239,184</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33805.html">33805</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34000">Map</a></td>
+<td class="next">
+Next: <a href="35169.html">35169</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/84D0.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

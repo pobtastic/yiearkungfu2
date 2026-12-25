@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 54036</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 54036. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 54036" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 54036. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54036.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54036.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 54036",
+"name": "Yie Ar Kung Fu 2: Routine at 54036",
+"description": "Yie Ar Kung Fu 2: Routine at 54036. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54036.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 54036"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54036.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53988.html">53988</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54036">Map</a></td>
+<td class="next">
+Next: <a href="54112.html">54112</a>
+</td>
+</tr>
+</table>
+<div class="description">54036: Draw Energy Frames</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="53690.html">Draw_Stage</a>.
+</div>
+<div class="paragraph">
+Draws the frames around both of the energy bars.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Energy_Frames</td>
+<td class="address-2"><span id="54036"></span>54036</td>
+<td class="instruction">LD IX,44384</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at pixel row 22 in <a href="44384.html">Table_PixelRowAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54040"></span>54040</td>
+<td class="instruction">LD DE,44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54043"></span>54043</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54045"></span>54045</td>
+<td class="instruction">LD H,(IX+1)</td>
+<td class="comment-1" rowspan="2">Fetch the address of this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54048"></span>54048</td>
+<td class="instruction">LD L,(IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54051"></span>54051</td>
+<td class="instruction">CALL <a href="54112.html">Draw_Energy_Frame_Edge</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54112.html">Draw_Energy_Frame_Edge</a> for the top edges.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54054"></span>54054</td>
+<td class="instruction">LD DE,64</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at pixel row 32 in <a href="44384.html">Table_PixelRowAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54057"></span>54057</td>
+<td class="instruction">LD IX,44384</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54061"></span>54061</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54063"></span>54063</td>
+<td class="instruction">LD L,(IX+0)</td>
+<td class="comment-1" rowspan="2">Fetch the address of this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54066"></span>54066</td>
+<td class="instruction">LD H,(IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54069"></span>54069</td>
+<td class="instruction">CALL <a href="54112.html">Draw_Energy_Frame_Edge</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54112.html">Draw_Energy_Frame_Edge</a> for the bottom edges.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54072"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the sides.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54072"></span>54072</td>
+<td class="instruction">LD IX,44384</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at pixel row 24 in <a href="44384.html">Table_PixelRowAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54076"></span>54076</td>
+<td class="instruction">LD DE,48</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54079"></span>54079</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54081"></span>54081</td>
+<td class="instruction">LD H,(IX+1)</td>
+<td class="comment-1" rowspan="2">Fetch the address of this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54084"></span>54084</td>
+<td class="instruction">LD L,(IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54087"></span>54087</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter of 8 pixel rows in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54089"></span>
+<div class="comments">
+<div class="paragraph">
+The left and right sides are drawn together, for both of the frames.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Energy_Frames_Sides_Loop</td>
+<td class="address-2"><span id="54089"></span>54089</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the screen address to <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54090"></span>54090</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54092"></span>54092</td>
+<td class="instruction">LD (IX+1),3</td>
+<td class="comment-1" rowspan="2">Draw both sides of the opponent's frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54096"></span>54096</td>
+<td class="instruction">LD (IX+13),192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54100"></span>54100</td>
+<td class="instruction">LD (IX+16),3</td>
+<td class="comment-1" rowspan="2">Draw both sides of the player's frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54104"></span>54104</td>
+<td class="instruction">LD (IX+28),192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54108"></span>54108</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Move down a pixel row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54109"></span>54109</td>
+<td class="instruction">DJNZ <a href="54036.html#54089">Draw_Energy_Frames_Sides_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="54036.html#54089">Draw_Energy_Frames_Sides_Loop</a> until the sides are finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54111"></span>54111</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53988.html">53988</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54036">Map</a></td>
+<td class="next">
+Next: <a href="54112.html">54112</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/D314.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

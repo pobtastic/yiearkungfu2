@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at B37A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at B37A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at B37A" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at B37A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B37A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B37A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at B37A",
+"name": "Yie Ar Kung Fu 2: Routine at B37A",
+"description": "Yie Ar Kung Fu 2: Routine at B37A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B37A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B37A"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B37A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B33A.html">B33A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b37a">Map</a></td>
+<td class="next">
+Next: <a href="B395.html">B395</a>
+</td>
+</tr>
+</table>
+<div class="description">B37A: Opponent Wait</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B2A6.html">Choose_Opponent_Move</a>.
+</div>
+<div class="paragraph">
+Makes the opponent stand still for a short random time between moves. This returns past the caller with no controls in use until they are ready.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Wait</td>
+<td class="address-2"><span id="b37a"></span>B37A</td>
+<td class="instruction">LD A,($5CE6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B37A.html#b391">Opponent_Wait_NoMove</a> if the opponent isn't standing still, as they are in the middle of a move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b37d"></span>B37D</td>
+<td class="instruction">CP $2B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b37f"></span>B37F</td>
+<td class="instruction">JR NZ,<a href="B37A.html#b391">Opponent_Wait_NoMove</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b381"></span>B381</td>
+<td class="instruction">LD HL,$B395</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="B395.html">OpponentWaitTimer</a> by one, and jump to <a href="B37A.html#b391">Opponent_Wait_NoMove</a> if it isn't 00 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b384"></span>B384</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b385"></span>B385</td>
+<td class="instruction">JR NZ,<a href="B37A.html#b391">Opponent_Wait_NoMove</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b387"></span>B387</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the timer pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b388"></span>B388</td>
+<td class="instruction">CALL <a href="C71E.html">Random_Number</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C71E.html">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b38b"></span>B38B</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the timer pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b38c"></span>B38C</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b38e"></span>B38E</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Set the timer to between 01 and 08 for next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b38f"></span>B38F</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b390"></span>B390</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return, so that a move is chosen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b391"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't time for a new move yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_Wait_NoMove</td>
+<td class="address-2"><span id="b391"></span>B391</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Take the return address off the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b392"></span>B392</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1">Set the controls to nothing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b394"></span>B394</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return past the caller.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B33A.html">B33A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b37a">Map</a></td>
+<td class="next">
+Next: <a href="B395.html">B395</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/45946.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

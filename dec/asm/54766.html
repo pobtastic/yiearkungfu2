@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 54766</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 54766. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 54766" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 54766. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54766.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54766.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 54766",
+"name": "Yie Ar Kung Fu 2: Routine at 54766",
+"description": "Yie Ar Kung Fu 2: Routine at 54766. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54766.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 54766"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54766.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54745.html">54745</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54766">Map</a></td>
+<td class="next">
+Next: <a href="54839.html">54839</a>
+</td>
+</tr>
+</table>
+<div class="description">54766: Player: Punch</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="54670.html">Handler_Player</a>.
+</div>
+<div class="paragraph">
+Handles the punch, which is started by pressing fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Punch</td>
+<td class="address-2"><span id="54766"></span>54766</td>
+<td class="instruction">LD A,(54530)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="54530.html">PunchTimer</a> to <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54769"></span>54769</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54770"></span>54770</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, for the time which is left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54772"></span>54772</td>
+<td class="instruction">JR NZ,<a href="54766.html#54815">Player_Punch_Continue</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54766.html#54815">Player_Punch_Continue</a> if the player is already punching.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54774"></span>54774</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the timer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54775"></span>54775</td>
+<td class="instruction">CALL <a href="54344.html">Test_Fire</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54344.html">Test_Fire</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54778"></span>54778</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the timer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54779"></span>54779</td>
+<td class="instruction">JR Z,<a href="54766.html#54786">Player_Punch_TestHeld</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54766.html#54786">Player_Punch_TestHeld</a> if fire is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54781"></span>54781</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="54530.html">PunchTimer</a>, now that fire has been let go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54782"></span>54782</td>
+<td class="instruction">LD (54530),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54785"></span>54785</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54786"></span>
+<div class="comments">
+<div class="paragraph">
+Fire is being pressed, so start a punch unless it is still held from the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Punch_TestHeld</td>
+<td class="address-2"><span id="54786"></span>54786</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Copy the timer to <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54787"></span>54787</td>
+<td class="instruction">AND %10000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54789"></span>54789</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if fire hasn't been let go yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54790"></span>54790</td>
+<td class="instruction">LD A,(23766)</td>
+<td class="comment-1" rowspan="5">Return if the player isn't standing or walking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54793"></span>54793</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54795"></span>54795</td>
+<td class="instruction">JR Z,<a href="54766.html#54800">Player_Punch_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54797"></span>54797</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54799"></span>54799</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54800"></span>
+<div class="comments">
+<div class="paragraph">
+The player is able to punch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Punch_Start</td>
+<td class="address-2"><span id="54800"></span>54800</td>
+<td class="instruction">LD A,137</td>
+<td class="comment-1" rowspan="2">Write 137 to *<a href="54530.html">PunchTimer</a>, for 9 turns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54802"></span>54802</td>
+<td class="instruction">LD (54530),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54805"></span>54805</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="34000.html#34262">Graphics_LeeYoung_Punching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54807"></span>54807</td>
+<td class="instruction">LD (23766),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54810"></span>54810</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Call <a href="54990.html">Move_Player_For_Frame</a> for the start of a punch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54811"></span>54811</td>
+<td class="instruction">CALL <a href="54990.html">Move_Player_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54814"></span>54814</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54815"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the punch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Punch_Continue</td>
+<td class="address-2"><span id="54815"></span>54815</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54817"></span>54817</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="3">Decrease the timer by one, set bit 7 and write it back to *<a href="54530.html">PunchTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54818"></span>54818</td>
+<td class="instruction">SET 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54820"></span>54820</td>
+<td class="instruction">LD (54530),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54823"></span>54823</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if the punch isn't over yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54824"></span>54824</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="34000.html">Graphics_LeeYoung</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54826"></span>54826</td>
+<td class="instruction">LD (23766),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54829"></span>54829</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Call <a href="54990.html">Move_Player_For_Frame</a> for the end of a punch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54831"></span>54831</td>
+<td class="instruction">CALL <a href="54990.html">Move_Player_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54834"></span>54834</td>
+<td class="instruction">CALL <a href="55766.html#55769">Stand_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55766.html#55769">Stand_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54837"></span>54837</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Take the return address off the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54838"></span>54838</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return past the caller, as this uses up the turn.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54745.html">54745</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54766">Map</a></td>
+<td class="next">
+Next: <a href="54839.html">54839</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/D5EE.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

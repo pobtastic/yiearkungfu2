@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 48948</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 48948. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 48948" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 48948. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/48948.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/48948.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 48948",
+"name": "Yie Ar Kung Fu 2: Routine at 48948",
+"description": "Yie Ar Kung Fu 2: Routine at 48948. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/48948.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 48948"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/48948.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48833.html">48833</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48948">Map</a></td>
+<td class="next">
+Next: <a href="48997.html">48997</a>
+</td>
+</tr>
+</table>
+<div class="description">48948: Face Opponent Left</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="49812.html">Opponent_ChooseMove</a> and <a href="50298.html">Hit_Player</a>.
+</div>
+<div class="paragraph">
+Mirrors all of the frames for the opponent, if they aren't already facing left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Face_Opponent_Left</td>
+<td class="address-2"><span id="48948"></span>48948</td>
+<td class="instruction">LD A,(49006)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="49006.html">OpponentDirection</a> is already 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48951"></span>48951</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48952"></span>48952</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48953"></span>48953</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 0 for facing left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48954"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="48997.html">Face_Opponent_Right</a>.
+</div>
+<div class="paragraph">
+This is shared with <a href="48997.html">Face_Opponent_Right</a>, which gets here with 1 in <span class="register">A</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Face_Opponent_Mirror</td>
+<td class="address-2"><span id="48954"></span>48954</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48955"></span>48955</td>
+<td class="instruction">LD (49006),A</td>
+<td class="comment-1" rowspan="1">Write the new direction to *<a href="49006.html">OpponentDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48958"></span>48958</td>
+<td class="instruction">LD HL,48521</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="48521.html">Table_MirroredFrames</a>, where each row is 11 bytes long.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48961"></span>48961</td>
+<td class="instruction">LD DE,11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48964"></span>48964</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48967"></span>48967</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48969"></span>48969</td>
+<td class="instruction">JR Z,<a href="48948.html#48975">Face_Opponent_Frames</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="48948.html#48975">Face_Opponent_Frames</a> if this is the first row, or store it as a row counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48971"></span>48971</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48972"></span>
+<div class="comments">
+<div class="paragraph">
+The rows are found by counting down, as there is one for each opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Face_Opponent_Row_Loop</td>
+<td class="address-2"><span id="48972"></span>48972</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move down one row of the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48973"></span>48973</td>
+<td class="instruction">DJNZ <a href="48948.html#48972">Face_Opponent_Row_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="48948.html#48972">Face_Opponent_Row_Loop</a> until this is the right row.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48975"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> is now at the row for this opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Face_Opponent_Frames</td>
+<td class="address-2"><span id="48975"></span>48975</td>
+<td class="instruction">LD B,11</td>
+<td class="comment-1" rowspan="2">Set a counter of 11 frames in <span class="register">B</span>, and start from the <a href="48345.html">standing</a> frame in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48977"></span>48977</td>
+<td class="instruction">LD C,43</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48979"></span>
+<div class="comments">
+<div class="paragraph">
+Some of the frames share the same graphics, and flipping those twice would put them back to how they were.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Face_Opponent_Frames_Loop</td>
+<td class="address-2"><span id="48979"></span>48979</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="48948.html#48991">Face_Opponent_Frames_Next</a> if this frame doesn't need to be mirrored.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48980"></span>48980</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48981"></span>48981</td>
+<td class="instruction">JR Z,<a href="48948.html#48991">Face_Opponent_Frames_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48983"></span>48983</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Copy the sprite ID to <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48984"></span>48984</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the frame counter, sprite ID and table pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48985"></span>48985</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48986"></span>48986</td>
+<td class="instruction">CALL <a href="51771.html">Mirror_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51771.html">Mirror_Sprite</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48989"></span>48989</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the table pointer, sprite ID and frame counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48990"></span>48990</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48991"></span>
+<div class="comments">
+<div class="paragraph">
+This frame is done, or didn't need to be.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Face_Opponent_Frames_Next</td>
+<td class="address-2"><span id="48991"></span>48991</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="2">Move on to the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48992"></span>48992</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48993"></span>48993</td>
+<td class="instruction">DJNZ <a href="48948.html#48979">Face_Opponent_Frames_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the frame counter by one and loop back to <a href="48948.html#48979">Face_Opponent_Frames_Loop</a> until all of them are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48995"></span>48995</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48996"></span>48996</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48833.html">48833</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48948">Map</a></td>
+<td class="next">
+Next: <a href="48997.html">48997</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/BF34.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

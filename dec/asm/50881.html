@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 50881</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 50881. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 50881" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 50881. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/50881.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/50881.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 50881",
+"name": "Yie Ar Kung Fu 2: Data at 50881",
+"description": "Yie Ar Kung Fu 2: Data at 50881. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/50881.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 50881"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/50881.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50636.html">50636</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50881">Map</a></td>
+<td class="next">
+Next: <a href="50937.html">50937</a>
+</td>
+</tr>
+</table>
+<div class="description">50881: Table: Small Enemies</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The starting values for each kind of small enemy: horizontal speed, position, height, vertical speed, an unused byte, animation timer and sprite ID. The formations only use the first six.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_SmallEnemies</td>
+<td class="address-1"><span id="50881"></span>50881</td>
+<td class="instruction">DEFB 3,3,130,0,0,0,36</td>
+<td class="comment-1" rowspan="1">From the left, flying straight. Uses <a href="35670.html">Graphics_SmallEnemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50888"></span>50888</td>
+<td class="instruction">DEFB 3,3,118,0,0,0,36</td>
+<td class="comment-1" rowspan="1">From the left, flying straight but higher up. Uses <a href="35670.html">Graphics_SmallEnemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50895"></span>50895</td>
+<td class="instruction">DEFB 253,232,152,0,0,5,40</td>
+<td class="comment-1" rowspan="1">From the right, rolling. Uses <a href="35670.html#35810">Graphics_SmallEnemies_RollingLeft_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50902"></span>50902</td>
+<td class="instruction">DEFB 253,232,130,0,0,0,37</td>
+<td class="comment-1" rowspan="1">From the right, flying straight. Uses <a href="35670.html#35706">Graphics_SmallEnemies_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50909"></span>50909</td>
+<td class="instruction">DEFB 253,232,118,0,0,0,37</td>
+<td class="comment-1" rowspan="1">From the right, flying straight but higher up. Uses <a href="35670.html#35706">Graphics_SmallEnemies_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50916"></span>50916</td>
+<td class="instruction">DEFB 3,3,152,0,0,5,38</td>
+<td class="comment-1" rowspan="1">From the left, rolling. Uses <a href="35670.html#35742">Graphics_SmallEnemies_RollingRight_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50923"></span>50923</td>
+<td class="instruction">DEFB 253,232,130,254,0,0,37</td>
+<td class="comment-1" rowspan="1">From the right, moving up and down quickly. Uses <a href="35670.html#35706">Graphics_SmallEnemies_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50930"></span>50930</td>
+<td class="instruction">DEFB 3,3,130,1,0,0,36</td>
+<td class="comment-1" rowspan="1">From the left, moving up and down slowly. Uses <a href="35670.html">Graphics_SmallEnemies</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="50636.html">50636</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50881">Map</a></td>
+<td class="next">
+Next: <a href="50937.html">50937</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/C6C1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

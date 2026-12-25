@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 44230</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 44230. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 44230" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 44230. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44230.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44230.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 44230",
+"name": "Yie Ar Kung Fu 2: Routine at 44230",
+"description": "Yie Ar Kung Fu 2: Routine at 44230. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44230.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 44230"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44230.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44200.html">44200</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44230">Map</a></td>
+<td class="next">
+Next: <a href="44272.html">44272</a>
+</td>
+</tr>
+</table>
+<div class="description">44230: Clear Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="46278.html">Select_Controls</a>, <a href="46308.html">Select_Players</a>, <a href="53303.html">Start_Next_Section</a> and <a href="56107.html">New_Game</a>.
+</div>
+<div class="paragraph">
+Clears the sprite table and the screen, and sets all of the attributes to INK:
+WHITE,
+PAPER:
+BLACK
+(BRIGHT)
+.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Screen</td>
+<td class="address-2"><span id="44230"></span>44230</td>
+<td class="instruction">LD HL,23734</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="23734.html">Table_SpritePositions</a> and set a byte counter of 0256 in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44233"></span>44233</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44235"></span>
+<div class="comments">
+<div class="paragraph">
+This also forgets the previous positions, so nothing is put back over the new screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Screen_Sprites_Loop</td>
+<td class="address-2"><span id="44235"></span>44235</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Clear this byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44237"></span>44237</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the sprite table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44238"></span>44238</td>
+<td class="instruction">DJNZ <a href="44230.html#44235">Clear_Screen_Sprites_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="44230.html#44235">Clear_Screen_Sprites_Loop</a> until the whole table is clear.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44240"></span>
+<div class="comments">
+<div class="paragraph">
+Now blank the screen itself.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44240"></span>44240</td>
+<td class="instruction">LD HL,16384</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at 16384 (screen buffer), with a byte counter of 6192 in <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44243"></span>44243</td>
+<td class="instruction">LD BC,6192</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44246"></span>
+<div class="comments">
+<div class="paragraph">
+The pixels are cleared first, so nothing old shows up in the new colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Screen_Pixels_Loop</td>
+<td class="address-2"><span id="44246"></span>44246</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Clear this byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44248"></span>44248</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next screen byte and decrease the byte counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44249"></span>44249</td>
+<td class="instruction">DEC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44250"></span>44250</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="44230.html#44246">Clear_Screen_Pixels_Loop</a> until the byte counter is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44251"></span>44251</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44252"></span>44252</td>
+<td class="instruction">JR NZ,<a href="44230.html#44246">Clear_Screen_Pixels_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44254"></span>44254</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="2">Load INK:
+WHITE,
+PAPER:
+BLACK
+(BRIGHT)
+ into <span class="register">A</span>, with a copy in <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44256"></span>44256</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44257"></span>44257</td>
+<td class="instruction">LD HL,22528</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at 22528 (attribute buffer), with a byte counter of 768 in <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44260"></span>44260</td>
+<td class="instruction">LD BC,768</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44263"></span>
+<div class="comments">
+<div class="paragraph">
+Bright white on black is the starting point, and the other colours are added on top later.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Screen_Attributes_Loop</td>
+<td class="address-2"><span id="44263"></span>44263</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Set the colour of this character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44264"></span>44264</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="2">Decrease the byte counter by one and move to the next attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44265"></span>44265</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44266"></span>44266</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="4">Jump back to <a href="44230.html#44263">Clear_Screen_Attributes_Loop</a> until the byte counter is zero, putting the attribute back in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44267"></span>44267</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44268"></span>44268</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44269"></span>44269</td>
+<td class="instruction">JR NZ,<a href="44230.html#44263">Clear_Screen_Attributes_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44271"></span>44271</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu128k/dec/asm/43726.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44200.html">44200</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44230">Map</a></td>
+<td class="next">
+Next: <a href="44272.html">44272</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/ACC6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

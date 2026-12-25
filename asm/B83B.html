@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at B83B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at B83B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at B83B" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at B83B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B83B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B83B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at B83B",
+"name": "Yie Ar Kung Fu 2: Routine at B83B",
+"description": "Yie Ar Kung Fu 2: Routine at B83B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B83B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B83B"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B83B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B831.html">B831</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b83b">Map</a></td>
+<td class="next">
+Next: <a href="B888.html">B888</a>
+</td>
+</tr>
+</table>
+<div class="description">B83B: Start Weapon</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="B819.html">Opponent_StartWeapon_High</a> and <a href="B825.html">Opponent_StartWeapon_Middle</a>.
+</div>
+<div class="paragraph">
+Puts the opponent into their attack pose, and jumps to the routine which starts their weapon.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">The current opponent</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Sprite ID of the attack pose</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Vertical position of the weapon</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Weapon</td>
+<td class="address-2"><span id="b83b"></span>B83B</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="2">Store the current opponent in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b83d"></span>B83D</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b83e"></span>B83E</td>
+<td class="instruction">LD A,($B52D)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="B52A.html#b52d">WeaponStatus_InUse</a> is already set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b841"></span>B841</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b842"></span>B842</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b843"></span>B843</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="B52A.html#b52d">WeaponStatus_InUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b845"></span>B845</td>
+<td class="instruction">LD ($B52D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b848"></span>B848</td>
+<td class="instruction">LD HL,$B888</td>
+<td class="comment-1" rowspan="6">Fetch the address of the routine for this opponent from <a href="B888.html">JumpTable_StartWeapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84b"></span>B84B</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84c"></span>B84C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84d"></span>B84D</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84e"></span>B84E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b84f"></span>B84F</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b850"></span>B850</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b851"></span>B851</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the attack pose to *<a href="B52A.html#b52f">WeaponStatus_Pose</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b852"></span>B852</td>
+<td class="instruction">LD ($B52F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b855"></span>B855</td>
+<td class="instruction">LD A,$35</td>
+<td class="comment-1" rowspan="2">Set the opponent to the <a href="BCD9.html">weapon ready</a> frame, which is them getting ready to attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b857"></span>B857</td>
+<td class="instruction">LD ($5CE6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b85a"></span>B85A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Write the height of the weapon to its vertical position, and to *<a href="B899.html">WeaponVerticalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b85b"></span>B85B</td>
+<td class="instruction">LD ($5D09),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b85e"></span>B85E</td>
+<td class="instruction">LD ($B899),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b861"></span>B861</td>
+<td class="instruction">LD A,($5CE8)</td>
+<td class="comment-1" rowspan="2">Fetch the opponent's horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b864"></span>B864</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b865"></span>B865</td>
+<td class="instruction">LD A,($BF6E)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="BF6E.html">OpponentDirection</a> to *<a href="B898.html">WeaponDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b868"></span>B868</td>
+<td class="instruction">LD ($B898),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b86b"></span>B86B</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B83B.html#b872">Start_Weapon_SetPosition</a> if the opponent is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b86c"></span>B86C</td>
+<td class="instruction">JR Z,<a href="B83B.html#b872">Start_Weapon_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b86e"></span>B86E</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="3">Start the weapon 10 pixels further to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b870"></span>B870</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b871"></span>B871</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b872"></span>
+<div class="comments">
+<div class="paragraph">
+The starting position is now right for either direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Weapon_SetPosition</td>
+<td class="address-2"><span id="b872"></span>B872</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Write the horizontal position of the weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b873"></span>B873</td>
+<td class="instruction">LD ($5D08),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b876"></span>B876</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="2">Write 07 to *<a href="B52A.html">WeaponStatus</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b878"></span>B878</td>
+<td class="instruction">LD ($B52A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87b"></span>B87B</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Hide the weapon for now.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87c"></span>B87C</td>
+<td class="instruction">LD ($5D06),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87f"></span>B87F</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="BC6F.html">WeaponAnimationTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b880"></span>B880</td>
+<td class="instruction">LD ($BC6F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b883"></span>B883</td>
+<td class="instruction">CALL <a href="BE90.html#be94">Set_Opponent_Height</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BE90.html#be94">Set_Opponent_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b886"></span>B886</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the address of the routine from the stack and jump to it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b887"></span>B887</td>
+<td class="instruction">JP (HL)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B831.html">B831</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b83b">Map</a></td>
+<td class="next">
+Next: <a href="B888.html">B888</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/47163.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

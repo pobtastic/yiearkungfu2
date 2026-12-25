@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 53449</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 53449. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 53449" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 53449. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/53449.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/53449.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 53449",
+"name": "Yie Ar Kung Fu 2: Routine at 53449",
+"description": "Yie Ar Kung Fu 2: Routine at 53449. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/53449.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 53449"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/53449.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53357.html">53357</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53449">Map</a></td>
+<td class="next">
+Next: <a href="53545.html">53545</a>
+</td>
+</tr>
+</table>
+<div class="description">53449: Print Scores</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="53303.html">Start_Next_Section</a> and <a href="53357.html">Add_Points</a>.
+</div>
+<div class="paragraph">
+Prints the stage or round number, the score and the hi-score, then the lives.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Scores</td>
+<td class="address-2"><span id="53449"></span>53449</td>
+<td class="instruction">LD A,(56106)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="53449.html#53460">Print_Scores_Stage</a> if this is a one-player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53452"></span>53452</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53453"></span>53453</td>
+<td class="instruction">JR Z,<a href="53449.html#53460">Print_Scores_Stage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53455"></span>53455</td>
+<td class="instruction">LD A,(45444)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="45444.html">RoundNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53458"></span>53458</td>
+<td class="instruction">JR <a href="53449.html#53464">Print_Scores_Convert</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="53449.html#53464">Print_Scores_Convert</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53460"></span>
+<div class="comments">
+<div class="paragraph">
+The stages are counted from 0, but are shown starting from 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Scores_Stage</td>
+<td class="address-2"><span id="53460"></span>53460</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="2">Add one to *<a href="56071.html">CurrentStage</a> for the number to print.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53463"></span>53463</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53464"></span>
+<div class="comments">
+<div class="paragraph">
+Change the number to binary coded decimal.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Scores_Convert</td>
+<td class="address-2"><span id="53464"></span>53464</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">Start a count of the tens in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53466"></span>
+<div class="comments">
+<div class="paragraph">
+There is no divide instruction, so the tens are counted by taking them away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Scores_Convert_Loop</td>
+<td class="address-2"><span id="53466"></span>53466</td>
+<td class="instruction">SUB 10</td>
+<td class="comment-1" rowspan="2">Take away ten, and jump to <a href="53449.html#53473">Print_Scores_PrintNumber</a> if there weren't that many left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53468"></span>53468</td>
+<td class="instruction">JR C,<a href="53449.html#53473">Print_Scores_PrintNumber</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53470"></span>53470</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Count another ten.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53471"></span>53471</td>
+<td class="instruction">JR <a href="53449.html#53466">Print_Scores_Convert_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="53449.html#53466">Print_Scores_Convert_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53473"></span>
+<div class="comments">
+<div class="paragraph">
+Put both of the digits together and print them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Scores_PrintNumber</td>
+<td class="address-2"><span id="53473"></span>53473</td>
+<td class="instruction">SLA B</td>
+<td class="comment-1" rowspan="4">Move the tens into bits 4-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53475"></span>53475</td>
+<td class="instruction">SLA B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53477"></span>53477</td>
+<td class="instruction">SLA B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53479"></span>53479</td>
+<td class="instruction">SLA B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53481"></span>53481</td>
+<td class="instruction">ADD A,10</td>
+<td class="comment-1" rowspan="1">Restore the units which are left over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53483"></span>53483</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1">Merge in the tens.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53484"></span>53484</td>
+<td class="instruction">LD HL,7169</td>
+<td class="comment-1" rowspan="2">Call <a href="53545.html">Print_Two_Digits</a> to print the number at column 28 on row 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53487"></span>53487</td>
+<td class="instruction">CALL <a href="53545.html">Print_Two_Digits</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53490"></span>
+<div class="comments">
+<div class="paragraph">
+Print the score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53490"></span>53490</td>
+<td class="instruction">LD A,(53575)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="53449.html#53502">Print_Scores_LastDigits</a> if the first two digits of *<a href="53574.html">Score</a> are both zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53493"></span>53493</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53494"></span>53494</td>
+<td class="instruction">JR Z,<a href="53449.html#53502">Print_Scores_LastDigits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53496"></span>53496</td>
+<td class="instruction">LD HL,513</td>
+<td class="comment-1" rowspan="2">Call <a href="53545.html">Print_Two_Digits</a> to print them at column 2 on row 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53499"></span>53499</td>
+<td class="instruction">CALL <a href="53545.html">Print_Two_Digits</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53502"></span>
+<div class="comments">
+<div class="paragraph">
+The first two digits are left out when they are zero, but these are always printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Scores_LastDigits</td>
+<td class="address-2"><span id="53502"></span>53502</td>
+<td class="instruction">LD A,(53574)</td>
+<td class="comment-1" rowspan="3">Call <a href="53545.html">Print_Two_Digits</a> to print the last two digits at column 4 on row 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53505"></span>53505</td>
+<td class="instruction">LD HL,1025</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53508"></span>53508</td>
+<td class="instruction">CALL <a href="53545.html">Print_Two_Digits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53511"></span>53511</td>
+<td class="instruction">LD A,48</td>
+<td class="comment-1" rowspan="2">Call <a href="55985.html">Print_Character</a> to print the zero on the end.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53513"></span>53513</td>
+<td class="instruction">CALL <a href="55985.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53516"></span>
+<div class="comments">
+<div class="paragraph">
+Print the hi-score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53516"></span>53516</td>
+<td class="instruction">LD A,(53577)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="53449.html#53528">Print_Scores_HiScore_LastDigits</a> if the first two digits of *<a href="53576.html">HiScore</a> are both zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53519"></span>53519</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53520"></span>53520</td>
+<td class="instruction">JR Z,<a href="53449.html#53528">Print_Scores_HiScore_LastDigits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53522"></span>53522</td>
+<td class="instruction">LD HL,3585</td>
+<td class="comment-1" rowspan="2">Call <a href="53545.html">Print_Two_Digits</a> to print them at column 14 on row 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53525"></span>53525</td>
+<td class="instruction">CALL <a href="53545.html">Print_Two_Digits</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53528"></span>
+<div class="comments">
+<div class="paragraph">
+The first two digits are left out when they are zero, but these are always printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Scores_HiScore_LastDigits</td>
+<td class="address-2"><span id="53528"></span>53528</td>
+<td class="instruction">LD A,(53576)</td>
+<td class="comment-1" rowspan="3">Call <a href="53545.html">Print_Two_Digits</a> to print the last two digits at column 16 on row 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53531"></span>53531</td>
+<td class="instruction">LD HL,4097</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53534"></span>53534</td>
+<td class="instruction">CALL <a href="53545.html">Print_Two_Digits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53537"></span>53537</td>
+<td class="instruction">LD A,48</td>
+<td class="comment-1" rowspan="2">Call <a href="55985.html">Print_Character</a> to print the zero on the end.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53539"></span>53539</td>
+<td class="instruction">CALL <a href="55985.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53542"></span>53542</td>
+<td class="instruction">JP <a href="45448.html">Print_Lives</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45448.html">Print_Lives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/29999.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/dec/asm/47458.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53357.html">53357</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53449">Map</a></td>
+<td class="next">
+Next: <a href="53545.html">53545</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/D0C9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Game status buffer entry at 23734</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Game status buffer entry at 23734. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Game status buffer entry at 23734" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Game status buffer entry at 23734. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/23734.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/23734.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Game status buffer entry at 23734",
+"name": "Yie Ar Kung Fu 2: Game status buffer entry at 23734",
+"description": "Yie Ar Kung Fu 2: Game status buffer entry at 23734. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/23734.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 23734"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/23734.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="16384.html">16384</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#23734">Map</a></td>
+<td class="next">
+Next: <a href="23990.html">23990</a>
+</td>
+</tr>
+</table>
+<div class="description">23734: Table: Sprite Positions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The state of each of the 16 sprites. The first few are always used for the same thing: the second is the bowl, the third is the player, the fourth is the opponent and the sixth is the weapon. During a walk, the small enemies use the four from the fifth onwards. The lower numbers are drawn in front of the higher ones. The redraw state is only used by <a href="51929.html">Draw_Sprites</a>, and is 64 while the sprite is part of the area being redrawn, or 128 when it is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23734"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_SpritePositions</td>
+<td class="address-1"><span id="23734"></span>23734</td>
+<td class="instruction">DEFB 244</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23735"></span>23735</td>
+<td class="instruction">DEFB 9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23736"></span>23736</td>
+<td class="instruction">DEFB 168,16</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23738"></span>23738</td>
+<td class="instruction">DEFB 75,244</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23740"></span>23740</td>
+<td class="instruction">DEFB 9,196</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23742"></span>23742</td>
+<td class="instruction">DEFB 21,83</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23744"></span>23744</td>
+<td class="instruction">DEFW 3969</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23746"></span>23746</td>
+<td class="instruction">DEFW 5572</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23748"></span>23748</td>
+<td class="instruction">DEFB 82</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23749"></span>23749</td>
+<td class="instruction">DEFB 244</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23750"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23750"></span>23750</td>
+<td class="instruction">DEFB 9</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23751"></span>23751</td>
+<td class="instruction">DEFB 196</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23752"></span>23752</td>
+<td class="instruction">DEFB 21,80</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23754"></span>23754</td>
+<td class="instruction">DEFB 128,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23756"></span>23756</td>
+<td class="instruction">DEFB 0,128</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23758"></span>23758</td>
+<td class="instruction">DEFB 0,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23760"></span>23760</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23762"></span>23762</td>
+<td class="instruction">DEFW 8224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23764"></span>23764</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23765"></span>23765</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23766"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 3.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23766"></span>23766</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23767"></span>23767</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23768"></span>23768</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23770"></span>23770</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23772"></span>23772</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23774"></span>23774</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23776"></span>23776</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23778"></span>23778</td>
+<td class="instruction">DEFW 8224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23780"></span>23780</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23781"></span>23781</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23782"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23782"></span>23782</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23783"></span>23783</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23784"></span>23784</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23786"></span>23786</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23788"></span>23788</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23790"></span>23790</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23792"></span>23792</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23794"></span>23794</td>
+<td class="instruction">DEFW 8224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23796"></span>23796</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23797"></span>23797</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23798"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 5.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23798"></span>23798</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23799"></span>23799</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23800"></span>23800</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23802"></span>23802</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23804"></span>23804</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23806"></span>23806</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23808"></span>23808</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23810"></span>23810</td>
+<td class="instruction">DEFW 8224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23812"></span>23812</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23813"></span>23813</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23814"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 6.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23814"></span>23814</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23815"></span>23815</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23816"></span>23816</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23818"></span>23818</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23820"></span>23820</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23822"></span>23822</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23824"></span>23824</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23826"></span>23826</td>
+<td class="instruction">DEFW 8224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23828"></span>23828</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23829"></span>23829</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23830"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 7.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23830"></span>23830</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23831"></span>23831</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23832"></span>23832</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23834"></span>23834</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23836"></span>23836</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23838"></span>23838</td>
+<td class="instruction">DEFB 32,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23840"></span>23840</td>
+<td class="instruction">DEFW 8224</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23842"></span>23842</td>
+<td class="instruction">DEFW 8224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23844"></span>23844</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23845"></span>23845</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23846"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 8.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23846"></span>23846</td>
+<td class="instruction">DEFB 32</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23847"></span>23847</td>
+<td class="instruction">DEFB 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23848"></span>23848</td>
+<td class="instruction">DEFB 32,32</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23850"></span>23850</td>
+<td class="instruction">DEFB 32,16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23852"></span>23852</td>
+<td class="instruction">DEFB 7,17</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23854"></span>23854</td>
+<td class="instruction">DEFB 7,234</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23856"></span>23856</td>
+<td class="instruction">DEFW 1809</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23858"></span>23858</td>
+<td class="instruction">DEFW 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23860"></span>23860</td>
+<td class="instruction">DEFB 80</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23861"></span>23861</td>
+<td class="instruction">DEFB 114</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23862"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 9.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23862"></span>23862</td>
+<td class="instruction">DEFB 111</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23863"></span>23863</td>
+<td class="instruction">DEFB 116</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23864"></span>23864</td>
+<td class="instruction">DEFB 101,99</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23866"></span>23866</td>
+<td class="instruction">DEFB 116,101</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23868"></span>23868</td>
+<td class="instruction">DEFB 100,32</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23870"></span>23870</td>
+<td class="instruction">DEFB 98,121</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23872"></span>23872</td>
+<td class="instruction">DEFW <a href="16384.html#21280">21280</a></td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23874"></span>23874</td>
+<td class="instruction">DEFW 17744</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23876"></span>23876</td>
+<td class="instruction">DEFB 69</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23877"></span>23877</td>
+<td class="instruction">DEFB 68</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23878"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23878"></span>23878</td>
+<td class="instruction">DEFB 76</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23879"></span>23879</td>
+<td class="instruction">DEFB 79</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23880"></span>23880</td>
+<td class="instruction">DEFB 67,75</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23882"></span>23882</td>
+<td class="instruction">DEFB 16,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23884"></span>23884</td>
+<td class="instruction">DEFB 17,7</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23886"></span>23886</td>
+<td class="instruction">DEFB 13,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23888"></span>23888</td>
+<td class="instruction">DEFW 16128</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23890"></span>23890</td>
+<td class="instruction">DEFW 4352</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23892"></span>23892</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23893"></span>23893</td>
+<td class="instruction">DEFB 16</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23894"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 11.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23894"></span>23894</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23895"></span>23895</td>
+<td class="instruction">DEFB 231</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23896"></span>23896</td>
+<td class="instruction">DEFB 48,14</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23898"></span>23898</td>
+<td class="instruction">DEFB 0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23900"></span>23900</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23902"></span>23902</td>
+<td class="instruction">DEFB 0,58</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23904"></span>23904</td>
+<td class="instruction">DEFW 12506</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23906"></span>23906</td>
+<td class="instruction">DEFW 14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23908"></span>23908</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23909"></span>23909</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23910"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 12.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23910"></span>23910</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23911"></span>23911</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23912"></span>23912</td>
+<td class="instruction">DEFB 58,217</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23914"></span>23914</td>
+<td class="instruction">DEFB 48,14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23916"></span>23916</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23918"></span>23918</td>
+<td class="instruction">DEFB 0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23920"></span>23920</td>
+<td class="instruction">DEFW 14848</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23922"></span>23922</td>
+<td class="instruction">DEFW 12764</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23924"></span>23924</td>
+<td class="instruction">DEFB 14</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23925"></span>23925</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23926"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 13.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23926"></span>23926</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23927"></span>23927</td>
+<td class="instruction">DEFB 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23928"></span>23928</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23930"></span>23930</td>
+<td class="instruction">DEFB 58,251</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23932"></span>23932</td>
+<td class="instruction">DEFB 58,244</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23934"></span>23934</td>
+<td class="instruction">DEFB 50,51</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23936"></span>23936</td>
+<td class="instruction">DEFW 12854</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23938"></span>23938</td>
+<td class="instruction">DEFW 3636</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23940"></span>23940</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23941"></span>23941</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23942"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 14.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23942"></span>23942</td>
+<td class="instruction">DEFB 72</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23943"></span>23943</td>
+<td class="instruction">DEFB 92</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23944"></span>23944</td>
+<td class="instruction">DEFB 0,44</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23946"></span>23946</td>
+<td class="instruction">DEFB 48,14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23948"></span>23948</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23950"></span>23950</td>
+<td class="instruction">DEFB 0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23952"></span>23952</td>
+<td class="instruction">DEFW 3328</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23954"></span>23954</td>
+<td class="instruction">DEFW 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23956"></span>23956</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23957"></span>23957</td>
+<td class="instruction">DEFB 0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23958"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 15.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23958"></span>23958</td>
+<td class="instruction">DEFB 17</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23959"></span>23959</td>
+<td class="instruction">DEFB 7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23960"></span>23960</td>
+<td class="instruction">DEFB 16,7</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23962"></span>23962</td>
+<td class="instruction">DEFB 244,40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23964"></span>23964</td>
+<td class="instruction">DEFB 190,16</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23966"></span>23966</td>
+<td class="instruction">DEFB 7,50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23968"></span>23968</td>
+<td class="instruction">DEFW 13875</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23970"></span>23970</td>
+<td class="instruction">DEFW 12596</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23972"></span>23972</td>
+<td class="instruction">DEFB 14</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23973"></span>23973</td>
+<td class="instruction">DEFB 143</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23974"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 16.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23974"></span>23974</td>
+<td class="instruction">DEFB 56</td>
+<td class="comment-1" rowspan="2">Current and previous sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23975"></span>23975</td>
+<td class="instruction">DEFB 178</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23976"></span>23976</td>
+<td class="instruction">DEFB 51,51</td>
+<td class="comment-1" rowspan="2">Current and previous position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23978"></span>23978</td>
+<td class="instruction">DEFB 43,50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23980"></span>23980</td>
+<td class="instruction">DEFB 53,54</td>
+<td class="comment-1" rowspan="2">Current and previous width, then height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23982"></span>23982</td>
+<td class="instruction">DEFB 14,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23984"></span>23984</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="2">Pointers to the graphics and the saved background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23986"></span>23986</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23988"></span>23988</td>
+<td class="instruction">DEFB 42</td>
+<td class="comment-1" rowspan="2">Redraw state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="23989"></span>23989</td>
+<td class="instruction">DEFB 190</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="16384.html">16384</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#23734">Map</a></td>
+<td class="next">
+Next: <a href="23990.html">23990</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/5CB6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

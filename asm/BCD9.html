@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at BCD9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at BCD9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at BCD9" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at BCD9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BCD9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BCD9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at BCD9",
+"name": "Yie Ar Kung Fu 2: Data at BCD9",
+"description": "Yie Ar Kung Fu 2: Data at BCD9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BCD9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at BCD9"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BCD9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BCC1.html">BCC1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bcd9">Map</a></td>
+<td class="next">
+Next: <a href="BD89.html">BD89</a>
+</td>
+</tr>
+</table>
+<div class="description">BCD9: Table: Opponent Frames</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The graphics for sprites 2B to 35, for each opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bcd9"></span>
+<div class="comments">
+<div class="paragraph">
+YEN-PEI .
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_OpponentFrames</td>
+<td class="address-1"><span id="bcd9"></span>BCD9</td>
+<td class="instruction">DEFW <a href="A788.html#aad6">Graphics_YenPei_Standing</a></td>
+<td class="comment-1" rowspan="1">Standing: <a href="A788.html#aad6">Graphics_YenPei_Standing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcdb"></span>BCDB</td>
+<td class="instruction">DEFW <a href="A788.html#aa2c">Graphics_YenPei_Walking</a></td>
+<td class="comment-1" rowspan="1">Walking: <a href="A788.html#aa2c">Graphics_YenPei_Walking</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcdd"></span>BCDD</td>
+<td class="instruction">DEFW <a href="A788.html#a982">Graphics_YenPei_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">First attack: <a href="A788.html#a982">Graphics_YenPei_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcdf"></span>BCDF</td>
+<td class="instruction">DEFW <a href="D9E4.html">Graphics_YenPeiFlying</a></td>
+<td class="comment-1" rowspan="1">Second attack: <a href="D9E4.html">Graphics_YenPeiFlying</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bce1"></span>BCE1</td>
+<td class="instruction">DEFW <a href="A788.html#a839">Graphics_YenPei_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Third attack: <a href="A788.html#a839">Graphics_YenPei_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bce3"></span>BCE3</td>
+<td class="instruction">DEFW <a href="A788.html#a908">Graphics_YenPei_Crouching</a></td>
+<td class="comment-1" rowspan="1">Crouching: <a href="A788.html#a908">Graphics_YenPei_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bce5"></span>BCE5</td>
+<td class="instruction">DEFW <a href="A788.html#ab80">Graphics_YenPei_HighWeapon</a></td>
+<td class="comment-1" rowspan="1">High weapon: <a href="A788.html#ab80">Graphics_YenPei_HighWeapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bce7"></span>BCE7</td>
+<td class="instruction">DEFW <a href="A788.html#a908">Graphics_YenPei_Crouching</a></td>
+<td class="comment-1" rowspan="1">Middle weapon: <a href="A788.html#a908">Graphics_YenPei_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bce9"></span>BCE9</td>
+<td class="instruction">DEFW <a href="A788.html">Graphics_YenPei</a></td>
+<td class="comment-1" rowspan="1">Low weapon: <a href="A788.html">Graphics_YenPei</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bceb"></span>BCEB</td>
+<td class="instruction">DEFW <a href="A788.html#ac16">Graphics_YenPei_Defeated</a></td>
+<td class="comment-1" rowspan="1">Defeated: <a href="A788.html#ac16">Graphics_YenPei_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bced"></span>BCED</td>
+<td class="instruction">DEFW <a href="A788.html#aad6">Graphics_YenPei_Standing</a></td>
+<td class="comment-1" rowspan="1">Weapon ready: <a href="A788.html#aad6">Graphics_YenPei_Standing</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bcef"></span>
+<div class="comments">
+<div class="paragraph">
+LAN-FANG.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcef"></span>BCEF</td>
+<td class="instruction">DEFW <a href="969E.html">Graphics_LanFang</a></td>
+<td class="comment-1" rowspan="1">Standing: <a href="969E.html">Graphics_LanFang</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf1"></span>BCF1</td>
+<td class="instruction">DEFW <a href="969E.html#96f2">Graphics_LanFang_Walking</a></td>
+<td class="comment-1" rowspan="1">Walking: <a href="969E.html#96f2">Graphics_LanFang_Walking</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf3"></span>BCF3</td>
+<td class="instruction">DEFW <a href="969E.html#98f1">Graphics_LanFang_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">First attack: <a href="969E.html#98f1">Graphics_LanFang_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf5"></span>BCF5</td>
+<td class="instruction">DEFW <a href="969E.html#97a5">Graphics_LanFang_SecondAttack</a></td>
+<td class="comment-1" rowspan="1">Second attack: <a href="969E.html#97a5">Graphics_LanFang_SecondAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf7"></span>BCF7</td>
+<td class="instruction">DEFW <a href="969E.html#984b">Graphics_LanFang_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Third attack: <a href="969E.html#984b">Graphics_LanFang_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf9"></span>BCF9</td>
+<td class="instruction">DEFW <a href="969E.html#9746">Graphics_LanFang_Crouching</a></td>
+<td class="comment-1" rowspan="1">Crouching: <a href="969E.html#9746">Graphics_LanFang_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcfb"></span>BCFB</td>
+<td class="instruction">DEFW <a href="969E.html#98f1">Graphics_LanFang_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">High weapon: <a href="969E.html#98f1">Graphics_LanFang_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcfd"></span>BCFD</td>
+<td class="instruction">DEFW <a href="969E.html#98f1">Graphics_LanFang_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">Middle weapon: <a href="969E.html#98f1">Graphics_LanFang_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcff"></span>BCFF</td>
+<td class="instruction">DEFW <a href="969E.html#9746">Graphics_LanFang_Crouching</a></td>
+<td class="comment-1" rowspan="1">Low weapon: <a href="969E.html#9746">Graphics_LanFang_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd01"></span>BD01</td>
+<td class="instruction">DEFW <a href="969E.html#996e">Graphics_LanFang_Defeated</a></td>
+<td class="comment-1" rowspan="1">Defeated: <a href="969E.html#996e">Graphics_LanFang_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd03"></span>BD03</td>
+<td class="instruction">DEFW <a href="969E.html#96f2">Graphics_LanFang_Walking</a></td>
+<td class="comment-1" rowspan="1">Weapon ready: <a href="969E.html#96f2">Graphics_LanFang_Walking</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bd05"></span>
+<div class="comments">
+<div class="paragraph">
+PO-CHIN .
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd05"></span>BD05</td>
+<td class="instruction">DEFW <a href="9DE1.html#a099">Graphics_PoChin_Standing</a></td>
+<td class="comment-1" rowspan="1">Standing: <a href="9DE1.html#a099">Graphics_PoChin_Standing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd07"></span>BD07</td>
+<td class="instruction">DEFW <a href="9DE1.html">Graphics_PoChin</a></td>
+<td class="comment-1" rowspan="1">Walking: <a href="9DE1.html">Graphics_PoChin</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd09"></span>BD09</td>
+<td class="instruction">DEFW <a href="9DE1.html#9f3d">Graphics_PoChin_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">First attack: <a href="9DE1.html#9f3d">Graphics_PoChin_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd0b"></span>BD0B</td>
+<td class="instruction">DEFW <a href="9DE1.html#9feb">Graphics_PoChin_SecondAttack</a></td>
+<td class="comment-1" rowspan="1">Second attack: <a href="9DE1.html#9feb">Graphics_PoChin_SecondAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd0d"></span>BD0D</td>
+<td class="instruction">DEFW <a href="9DE1.html#9e64">Graphics_PoChin_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Third attack: <a href="9DE1.html#9e64">Graphics_PoChin_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd0f"></span>BD0F</td>
+<td class="instruction">DEFW <a href="9DE1.html#a199">Graphics_PoChin_Crouching</a></td>
+<td class="comment-1" rowspan="1">Crouching: <a href="9DE1.html#a199">Graphics_PoChin_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd11"></span>BD11</td>
+<td class="instruction">DEFW <a href="9DE1.html#9f3d">Graphics_PoChin_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">High weapon: <a href="9DE1.html#9f3d">Graphics_PoChin_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd13"></span>BD13</td>
+<td class="instruction">DEFW <a href="9DE1.html#9feb">Graphics_PoChin_SecondAttack</a></td>
+<td class="comment-1" rowspan="1">Middle weapon: <a href="9DE1.html#9feb">Graphics_PoChin_SecondAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd15"></span>BD15</td>
+<td class="instruction">DEFW <a href="9DE1.html#a207">Graphics_PoChin_LowWeapon</a></td>
+<td class="comment-1" rowspan="1">Low weapon: <a href="9DE1.html#a207">Graphics_PoChin_LowWeapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd17"></span>BD17</td>
+<td class="instruction">DEFW <a href="9DE1.html#a147">Graphics_PoChin_Defeated</a></td>
+<td class="comment-1" rowspan="1">Defeated: <a href="9DE1.html#a147">Graphics_PoChin_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd19"></span>BD19</td>
+<td class="instruction">DEFW <a href="9DE1.html#9e64">Graphics_PoChin_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Weapon ready: <a href="9DE1.html#9e64">Graphics_PoChin_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bd1b"></span>
+<div class="comments">
+<div class="paragraph">
+WEN-HU&#160;&#160;.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd1b"></span>BD1B</td>
+<td class="instruction">DEFW <a href="9266.html">Graphics_WenHu</a></td>
+<td class="comment-1" rowspan="1">Standing: <a href="9266.html">Graphics_WenHu</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd1d"></span>BD1D</td>
+<td class="instruction">DEFW <a href="9266.html#930c">Graphics_WenHu_Walking</a></td>
+<td class="comment-1" rowspan="1">Walking: <a href="9266.html#930c">Graphics_WenHu_Walking</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd1f"></span>BD1F</td>
+<td class="instruction">DEFW <a href="9266.html#95c8">Graphics_WenHu_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">First attack: <a href="9266.html#95c8">Graphics_WenHu_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd21"></span>BD21</td>
+<td class="instruction">DEFW <a href="9266.html#94d5">Graphics_WenHu_SecondAttack</a></td>
+<td class="comment-1" rowspan="1">Second attack: <a href="9266.html#94d5">Graphics_WenHu_SecondAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd23"></span>BD23</td>
+<td class="instruction">DEFW <a href="9266.html#9552">Graphics_WenHu_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Third attack: <a href="9266.html#9552">Graphics_WenHu_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd25"></span>BD25</td>
+<td class="instruction">DEFW <a href="9266.html#9552">Graphics_WenHu_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Crouching: <a href="9266.html#9552">Graphics_WenHu_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd27"></span>BD27</td>
+<td class="instruction">DEFW <a href="9266.html#942f">Graphics_WenHu_Weapon</a></td>
+<td class="comment-1" rowspan="1">High weapon: <a href="9266.html#942f">Graphics_WenHu_Weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd29"></span>BD29</td>
+<td class="instruction">DEFW <a href="9266.html#942f">Graphics_WenHu_Weapon</a></td>
+<td class="comment-1" rowspan="1">Middle weapon: <a href="9266.html#942f">Graphics_WenHu_Weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd2b"></span>BD2B</td>
+<td class="instruction">DEFW <a href="9266.html#942f">Graphics_WenHu_Weapon</a></td>
+<td class="comment-1" rowspan="1">Low weapon: <a href="9266.html#942f">Graphics_WenHu_Weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd2d"></span>BD2D</td>
+<td class="instruction">DEFW <a href="9266.html#9666">Graphics_WenHu_Defeated</a></td>
+<td class="comment-1" rowspan="1">Defeated: <a href="9266.html#9666">Graphics_WenHu_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd2f"></span>BD2F</td>
+<td class="instruction">DEFW <a href="9266.html#93b2">Graphics_WenHu_WeaponReady</a></td>
+<td class="comment-1" rowspan="1">Weapon ready: <a href="9266.html#93b2">Graphics_WenHu_WeaponReady</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bd31"></span>
+<div class="comments">
+<div class="paragraph">
+WEI-CHIN.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd31"></span>BD31</td>
+<td class="instruction">DEFW <a href="A269.html">Graphics_WeiChin</a></td>
+<td class="comment-1" rowspan="1">Standing: <a href="A269.html">Graphics_WeiChin</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd33"></span>BD33</td>
+<td class="instruction">DEFW <a href="A269.html#a652">Graphics_WeiChin_Walking</a></td>
+<td class="comment-1" rowspan="1">Walking: <a href="A269.html#a652">Graphics_WeiChin_Walking</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd35"></span>BD35</td>
+<td class="instruction">DEFW <a href="A269.html#a448">Graphics_WeiChin_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">First attack: <a href="A269.html#a448">Graphics_WeiChin_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd37"></span>BD37</td>
+<td class="instruction">DEFW <a href="A269.html#a39a">Graphics_WeiChin_SecondAttack</a></td>
+<td class="comment-1" rowspan="1">Second attack: <a href="A269.html#a39a">Graphics_WeiChin_SecondAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd39"></span>BD39</td>
+<td class="instruction">DEFW <a href="A269.html#a2ec">Graphics_WeiChin_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Third attack: <a href="A269.html#a2ec">Graphics_WeiChin_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd3b"></span>BD3B</td>
+<td class="instruction">DEFW <a href="A269.html#a6d5">Graphics_WeiChin_Crouching</a></td>
+<td class="comment-1" rowspan="1">Crouching: <a href="A269.html#a6d5">Graphics_WeiChin_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd3d"></span>BD3D</td>
+<td class="instruction">DEFW <a href="A269.html#a448">Graphics_WeiChin_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">High weapon: <a href="A269.html#a448">Graphics_WeiChin_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd3f"></span>BD3F</td>
+<td class="instruction">DEFW <a href="A269.html#a5a4">Graphics_WeiChin_MiddleWeapon</a></td>
+<td class="comment-1" rowspan="1">Middle weapon: <a href="A269.html#a5a4">Graphics_WeiChin_MiddleWeapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd41"></span>BD41</td>
+<td class="instruction">DEFW <a href="A269.html#a6d5">Graphics_WeiChin_Crouching</a></td>
+<td class="comment-1" rowspan="1">Low weapon: <a href="A269.html#a6d5">Graphics_WeiChin_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd43"></span>BD43</td>
+<td class="instruction">DEFW <a href="A269.html#a753">Graphics_WeiChin_Defeated</a></td>
+<td class="comment-1" rowspan="1">Defeated: <a href="A269.html#a753">Graphics_WeiChin_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd45"></span>BD45</td>
+<td class="instruction">DEFW <a href="A269.html#a4f6">Graphics_WeiChin_WeaponReady</a></td>
+<td class="comment-1" rowspan="1">Weapon ready: <a href="A269.html#a4f6">Graphics_WeiChin_WeaponReady</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bd47"></span>
+<div class="comments">
+<div class="paragraph">
+MEI-LING.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd47"></span>BD47</td>
+<td class="instruction">DEFW <a href="99A0.html">Graphics_MeiLing</a></td>
+<td class="comment-1" rowspan="1">Standing: <a href="99A0.html">Graphics_MeiLing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd49"></span>BD49</td>
+<td class="instruction">DEFW <a href="99A0.html#9a23">Graphics_MeiLing_Walking</a></td>
+<td class="comment-1" rowspan="1">Walking: <a href="99A0.html#9a23">Graphics_MeiLing_Walking</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd4b"></span>BD4B</td>
+<td class="instruction">DEFW <a href="99A0.html#9c30">Graphics_MeiLing_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">First attack: <a href="99A0.html#9c30">Graphics_MeiLing_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd4d"></span>BD4D</td>
+<td class="instruction">DEFW <a href="99A0.html#9b9a">Graphics_MeiLing_SecondAttack</a></td>
+<td class="comment-1" rowspan="1">Second attack: <a href="99A0.html#9b9a">Graphics_MeiLing_SecondAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd4f"></span>BD4F</td>
+<td class="instruction">DEFW <a href="99A0.html#9cb3">Graphics_MeiLing_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Third attack: <a href="99A0.html#9cb3">Graphics_MeiLing_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd51"></span>BD51</td>
+<td class="instruction">DEFW <a href="99A0.html#9d55">Graphics_MeiLing_Crouching</a></td>
+<td class="comment-1" rowspan="1">Crouching: <a href="99A0.html#9d55">Graphics_MeiLing_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd53"></span>BD53</td>
+<td class="instruction">DEFW <a href="99A0.html#9aa6">Graphics_MeiLing_HighWeapon</a></td>
+<td class="comment-1" rowspan="1">High weapon: <a href="99A0.html#9aa6">Graphics_MeiLing_HighWeapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd55"></span>BD55</td>
+<td class="instruction">DEFW <a href="99A0.html#9b20">Graphics_MeiLing_MiddleWeapon</a></td>
+<td class="comment-1" rowspan="1">Middle weapon: <a href="99A0.html#9b20">Graphics_MeiLing_MiddleWeapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd57"></span>BD57</td>
+<td class="instruction">DEFW <a href="99A0.html#9d55">Graphics_MeiLing_Crouching</a></td>
+<td class="comment-1" rowspan="1">Low weapon: <a href="99A0.html#9d55">Graphics_MeiLing_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd59"></span>BD59</td>
+<td class="instruction">DEFW <a href="99A0.html#9dab">Graphics_MeiLing_Defeated</a></td>
+<td class="comment-1" rowspan="1">Defeated: <a href="99A0.html#9dab">Graphics_MeiLing_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd5b"></span>BD5B</td>
+<td class="instruction">DEFW <a href="99A0.html#9a23">Graphics_MeiLing_Walking</a></td>
+<td class="comment-1" rowspan="1">Weapon ready: <a href="99A0.html#9a23">Graphics_MeiLing_Walking</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bd5d"></span>
+<div class="comments">
+<div class="paragraph">
+HAN-CHEN.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd5d"></span>BD5D</td>
+<td class="instruction">DEFW <a href="8D71.html">Graphics_HanChen</a></td>
+<td class="comment-1" rowspan="1">Standing: <a href="8D71.html">Graphics_HanChen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd5f"></span>BD5F</td>
+<td class="instruction">DEFW <a href="8D71.html#8e1f">Graphics_HanChen_Walking</a></td>
+<td class="comment-1" rowspan="1">Walking: <a href="8D71.html#8e1f">Graphics_HanChen_Walking</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd61"></span>BD61</td>
+<td class="instruction">DEFW <a href="8D71.html#913f">Graphics_HanChen_FirstAttack</a></td>
+<td class="comment-1" rowspan="1">First attack: <a href="8D71.html#913f">Graphics_HanChen_FirstAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd63"></span>BD63</td>
+<td class="instruction">DEFW <a href="8D71.html#9091">Graphics_HanChen_SecondAttack</a></td>
+<td class="comment-1" rowspan="1">Second attack: <a href="8D71.html#9091">Graphics_HanChen_SecondAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd65"></span>BD65</td>
+<td class="instruction">DEFW <a href="8D71.html#8ffe">Graphics_HanChen_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Third attack: <a href="8D71.html#8ffe">Graphics_HanChen_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd67"></span>BD67</td>
+<td class="instruction">DEFW <a href="8D71.html#8ffe">Graphics_HanChen_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Crouching: <a href="8D71.html#8ffe">Graphics_HanChen_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd69"></span>BD69</td>
+<td class="instruction">DEFW <a href="8D71.html#8f50">Graphics_HanChen_Weapon</a></td>
+<td class="comment-1" rowspan="1">High weapon: <a href="8D71.html#8f50">Graphics_HanChen_Weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd6b"></span>BD6B</td>
+<td class="instruction">DEFW <a href="8D71.html#8f50">Graphics_HanChen_Weapon</a></td>
+<td class="comment-1" rowspan="1">Middle weapon: <a href="8D71.html#8f50">Graphics_HanChen_Weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd6d"></span>BD6D</td>
+<td class="instruction">DEFW <a href="8D71.html#8f50">Graphics_HanChen_Weapon</a></td>
+<td class="comment-1" rowspan="1">Low weapon: <a href="8D71.html#8f50">Graphics_HanChen_Weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd6f"></span>BD6F</td>
+<td class="instruction">DEFW <a href="8D71.html#9218">Graphics_HanChen_Defeated</a></td>
+<td class="comment-1" rowspan="1">Defeated: <a href="8D71.html#9218">Graphics_HanChen_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd71"></span>BD71</td>
+<td class="instruction">DEFW <a href="8D71.html#8ecd">Graphics_HanChen_WeaponReady</a></td>
+<td class="comment-1" rowspan="1">Weapon ready: <a href="8D71.html#8ecd">Graphics_HanChen_WeaponReady</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bd73"></span>
+<div class="comments">
+<div class="paragraph">
+LI-JEN&#160;&#160;.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd73"></span>BD73</td>
+<td class="instruction">DEFW <a href="8C26.html">Graphics_LiJen</a></td>
+<td class="comment-1" rowspan="1">Standing: <a href="8C26.html">Graphics_LiJen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd75"></span>BD75</td>
+<td class="instruction">DEFW <a href="8C26.html">Graphics_LiJen</a></td>
+<td class="comment-1" rowspan="1">Walking: <a href="8C26.html">Graphics_LiJen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd77"></span>BD77</td>
+<td class="instruction">DEFW <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a></td>
+<td class="comment-1" rowspan="1">First attack: <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd79"></span>BD79</td>
+<td class="instruction">DEFW <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a></td>
+<td class="comment-1" rowspan="1">Second attack: <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd7b"></span>BD7B</td>
+<td class="instruction">DEFW <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a></td>
+<td class="comment-1" rowspan="1">Third attack: <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd7d"></span>BD7D</td>
+<td class="instruction">DEFW <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a></td>
+<td class="comment-1" rowspan="1">Crouching: <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd7f"></span>BD7F</td>
+<td class="instruction">DEFW <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a></td>
+<td class="comment-1" rowspan="1">High weapon: <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd81"></span>BD81</td>
+<td class="instruction">DEFW <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a></td>
+<td class="comment-1" rowspan="1">Middle weapon: <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd83"></span>BD83</td>
+<td class="instruction">DEFW <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a></td>
+<td class="comment-1" rowspan="1">Low weapon: <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd85"></span>BD85</td>
+<td class="instruction">DEFW <a href="8C26.html#8d42">Graphics_LiJen_Defeated</a></td>
+<td class="comment-1" rowspan="1">Defeated: <a href="8C26.html#8d42">Graphics_LiJen_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd87"></span>BD87</td>
+<td class="instruction">DEFW <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a></td>
+<td class="comment-1" rowspan="1">Weapon ready: <a href="8C26.html#8ca0">Graphics_LiJen_Attack</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BCC1.html">BCC1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bcd9">Map</a></td>
+<td class="next">
+Next: <a href="BD89.html">BD89</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/48345.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

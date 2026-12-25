@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 51276</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 51276. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 51276" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 51276. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51276.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51276.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 51276",
+"name": "Yie Ar Kung Fu 2: Routine at 51276",
+"description": "Yie Ar Kung Fu 2: Routine at 51276. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51276.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51276"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51276.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51228.html">51228</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51276">Map</a></td>
+<td class="next">
+Next: <a href="51441.html">51441</a>
+</td>
+</tr>
+</table>
+<div class="description">51276: Handler: Player Attack</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="56107.html">New_Game</a>.
+</div>
+<div class="paragraph">
+Checks if the player has hit anything. During a walk, hitting three small enemies during a formation gives an energy icon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Player_Attack</td>
+<td class="address-2"><span id="51276"></span>51276</td>
+<td class="instruction">LD A,(56070)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="49007.html">Test_Player_Hits_Opponent</a> if *<a href="56070.html">CurrentSection</a> is 3, as this is a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51279"></span>51279</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51281"></span>51281</td>
+<td class="instruction">JP Z,<a href="49007.html">Test_Player_Hits_Opponent</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51284"></span>51284</td>
+<td class="instruction">CALL <a href="51178.html">Test_Player_Attack</a></td>
+<td class="comment-1" rowspan="2">Call <a href="51178.html">Test_Player_Attack</a> and jump to <a href="51458.html">Test_Small_Enemies_Hit_Player</a> if the player hasn't hit anything.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51287"></span>51287</td>
+<td class="instruction">JP Z,<a href="51458.html">Test_Small_Enemies_Hit_Player</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51290"></span>51290</td>
+<td class="instruction">CALL <a href="45992.html">Make_Click</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45992.html">Make_Click</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51293"></span>
+<div class="comments">
+<div class="paragraph">
+Find out which small enemy it was. The interrupts are off because <span class="register">IY</span> is needed here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51293"></span>51293</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51294"></span>51294</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">IY</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51296"></span>51296</td>
+<td class="instruction">LD IY,56074</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IY</span> at <a href="56074.html">SmallEnemies</a>, and <span class="register">IX</span> at the first small enemy's sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51300"></span>51300</td>
+<td class="instruction">LD IX,23798</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51304"></span>51304</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">Set a counter of 4 small enemies in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51306"></span>
+<div class="comments">
+<div class="paragraph">
+The test only says where the hit was, so look for a small enemy which is close enough to it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Player_Attack_Loop</td>
+<td class="address-2"><span id="51306"></span>51306</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51276.html#51324">Handler_Player_Attack_Next</a> if there is no small enemy here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51309"></span>51309</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51310"></span>51310</td>
+<td class="instruction">JR Z,<a href="51276.html#51324">Handler_Player_Attack_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51312"></span>51312</td>
+<td class="instruction">LD A,(IX+2)</td>
+<td class="comment-1" rowspan="2">Work out how far the small enemy is from the hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51315"></span>51315</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51316"></span>51316</td>
+<td class="instruction">CP 15</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51276.html#51342">Handler_Player_Attack_Hit</a> if it is less than 15 pixels to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51318"></span>51318</td>
+<td class="instruction">JR C,<a href="51276.html#51342">Handler_Player_Attack_Hit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51320"></span>51320</td>
+<td class="instruction">CP 240</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51276.html#51342">Handler_Player_Attack_Hit</a> if it is no more than 16 pixels to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51322"></span>51322</td>
+<td class="instruction">JR NC,<a href="51276.html#51342">Handler_Player_Attack_Hit</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51324"></span>
+<div class="comments">
+<div class="paragraph">
+This isn't the one, so try the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Player_Attack_Next</td>
+<td class="address-2"><span id="51324"></span>51324</td>
+<td class="instruction">LD DE,16</td>
+<td class="comment-1" rowspan="2">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51327"></span>51327</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51329"></span>51329</td>
+<td class="instruction">LD DE,7</td>
+<td class="comment-1" rowspan="2">Move on to the next small enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51332"></span>51332</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51334"></span>51334</td>
+<td class="instruction">DJNZ <a href="51276.html#51306">Handler_Player_Attack_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51276.html#51306">Handler_Player_Attack_Loop</a> until all of them are checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51336"></span>51336</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">IY</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51338"></span>51338</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51339"></span>51339</td>
+<td class="instruction">JP <a href="51458.html">Test_Small_Enemies_Hit_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51458.html">Test_Small_Enemies_Hit_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51342"></span>
+<div class="comments">
+<div class="paragraph">
+This is the one which was hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Player_Attack_Hit</td>
+<td class="address-2"><span id="51342"></span>51342</td>
+<td class="instruction">LD (IY+0),0</td>
+<td class="comment-1" rowspan="2">Write 0 to the horizontal speed and the sprite ID, to remove the small enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51346"></span>51346</td>
+<td class="instruction">LD (IY+6),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51350"></span>51350</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">IY</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51352"></span>51352</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51353"></span>51353</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="2">Call <a href="53357.html">Add_Points</a> to add 100 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51355"></span>51355</td>
+<td class="instruction">CALL <a href="53357.html">Add_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51358"></span>51358</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash the sprite pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51360"></span>51360</td>
+<td class="instruction">LD (IX+0),31</td>
+<td class="comment-1" rowspan="1">Set the sprite to <a href="35535.html#35559">Graphics_SmallEnemyImpacts_EnemyHit</a>, for the impact.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51364"></span>51364</td>
+<td class="instruction">CALL <a href="51929.html">Draw_Sprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51929.html">Draw_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51367"></span>51367</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the sprite pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51369"></span>
+<div class="comments">
+<div class="paragraph">
+A jump carries on after a hit, but any punch or kick is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51369"></span>51369</td>
+<td class="instruction">CALL <a href="51716.html#51727">Cancel_Player_Moves_OnGround</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51716.html#51727">Cancel_Player_Moves_OnGround</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51372"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/hit-small-enemy.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/hit-small-enemy.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51372"></span>51372</td>
+<td class="instruction">LD B,10</td>
+<td class="comment-1" rowspan="1">Set a counter of 10 frames in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51374"></span>
+<div class="comments">
+<div class="paragraph">
+Everything stops while the impact is being shown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Player_Attack_Sound_Loop</td>
+<td class="address-2"><span id="51374"></span>51374</td>
+<td class="instruction">CALL <a href="56063.html">Wait_For_Frame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56063.html">Wait_For_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51377"></span>51377</td>
+<td class="instruction">CALL <a href="45992.html">Make_Click</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45992.html">Make_Click</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51380"></span>51380</td>
+<td class="instruction">DJNZ <a href="51276.html#51374">Handler_Player_Attack_Sound_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51276.html#51374">Handler_Player_Attack_Sound_Loop</a> until the sound is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51382"></span>51382</td>
+<td class="instruction">LD (IX+0),0</td>
+<td class="comment-1" rowspan="1">Remove the impact.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51386"></span>51386</td>
+<td class="instruction">LD A,(50606)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51276.html#51395">Handler_Player_Attack_Formation</a> if there is a formation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51389"></span>51389</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51390"></span>51390</td>
+<td class="instruction">JR NZ,<a href="51276.html#51395">Handler_Player_Attack_Formation</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51392"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing more to add, so carry on with checking if the player has been hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Player_Attack_Finish</td>
+<td class="address-2"><span id="51392"></span>51392</td>
+<td class="instruction">JP <a href="51458.html">Test_Small_Enemies_Hit_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51458.html">Test_Small_Enemies_Hit_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51395"></span>
+<div class="comments">
+<div class="paragraph">
+Hitting three enemies during a formation gives an energy icon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Player_Attack_Formation</td>
+<td class="address-2"><span id="51395"></span>51395</td>
+<td class="instruction">LD A,(50614)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51276.html#51392">Handler_Player_Attack_Finish</a> if the player already has a refill.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51398"></span>51398</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51399"></span>51399</td>
+<td class="instruction">JR NZ,<a href="51276.html#51392">Handler_Player_Attack_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51401"></span>51401</td>
+<td class="instruction">LD A,(50612)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51276.html#51392">Handler_Player_Attack_Finish</a> if three refills have been counted already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51404"></span>51404</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51406"></span>51406</td>
+<td class="instruction">JR Z,<a href="51276.html#51392">Handler_Player_Attack_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51408"></span>51408</td>
+<td class="instruction">LD HL,50609</td>
+<td class="comment-1" rowspan="4">Add one to the number of enemies hit during this formation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51411"></span>51411</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51412"></span>51412</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51413"></span>51413</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51414"></span>51414</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51276.html#51392">Handler_Player_Attack_Finish</a> if this isn't the third one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51416"></span>51416</td>
+<td class="instruction">JR NZ,<a href="51276.html#51392">Handler_Player_Attack_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51418"></span>51418</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Start counting again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51420"></span>51420</td>
+<td class="instruction">LD A,(50613)</td>
+<td class="comment-1" rowspan="3">Add one to *<a href="50613.html">EnergyIconsCollected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51423"></span>51423</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51424"></span>51424</td>
+<td class="instruction">LD (50613),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51427"></span>51427</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51276.html#51438">Handler_Player_Attack_PrintIcons</a> if there aren't five of them yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51429"></span>51429</td>
+<td class="instruction">JR NZ,<a href="51276.html#51438">Handler_Player_Attack_PrintIcons</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51431"></span>51431</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="50613.html">EnergyIconsCollected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51432"></span>51432</td>
+<td class="instruction">LD (50613),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51435"></span>51435</td>
+<td class="instruction">JP <a href="51646.html">Add_Energy_Refill</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51646.html">Add_Energy_Refill</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51438"></span>
+<div class="comments">
+<div class="paragraph">
+Show the new icon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Player_Attack_PrintIcons</td>
+<td class="address-2"><span id="51438"></span>51438</td>
+<td class="instruction">JP <a href="51676.html">Print_Energy_Icons</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51676.html">Print_Energy_Icons</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51228.html">51228</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51276">Map</a></td>
+<td class="next">
+Next: <a href="51441.html">51441</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/C84C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

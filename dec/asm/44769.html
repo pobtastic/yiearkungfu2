@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 44769</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 44769. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 44769" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 44769. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44769.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44769.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 44769",
+"name": "Yie Ar Kung Fu 2: Data at 44769",
+"description": "Yie Ar Kung Fu 2: Data at 44769. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44769.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 44769"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/44769.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44768.html">44768</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44769">Map</a></td>
+<td class="next">
+Next: <a href="44893.html">44893</a>
+</td>
+</tr>
+</table>
+<div class="description">44769: Table: Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The address of the graphics for each sprite ID. Sprite 0 is not used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Sprites</td>
+<td class="address-1"><span id="44769"></span>44769</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44771"></span>44771</td>
+<td class="instruction">DEFW <a href="34000.html">Graphics_LeeYoung</a></td>
+<td class="comment-1" rowspan="1">1: <a href="34000.html">Graphics_LeeYoung</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44773"></span>44773</td>
+<td class="instruction">DEFW <a href="34000.html#34131">Graphics_LeeYoung_Walking</a></td>
+<td class="comment-1" rowspan="1">2: <a href="34000.html#34131">Graphics_LeeYoung_Walking</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44775"></span>44775</td>
+<td class="instruction">DEFW <a href="34000.html#34262">Graphics_LeeYoung_Punching</a></td>
+<td class="comment-1" rowspan="1">3: <a href="34000.html#34262">Graphics_LeeYoung_Punching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44777"></span>44777</td>
+<td class="instruction">DEFW <a href="34000.html#34432">Graphics_LeeYoung_Crouching</a></td>
+<td class="comment-1" rowspan="1">4: <a href="34000.html#34432">Graphics_LeeYoung_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44779"></span>44779</td>
+<td class="instruction">DEFW <a href="34000.html#34515">Graphics_LeeYoung_LowKick</a></td>
+<td class="comment-1" rowspan="1">5: <a href="34000.html#34515">Graphics_LeeYoung_LowKick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44781"></span>44781</td>
+<td class="instruction">DEFW <a href="34000.html#34689">Graphics_LeeYoung_HighKick</a></td>
+<td class="comment-1" rowspan="1">6: <a href="34000.html#34689">Graphics_LeeYoung_HighKick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44783"></span>44783</td>
+<td class="instruction">DEFW <a href="34000.html#34863">Graphics_LeeYoung_FlyingKick</a></td>
+<td class="comment-1" rowspan="1">7: <a href="34000.html#34863">Graphics_LeeYoung_FlyingKick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44785"></span>44785</td>
+<td class="instruction">DEFW <a href="34000.html#34997">Graphics_LeeYoung_Defeated_FirstFrame</a></td>
+<td class="comment-1" rowspan="1">8: <a href="34000.html#34997">Graphics_LeeYoung_Defeated_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44787"></span>44787</td>
+<td class="instruction">DEFW <a href="34000.html#35083">Graphics_LeeYoung_Defeated_SecondFrame</a></td>
+<td class="comment-1" rowspan="1">9: <a href="34000.html#35083">Graphics_LeeYoung_Defeated_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44789"></span>44789</td>
+<td class="instruction">DEFW <a href="35169.html">Graphics_Fan</a></td>
+<td class="comment-1" rowspan="1">10: <a href="35169.html">Graphics_Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44791"></span>44791</td>
+<td class="instruction">DEFW <a href="35169.html#35201">Graphics_Fan_Right_SecondFrame</a></td>
+<td class="comment-1" rowspan="1">11: <a href="35169.html#35201">Graphics_Fan_Right_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44793"></span>44793</td>
+<td class="instruction">DEFW <a href="35169.html#35213">Graphics_Fan_Right_ThirdFrame</a></td>
+<td class="comment-1" rowspan="1">12: <a href="35169.html#35213">Graphics_Fan_Right_ThirdFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44795"></span>44795</td>
+<td class="instruction">DEFW <a href="35169.html#35225">Graphics_Fan_Right_FourthFrame</a></td>
+<td class="comment-1" rowspan="1">13: <a href="35169.html#35225">Graphics_Fan_Right_FourthFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44797"></span>44797</td>
+<td class="instruction">DEFW <a href="35169.html#35259">Graphics_Fan_Left_FirstFrame</a></td>
+<td class="comment-1" rowspan="1">14: <a href="35169.html#35259">Graphics_Fan_Left_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44799"></span>44799</td>
+<td class="instruction">DEFW <a href="35169.html#35293">Graphics_Fan_Left_SecondFrame</a></td>
+<td class="comment-1" rowspan="1">15: <a href="35169.html#35293">Graphics_Fan_Left_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44801"></span>44801</td>
+<td class="instruction">DEFW <a href="35169.html#35305">Graphics_Fan_Left_ThirdFrame</a></td>
+<td class="comment-1" rowspan="1">16: <a href="35169.html#35305">Graphics_Fan_Left_ThirdFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44803"></span>44803</td>
+<td class="instruction">DEFW <a href="35169.html#35317">Graphics_Fan_Left_FourthFrame</a></td>
+<td class="comment-1" rowspan="1">17: <a href="35169.html#35317">Graphics_Fan_Left_FourthFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44805"></span>44805</td>
+<td class="instruction">DEFW <a href="35351.html">Graphics_Breath</a></td>
+<td class="comment-1" rowspan="1">18: <a href="35351.html">Graphics_Breath</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44807"></span>44807</td>
+<td class="instruction">DEFW <a href="35351.html#35377">Graphics_Breath_Left</a></td>
+<td class="comment-1" rowspan="1">19: <a href="35351.html#35377">Graphics_Breath_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44809"></span>44809</td>
+<td class="instruction">DEFW <a href="35403.html">Graphics_Boomerang</a></td>
+<td class="comment-1" rowspan="1">20: <a href="35403.html">Graphics_Boomerang</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44811"></span>44811</td>
+<td class="instruction">DEFW <a href="35403.html#35415">Graphics_Boomerang_SecondFrame</a></td>
+<td class="comment-1" rowspan="1">21: <a href="35403.html#35415">Graphics_Boomerang_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44813"></span>44813</td>
+<td class="instruction">DEFW <a href="35403.html#35425">Graphics_Boomerang_ThirdFrame</a></td>
+<td class="comment-1" rowspan="1">22: <a href="35403.html#35425">Graphics_Boomerang_ThirdFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44815"></span>44815</td>
+<td class="instruction">DEFW <a href="35403.html#35437">Graphics_Boomerang_FourthFrame</a></td>
+<td class="comment-1" rowspan="1">23: <a href="35403.html#35437">Graphics_Boomerang_FourthFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44817"></span>44817</td>
+<td class="instruction">DEFW <a href="35446.html">Graphics_Mask</a></td>
+<td class="comment-1" rowspan="1">24: <a href="35446.html">Graphics_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44819"></span>44819</td>
+<td class="instruction">DEFW <a href="35463.html">Graphics_Knife</a></td>
+<td class="comment-1" rowspan="1">25: <a href="35463.html">Graphics_Knife</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44821"></span>44821</td>
+<td class="instruction">DEFW <a href="35463.html#35477">Graphics_Knife_Left</a></td>
+<td class="comment-1" rowspan="1">26: <a href="35463.html#35477">Graphics_Knife_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44823"></span>44823</td>
+<td class="instruction">DEFW <a href="35491.html">Graphics_Bomb</a></td>
+<td class="comment-1" rowspan="1">27: <a href="35491.html">Graphics_Bomb</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44825"></span>44825</td>
+<td class="instruction">DEFW <a href="35509.html">Graphics_Lightning</a></td>
+<td class="comment-1" rowspan="1">28: <a href="35509.html">Graphics_Lightning</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44827"></span>44827</td>
+<td class="instruction">DEFW <a href="35509.html#35522">Graphics_Lightning_FromRight</a></td>
+<td class="comment-1" rowspan="1">29: <a href="35509.html#35522">Graphics_Lightning_FromRight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44829"></span>44829</td>
+<td class="instruction">DEFW <a href="35535.html">Graphics_SmallEnemyImpacts</a></td>
+<td class="comment-1" rowspan="1">30: <a href="35535.html">Graphics_SmallEnemyImpacts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44831"></span>44831</td>
+<td class="instruction">DEFW <a href="35535.html#35559">Graphics_SmallEnemyImpacts_EnemyHit</a></td>
+<td class="comment-1" rowspan="1">31: <a href="35535.html#35559">Graphics_SmallEnemyImpacts_EnemyHit</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44833"></span>44833</td>
+<td class="instruction">DEFW <a href="35583.html">Graphics_Explosion</a></td>
+<td class="comment-1" rowspan="1">32: <a href="35583.html">Graphics_Explosion</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44835"></span>44835</td>
+<td class="instruction">DEFW <a href="35615.html">Graphics_Bowl</a></td>
+<td class="comment-1" rowspan="1">33: <a href="35615.html">Graphics_Bowl</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44837"></span>44837</td>
+<td class="instruction">DEFW <a href="35647.html">Graphics_SmallShapes</a></td>
+<td class="comment-1" rowspan="1">34: <a href="35647.html">Graphics_SmallShapes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44839"></span>44839</td>
+<td class="instruction">DEFW <a href="35647.html#35658">Graphics_SmallShapes_SecondShape</a></td>
+<td class="comment-1" rowspan="1">35: <a href="35647.html#35658">Graphics_SmallShapes_SecondShape</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44841"></span>44841</td>
+<td class="instruction">DEFW <a href="35670.html">Graphics_SmallEnemies</a></td>
+<td class="comment-1" rowspan="1">36: <a href="35670.html">Graphics_SmallEnemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44843"></span>44843</td>
+<td class="instruction">DEFW <a href="35670.html#35706">Graphics_SmallEnemies_Left</a></td>
+<td class="comment-1" rowspan="1">37: <a href="35670.html#35706">Graphics_SmallEnemies_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44845"></span>44845</td>
+<td class="instruction">DEFW <a href="35670.html#35742">Graphics_SmallEnemies_RollingRight_FirstFrame</a></td>
+<td class="comment-1" rowspan="1">38: <a href="35670.html#35742">Graphics_SmallEnemies_RollingRight_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44847"></span>44847</td>
+<td class="instruction">DEFW <a href="35670.html#35776">Graphics_SmallEnemies_RollingRight_SecondFrame</a></td>
+<td class="comment-1" rowspan="1">39: <a href="35670.html#35776">Graphics_SmallEnemies_RollingRight_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44849"></span>44849</td>
+<td class="instruction">DEFW <a href="35670.html#35810">Graphics_SmallEnemies_RollingLeft_FirstFrame</a></td>
+<td class="comment-1" rowspan="1">40: <a href="35670.html#35810">Graphics_SmallEnemies_RollingLeft_FirstFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44851"></span>44851</td>
+<td class="instruction">DEFW <a href="35670.html#35844">Graphics_SmallEnemies_RollingLeft_SecondFrame</a></td>
+<td class="comment-1" rowspan="1">41: <a href="35670.html#35844">Graphics_SmallEnemies_RollingLeft_SecondFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44853"></span>44853</td>
+<td class="instruction">DEFW <a href="48831.html">SpriteSize</a></td>
+<td class="comment-1" rowspan="1">42: <a href="48831.html">SpriteSize</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44855"></span>
+<div class="comments">
+<div class="paragraph">
+The frames for the current opponent are copied here from <a href="48345.html">Table_OpponentFrames</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_OpponentSprites</td>
+<td class="address-1"><span id="44855"></span>44855</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">43: <a href="48345.html">standing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44857"></span>44857</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">44: <a href="48345.html">walking</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44859"></span>44859</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">45: <a href="48345.html">first attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44861"></span>44861</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">46: <a href="48345.html">second attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44863"></span>44863</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">47: <a href="48345.html">third attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44865"></span>44865</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">48: <a href="48345.html">crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44867"></span>44867</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">49: <a href="48345.html">high weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44869"></span>44869</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">50: <a href="48345.html">middle weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44871"></span>44871</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">51: <a href="48345.html">low weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44873"></span>44873</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">52: <a href="48345.html">defeated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44875"></span>44875</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">53: <a href="48345.html">weapon ready</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44877"></span>44877</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44879"></span>
+<div class="comments">
+<div class="paragraph">
+The lengths of Yen-Pei's pigtail.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_PigtailSprites</td>
+<td class="address-1"><span id="44879"></span>44879</td>
+<td class="instruction">DEFW <a href="46426.html">Graphics_Pigtail</a></td>
+<td class="comment-1" rowspan="1">55: <a href="46426.html">Graphics_Pigtail</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44881"></span>44881</td>
+<td class="instruction">DEFW <a href="46426.html#46434">Graphics_Pigtail_SecondLength</a></td>
+<td class="comment-1" rowspan="1">56: <a href="46426.html#46434">Graphics_Pigtail_SecondLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44883"></span>44883</td>
+<td class="instruction">DEFW <a href="46426.html#46448">Graphics_Pigtail_ThirdLength</a></td>
+<td class="comment-1" rowspan="1">57: <a href="46426.html#46448">Graphics_Pigtail_ThirdLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44885"></span>44885</td>
+<td class="instruction">DEFW <a href="46426.html#46468">Graphics_Pigtail_FourthLength</a></td>
+<td class="comment-1" rowspan="1">58: <a href="46426.html#46468">Graphics_Pigtail_FourthLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44887"></span>44887</td>
+<td class="instruction">DEFW <a href="46426.html#46494">Graphics_Pigtail_FifthLength</a></td>
+<td class="comment-1" rowspan="1">59: <a href="46426.html#46494">Graphics_Pigtail_FifthLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44889"></span>44889</td>
+<td class="instruction">DEFW <a href="46426.html#46526">Graphics_Pigtail_SixthLength</a></td>
+<td class="comment-1" rowspan="1">60: <a href="46426.html#46526">Graphics_Pigtail_SixthLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44891"></span>44891</td>
+<td class="instruction">DEFW <a href="46426.html#46564">Graphics_Pigtail_SeventhLength</a></td>
+<td class="comment-1" rowspan="1">61: <a href="46426.html#46564">Graphics_Pigtail_SeventhLength</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44768.html">44768</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44769">Map</a></td>
+<td class="next">
+Next: <a href="44893.html">44893</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/AEE1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

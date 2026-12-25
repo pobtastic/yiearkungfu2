@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at BA31</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at BA31. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at BA31" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at BA31. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BA31.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BA31.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at BA31",
+"name": "Yie Ar Kung Fu 2: Routine at BA31",
+"description": "Yie Ar Kung Fu 2: Routine at BA31. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BA31.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at BA31"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/BA31.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BA2D.html">BA2D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ba31">Map</a></td>
+<td class="next">
+Next: <a href="BA58.html">BA58</a>
+</td>
+</tr>
+</table>
+<div class="description">BA31: Move Breath</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the breath and checks if it has hit the player. This stuns the player for a while instead of taking any energy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Breath</td>
+<td class="address-2"><span id="ba31"></span>BA31</td>
+<td class="instruction">CALL <a href="BC17.html">Update_Attack_Pose</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BC17.html">Update_Attack_Pose</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba34"></span>BA34</td>
+<td class="instruction">CALL <a href="BC4D.html">Move_Weapon_Sideways</a></td>
+<td class="comment-1" rowspan="2">Call <a href="BC4D.html">Move_Weapon_Sideways</a> and jump to <a href="BA31.html#ba3f">Move_Breath_TestHit</a> if the breath is still on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba37"></span>BA37</td>
+<td class="instruction">JR NC,<a href="BA31.html#ba3f">Move_Breath_TestHit</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba39"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="B8BC.html">Start_Breath</a>.
+</div>
+<div class="paragraph">
+The breath is finished with. This is also used by <a href="B8BC.html">Start_Breath</a>, if the player is already stunned when it starts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Breath_Release</td>
+<td class="address-2"><span id="ba39"></span>BA39</td>
+<td class="instruction">LD HL,$B533</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BC05.html">Release_Weapon</a> with <span class="register">HL</span> pointing at <a href="B52A.html#b533">B533</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba3c"></span>BA3C</td>
+<td class="instruction">JP <a href="BC05.html">Release_Weapon</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba3f"></span>
+<div class="comments">
+<div class="paragraph">
+See if it has hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Breath_TestHit</td>
+<td class="address-2"><span id="ba3f"></span>BA3F</td>
+<td class="instruction">CALL <a href="BC7A.html">Test_Weapon_Hits_Player</a></td>
+<td class="comment-1" rowspan="2">Call <a href="BC7A.html">Test_Weapon_Hits_Player</a> and return if the breath has missed the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba42"></span>BA42</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba43"></span>BA43</td>
+<td class="instruction">LD A,($AF75)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="AF75.html">InvincibilityTimer</a> is not 00, as the player can't be hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba46"></span>BA46</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba47"></span>BA47</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba48"></span>
+<div class="comments">
+<div class="paragraph">
+This doesn't take any energy, but the player can't move for a while.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba48"></span>BA48</td>
+<td class="instruction">CALL <a href="CA04.html">Cancel_Player_Moves</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CA04.html">Cancel_Player_Moves</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba4b"></span>BA4B</td>
+<td class="instruction">CALL <a href="D58E.html">Handler_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D58E.html">Handler_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba4e"></span>BA4E</td>
+<td class="instruction">CALL <a href="D9D6.html#d9d9">Stand_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D9D6.html#d9d9">Stand_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba51"></span>BA51</td>
+<td class="instruction">LD A,$96</td>
+<td class="comment-1" rowspan="2">Write 96 to *<a href="D58D.html">StunnedTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba53"></span>BA53</td>
+<td class="instruction">LD ($D58D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba56"></span>BA56</td>
+<td class="instruction">JR <a href="BA31.html#ba39">Move_Breath_Release</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="BA31.html#ba39">Move_Breath_Release</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BA2D.html">BA2D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ba31">Map</a></td>
+<td class="next">
+Next: <a href="BA58.html">BA58</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/47665.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

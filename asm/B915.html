@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at B915</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at B915. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at B915" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at B915. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B915.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B915.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at B915",
+"name": "Yie Ar Kung Fu 2: Routine at B915",
+"description": "Yie Ar Kung Fu 2: Routine at B915. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B915.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B915"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/B915.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B8F8.html">B8F8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b915">Map</a></td>
+<td class="next">
+Next: <a href="B930.html">B930</a>
+</td>
+</tr>
+</table>
+<div class="description">B915: Start Knife</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sets up the knife for Mei-Ling.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Knife</td>
+<td class="address-2"><span id="b915"></span>B915</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Set the flag for the knife in <a href="B52A.html#b532">WeaponStatus_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b917"></span>B917</td>
+<td class="instruction">LD ($B536),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b91a"></span>B91A</td>
+<td class="instruction">LD A,($BF6E)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="B915.html#b924">Start_Knife_SetSprite</a> with <a href="8A87.html">Graphics_Knife</a> if the opponent is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b91d"></span>B91D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b91e"></span>B91E</td>
+<td class="instruction">LD A,$19</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b920"></span>B920</td>
+<td class="instruction">JR NZ,<a href="B915.html#b924">Start_Knife_SetSprite</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b922"></span>B922</td>
+<td class="instruction">LD A,$1A</td>
+<td class="comment-1" rowspan="1">Use <a href="8A87.html#8a95">Graphics_Knife_Left</a> when facing left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b924"></span>
+<div class="comments">
+<div class="paragraph">
+The knife only has one sprite for each direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Knife_SetSprite</td>
+<td class="address-2"><span id="b924"></span>B924</td>
+<td class="instruction">LD ($B52B),A</td>
+<td class="comment-1" rowspan="1">Write the sprite ID to *<a href="B52A.html#b52b">WeaponStatus_Sprite</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b927"></span>B927</td>
+<td class="instruction">LD A,($5D08)</td>
+<td class="comment-1" rowspan="3">Move the knife 0B pixels to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b92a"></span>B92A</td>
+<td class="instruction">ADD A,$0B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b92c"></span>B92C</td>
+<td class="instruction">LD ($5D08),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b92f"></span>B92F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B8F8.html">B8F8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b915">Map</a></td>
+<td class="next">
+Next: <a href="B930.html">B930</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/47381.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

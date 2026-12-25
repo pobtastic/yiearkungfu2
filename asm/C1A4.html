@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at C1A4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at C1A4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at C1A4" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at C1A4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C1A4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C1A4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at C1A4",
+"name": "Yie Ar Kung Fu 2: Routine at C1A4",
+"description": "Yie Ar Kung Fu 2: Routine at C1A4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C1A4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C1A4"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C1A4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C15C.html">C15C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c1a4">Map</a></td>
+<td class="next">
+Next: <a href="C1BD.html">C1BD</a>
+</td>
+</tr>
+</table>
+<div class="description">C1A4: Fetch Attack Shift</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C1BE.html">Opponent_FirstAttack</a>, <a href="C201.html">Opponent_SecondAttack</a>, <a href="C241.html">Opponent_ThirdAttack</a> and <a href="C294.html">Opponent_ChooseMove</a>.
+</div>
+<div class="paragraph">
+Finds how far to move the current opponent for the wider frame of an attack.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the column of <a href="BE39.html">Table_AttackShifts</a> to use</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Distance to move</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fetch_Attack_Shift</td>
+<td class="address-2"><span id="c1a4"></span>C1A4</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the controls on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a5"></span>C1A5</td>
+<td class="instruction">LD A,($BF6E)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="C1A4.html#c1ba">Fetch_Attack_Shift_Return</a> with 00 in <span class="register">A</span> if the opponent is facing right, as they don't need to be moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a8"></span>C1A8</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1a9"></span>C1A9</td>
+<td class="instruction">LD A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ab"></span>C1AB</td>
+<td class="instruction">JR NZ,<a href="C1A4.html#c1ba">Fetch_Attack_Shift_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1ad"></span>C1AD</td>
+<td class="instruction">LD A,($DB07)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="DB07.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b0"></span>C1B0</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b2"></span>C1B2</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="5">Multiply this by 03 and put it in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b3"></span>C1B3</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b4"></span>C1B4</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b5"></span>C1B5</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b7"></span>C1B7</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b8"></span>C1B8</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Add this to <span class="register">HL</span> and fetch the distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1b9"></span>C1B9</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c1ba"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> has either the distance for this opponent, or 00 for facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fetch_Attack_Shift_Return</td>
+<td class="address-2"><span id="c1ba"></span>C1BA</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Set the flags for the distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bb"></span>C1BB</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the controls from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c1bc"></span>C1BC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C15C.html">C15C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c1a4">Map</a></td>
+<td class="next">
+Next: <a href="C1BD.html">C1BD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/49572.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

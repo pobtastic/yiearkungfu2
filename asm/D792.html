@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at D792</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at D792. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at D792" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at D792. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D792.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D792.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at D792",
+"name": "Yie Ar Kung Fu 2: Routine at D792",
+"description": "Yie Ar Kung Fu 2: Routine at D792. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D792.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D792"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D792.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D732.html">D732</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d792">Map</a></td>
+<td class="next">
+Next: <a href="D805.html">D805</a>
+</td>
+</tr>
+</table>
+<div class="description">D792: Player: Walk</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D58E.html">Handler_Player</a>.
+</div>
+<div class="paragraph">
+Walks the player left or right. During a walk, going off the left of the screen starts the next section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Walk</td>
+<td class="address-2"><span id="d792"></span>D792</td>
+<td class="instruction">LD A,($5CD6)</td>
+<td class="comment-1" rowspan="5">Return if the player isn't standing or walking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d795"></span>D795</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d797"></span>D797</td>
+<td class="instruction">JR Z,<a href="D792.html#d79c">Player_Walk_TestKeys</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d799"></span>D799</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d79b"></span>D79B</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d79c"></span>
+<div class="comments">
+<div class="paragraph">
+Any of the other controls are for a different move, so they stop the player from walking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Walk_TestKeys</td>
+<td class="address-2"><span id="d79c"></span>D79C</td>
+<td class="instruction">CALL <a href="D434.html">Test_Up</a></td>
+<td class="comment-1" rowspan="2">Call <a href="D434.html">Test_Up</a> and return if up is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d79f"></span>D79F</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a0"></span>D7A0</td>
+<td class="instruction">CALL <a href="D43E.html">Test_Down</a></td>
+<td class="comment-1" rowspan="2">Call <a href="D43E.html">Test_Down</a> and return if down is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a3"></span>D7A3</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a4"></span>D7A4</td>
+<td class="instruction">CALL <a href="D448.html">Test_Fire</a></td>
+<td class="comment-1" rowspan="2">Call <a href="D448.html">Test_Fire</a> and return if fire is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a7"></span>D7A7</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a8"></span>D7A8</td>
+<td class="instruction">CALL <a href="D420.html">Test_Left</a></td>
+<td class="comment-1" rowspan="2">Call <a href="D420.html">Test_Left</a> and jump to <a href="D792.html#d7be">Player_Walk_Left</a> if left is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ab"></span>D7AB</td>
+<td class="instruction">JR Z,<a href="D792.html#d7be">Player_Walk_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ad"></span>D7AD</td>
+<td class="instruction">CALL <a href="D42A.html">Test_Right</a></td>
+<td class="comment-1" rowspan="2">Call <a href="D42A.html">Test_Right</a> and jump to <a href="D792.html#d7c9">Player_Walk_Right</a> if right is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b0"></span>D7B0</td>
+<td class="instruction">JR Z,<a href="D792.html#d7c9">Player_Walk_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b2"></span>D7B2</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="4">Set the player to <a href="84D0.html">Graphics_LeeYoung</a>, and write 01 to *<a href="D510.html">WalkTimer</a> and *<a href="D511.html">WalkFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b4"></span>D7B4</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b7"></span>D7B7</td>
+<td class="instruction">LD ($D510),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ba"></span>D7BA</td>
+<td class="instruction">LD ($D511),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7bd"></span>D7BD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7be"></span>
+<div class="comments">
+<div class="paragraph">
+The first turn is used to face the right way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Walk_Left</td>
+<td class="address-2"><span id="d7be"></span>D7BE</td>
+<td class="instruction">LD A,($D501)</td>
+<td class="comment-1" rowspan="2">Test *<a href="D501.html">PlayerDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c1"></span>D7C1</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c2"></span>D7C2</td>
+<td class="instruction">LD A,$FE</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D792.html#d7d2">Player_Walk_Move</a> to move 02 pixels to the left, if the player is already facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c4"></span>D7C4</td>
+<td class="instruction">JR Z,<a href="D792.html#d7d2">Player_Walk_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c6"></span>D7C6</td>
+<td class="instruction">JP <a href="D5C5.html">Face_Player_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D5C5.html">Face_Player_Left</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7c9"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Walk_Right</td>
+<td class="address-2"><span id="d7c9"></span>D7C9</td>
+<td class="instruction">LD A,($D501)</td>
+<td class="comment-1" rowspan="3">Set the distance to 02 pixels to the right, and test *<a href="D501.html">PlayerDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7cc"></span>D7CC</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7cd"></span>D7CD</td>
+<td class="instruction">LD A,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7cf"></span>D7CF</td>
+<td class="instruction">JP Z,<a href="D5D9.html">Face_Player_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D5D9.html">Face_Player_Right</a> if the player is facing left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7d2"></span>
+<div class="comments">
+<div class="paragraph">
+The distance is negative for going left, so adding it works for both directions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Walk_Move</td>
+<td class="address-2"><span id="d7d2"></span>D7D2</td>
+<td class="instruction">LD HL,$5CD8</td>
+<td class="comment-1" rowspan="2">Add the distance to the player's horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7d5"></span>D7D5</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7d6"></span>D7D6</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D792.html#d7e3">Player_Walk_SetPosition</a> if the player isn't at the left of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7d8"></span>D7D8</td>
+<td class="instruction">JR NC,<a href="D792.html#d7e3">Player_Walk_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7da"></span>D7DA</td>
+<td class="instruction">LD A,($DB06)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="DB06.html">CurrentSection</a> is 03, as the player can't leave a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7dd"></span>D7DD</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7df"></span>D7DF</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e0"></span>D7E0</td>
+<td class="instruction">JP <a href="D037.html">Start_Next_Section</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D037.html">Start_Next_Section</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7e3"></span>
+<div class="comments">
+<div class="paragraph">
+The right of the screen just stops the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Walk_SetPosition</td>
+<td class="address-2"><span id="d7e3"></span>D7E3</td>
+<td class="instruction">CP $D8</td>
+<td class="comment-1" rowspan="2">Return if this is not less than D8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e5"></span>D7E5</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e6"></span>D7E6</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the new horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e7"></span>D7E7</td>
+<td class="instruction">LD A,($D511)</td>
+<td class="comment-1" rowspan="3">Add 01 to *<a href="D511.html">WalkFrame</a> for the player's sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ea"></span>D7EA</td>
+<td class="instruction">ADD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ec"></span>D7EC</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ef"></span>D7EF</td>
+<td class="instruction">LD HL,$D510</td>
+<td class="comment-1" rowspan="5">Increase *<a href="D510.html">WalkTimer</a> by one, and return if it isn't 08 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f2"></span>D7F2</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f3"></span>D7F3</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f4"></span>D7F4</td>
+<td class="instruction">CP $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f6"></span>D7F6</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f7"></span>D7F7</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="1">Reset the timer to 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f9"></span>D7F9</td>
+<td class="instruction">LD A,($D511)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="D511.html">WalkFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7fc"></span>D7FC</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0, to use the other frame next.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7fe"></span>D7FE</td>
+<td class="instruction">LD ($D511),A</td>
+<td class="comment-1" rowspan="1">Write it back to *<a href="D511.html">WalkFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d801"></span>D801</td>
+<td class="instruction">CALL <a href="B3A8.html">Make_Click</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B3A8.html">Make_Click</a> for the sound of the step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d804"></span>D804</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/EC0C.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/asm/ECA4.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/bank7/E455.html">Yie Ar Kung-Fu 128K</a></li>
+<li><a href="/yiearkungfu128k/bank7/E48D.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D732.html">D732</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d792">Map</a></td>
+<td class="next">
+Next: <a href="D805.html">D805</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/55186.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

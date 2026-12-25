@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at D383</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at D383. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at D383" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at D383. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D383.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D383.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at D383",
+"name": "Yie Ar Kung Fu 2: Routine at D383",
+"description": "Yie Ar Kung Fu 2: Routine at D383. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D383.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D383"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D383.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D360.html">D360</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d383">Map</a></td>
+<td class="next">
+Next: <a href="D3C0.html">D3C0</a>
+</td>
+</tr>
+</table>
+<div class="description">D383: Draw Progress</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D1BA.html">Draw_Stage</a>.
+</div>
+<div class="paragraph">
+Draws the small line at the bottom of the screen, which shows how far through the stage the player is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Progress</td>
+<td class="address-2"><span id="d383"></span>D383</td>
+<td class="instruction">LD A,($DB2A)</td>
+<td class="comment-1" rowspan="3">Return if this is a two-player game, as there are no walks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d386"></span>D386</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d387"></span>D387</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d388"></span>
+<div class="comments">
+<div class="paragraph">
+Draw a line along the bottom right of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d388"></span>D388</td>
+<td class="instruction">LD HL,$57F7</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 57F7 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d38b"></span>D38B</td>
+<td class="instruction">LD (HL),$03</td>
+<td class="comment-1" rowspan="2">Draw the left end of the line, and move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d38d"></span>D38D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d38e"></span>D38E</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a counter of 08 characters in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d390"></span>
+<div class="comments">
+<div class="paragraph">
+The line has one section for each two characters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Progress_Line_Loop</td>
+<td class="address-2"><span id="d390"></span>D390</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="2">Draw a solid line and move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d392"></span>D392</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d393"></span>D393</td>
+<td class="instruction">DJNZ <a href="D383.html#d390">Draw_Progress_Line_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="D383.html#d390">Draw_Progress_Line_Loop</a> until the whole line is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d395"></span>D395</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move back to the last character of the line.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d396"></span>
+<div class="comments">
+<div class="paragraph">
+Draw a mark at each end of the four sections.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d396"></span>D396</td>
+<td class="instruction">LD B,$02</td>
+<td class="comment-1" rowspan="1">Set a counter of 02 pixel rows in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d398"></span>
+<div class="comments">
+<div class="paragraph">
+The marks are two pixel rows high, just above the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Progress_Marks_Row_Loop</td>
+<td class="address-2"><span id="d398"></span>D398</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1">Move up a pixel row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d399"></span>D399</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d39a"></span>D39A</td>
+<td class="instruction">LD C,$05</td>
+<td class="comment-1" rowspan="1">Set a counter of 05 marks in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d39c"></span>
+<div class="comments">
+<div class="paragraph">
+There are five marks for the four sections, as there is one at each end.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Progress_Marks_Loop</td>
+<td class="address-2"><span id="d39c"></span>D39C</td>
+<td class="instruction">LD (HL),$03</td>
+<td class="comment-1" rowspan="1">Draw a mark.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d39e"></span>D39E</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move left by two characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d39f"></span>D39F</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a0"></span>D3A0</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the mark counter by one and loop back to <a href="D383.html#d39c">Draw_Progress_Marks_Loop</a> until all of them are drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a1"></span>D3A1</td>
+<td class="instruction">JR NZ,<a href="D383.html#d39c">Draw_Progress_Marks_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a3"></span>D3A3</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the screen address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a4"></span>D3A4</td>
+<td class="instruction">DJNZ <a href="D383.html#d398">Draw_Progress_Marks_Row_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="D383.html#d398">Draw_Progress_Marks_Row_Loop</a> until both rows are drawn.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d3a6"></span>
+<div class="comments">
+<div class="paragraph">
+Show which section the player is in. This starts on the right, as the player walks to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a6"></span>D3A6</td>
+<td class="instruction">LD A,($DB06)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="DB06.html">CurrentSection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a9"></span>D3A9</td>
+<td class="instruction">LD HL,$54FE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 54FE (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ac"></span>D3AC</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D383.html#d3b4">Draw_Progress_Marker</a> if this is the first section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ad"></span>D3AD</td>
+<td class="instruction">JR Z,<a href="D383.html#d3b4">Draw_Progress_Marker</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3af"></span>D3AF</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Copy the section to <span class="register">B</span> as a counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d3b0"></span>
+<div class="comments">
+<div class="paragraph">
+Each section is two characters wide.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Progress_FindSection_Loop</td>
+<td class="address-2"><span id="d3b0"></span>D3B0</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move left by two characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b1"></span>D3B1</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b2"></span>D3B2</td>
+<td class="instruction">DJNZ <a href="D383.html#d3b0">Draw_Progress_FindSection_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the section counter by one and loop back to <a href="D383.html#d3b0">Draw_Progress_FindSection_Loop</a> until the right one is found.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d3b4"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> is now where the marker goes for this section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Progress_Marker</td>
+<td class="address-2"><span id="d3b4"></span>D3B4</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="3">Draw the top row of the marker, which is across two characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b6"></span>D3B6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b7"></span>D3B7</td>
+<td class="instruction">LD (HL),$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b9"></span>D3B9</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="4">Move down a pixel row and draw the bottom of the marker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ba"></span>D3BA</td>
+<td class="instruction">LD (HL),$81</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3bc"></span>D3BC</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3bd"></span>D3BD</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3bf"></span>D3BF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D360.html">D360</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d383">Map</a></td>
+<td class="next">
+Next: <a href="D3C0.html">D3C0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/54147.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

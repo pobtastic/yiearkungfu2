@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 51009</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 51009. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 51009" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 51009. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51009.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51009.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 51009",
+"name": "Yie Ar Kung Fu 2: Routine at 51009",
+"description": "Yie Ar Kung Fu 2: Routine at 51009. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51009.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51009"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51009.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51007.html">51007</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51009">Map</a></td>
+<td class="next">
+Next: <a href="51126.html">51126</a>
+</td>
+</tr>
+</table>
+<div class="description">51009: Launch Formation</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="50636.html">Handler_Small_Enemies</a>.
+</div>
+<div class="paragraph">
+Sends out three small enemies of the same kind, one after another. This waits until there is room for all of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation</td>
+<td class="address-2"><span id="51009"></span>51009</td>
+<td class="instruction">CP 64</td>
+<td class="comment-1" rowspan="2">Return if all three enemies have been sent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51011"></span>51011</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51012"></span>51012</td>
+<td class="instruction">CP 128</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51009.html#51075">Launch_Formation_TestTimer</a> if the formation has already started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51014"></span>51014</td>
+<td class="instruction">JR NZ,<a href="51009.html#51075">Launch_Formation_TestTimer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51016"></span>
+<div class="comments">
+<div class="paragraph">
+Wait until there is room for three small enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51016"></span>51016</td>
+<td class="instruction">LD IX,56074</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at <a href="56074.html">SmallEnemies</a> with the length of each entry in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51020"></span>51020</td>
+<td class="instruction">LD DE,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51023"></span>51023</td>
+<td class="instruction">LD BC,1024</td>
+<td class="comment-1" rowspan="1">Set a counter of 4 small enemies in <span class="register">B</span>, and a count of 0 free ones in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51026"></span>
+<div class="comments">
+<div class="paragraph">
+The formation can only start when there is room for all of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_Count_Loop</td>
+<td class="address-2"><span id="51026"></span>51026</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51009.html#51033">Launch_Formation_Count_Next</a> if there is a small enemy here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51029"></span>51029</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51030"></span>51030</td>
+<td class="instruction">JR NZ,<a href="51009.html#51033">Launch_Formation_Count_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51032"></span>51032</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Count another free one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51033"></span>
+<div class="comments">
+<div class="paragraph">
+This one has been counted, so check the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_Count_Next</td>
+<td class="address-2"><span id="51033"></span>51033</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next small enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51035"></span>51035</td>
+<td class="instruction">DJNZ <a href="51009.html#51026">Launch_Formation_Count_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51009.html#51026">Launch_Formation_Count_Loop</a> until all of them are counted.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51037"></span>51037</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Return if there are fewer than three free.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51038"></span>51038</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51040"></span>51040</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51041"></span>51041</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="50605.html#50606">50606</a>, as none have been sent yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51042"></span>51042</td>
+<td class="instruction">LD (50606),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51045"></span>
+<div class="comments">
+<div class="paragraph">
+Pick one of the first six kinds, and try again if the number is too high.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_PickKind</td>
+<td class="address-2"><span id="51045"></span>51045</td>
+<td class="instruction">CALL <a href="50974.html">Random_Number</a></td>
+<td class="comment-1" rowspan="1">Call <a href="50974.html">Random_Number</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51048"></span>51048</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51050"></span>51050</td>
+<td class="instruction">CP 6</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51009.html#51045">Launch_Formation_PickKind</a> if this is not less than 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51052"></span>51052</td>
+<td class="instruction">JR NC,<a href="51009.html#51045">Launch_Formation_PickKind</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51054"></span>51054</td>
+<td class="instruction">LD HL,50881</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="50881.html">Table_SmallEnemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51057"></span>51057</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51009.html#51067">Launch_Formation_SetKind</a> if this is the first kind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51058"></span>51058</td>
+<td class="instruction">JR Z,<a href="51009.html#51067">Launch_Formation_SetKind</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51060"></span>51060</td>
+<td class="instruction">LD DE,7</td>
+<td class="comment-1" rowspan="2">Set the length of each entry in <span class="register">DE</span>, and copy the kind to <span class="register">B</span> as a counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51063"></span>51063</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51064"></span>
+<div class="comments">
+<div class="paragraph">
+The kinds are found by counting down, as there is one entry for each of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_FindKind_Loop</td>
+<td class="address-2"><span id="51064"></span>51064</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next kind of small enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51065"></span>51065</td>
+<td class="instruction">DJNZ <a href="51009.html#51064">Launch_Formation_FindKind_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51009.html#51064">Launch_Formation_FindKind_Loop</a> until the right one is found.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51067"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> is now at the kind to use, which needs to be kept for all three enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_SetKind</td>
+<td class="address-2"><span id="51067"></span>51067</td>
+<td class="instruction">LD (50607),HL</td>
+<td class="comment-1" rowspan="1">Write the pointer to this kind to *<a href="50605.html#50607">50607</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51070"></span>51070</td>
+<td class="instruction">LD HL,50605</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="50605.html">SmallEnemyStatus</a>, so that the first one is sent straight away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51073"></span>51073</td>
+<td class="instruction">LD (HL),1</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51075"></span>
+<div class="comments">
+<div class="paragraph">
+Send the next enemy when the timer runs out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_TestTimer</td>
+<td class="address-2"><span id="51075"></span>51075</td>
+<td class="instruction">LD HL,50605</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="50605.html">SmallEnemyStatus</a> by one, and return if it isn't 0 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51078"></span>51078</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51079"></span>51079</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51080"></span>51080</td>
+<td class="instruction">LD (HL),7</td>
+<td class="comment-1" rowspan="1">Reset the timer to 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51082"></span>51082</td>
+<td class="instruction">LD A,(50606)</td>
+<td class="comment-1" rowspan="2">Add one to the number of enemies sent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51085"></span>51085</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51086"></span>51086</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51009.html#51092">Launch_Formation_SetProgress</a> if this isn't the third one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51088"></span>51088</td>
+<td class="instruction">JR NZ,<a href="51009.html#51092">Launch_Formation_SetProgress</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51090"></span>51090</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="1">Set the progress to 64, as this is the last one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51092"></span>
+<div class="comments">
+<div class="paragraph">
+The progress is either the number sent so far, or 64 for the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_SetProgress</td>
+<td class="address-2"><span id="51092"></span>51092</td>
+<td class="instruction">LD (50606),A</td>
+<td class="comment-1" rowspan="1">Write the progress to *<a href="50605.html#50606">50606</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51095"></span>51095</td>
+<td class="instruction">LD IX,56074</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="56074.html">SmallEnemies</a> with the length of each entry in <span class="register">DE</span>, and a counter of 4 small enemies in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51099"></span>51099</td>
+<td class="instruction">LD DE,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51102"></span>51102</td>
+<td class="instruction">LD B,4</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51104"></span>
+<div class="comments">
+<div class="paragraph">
+The ordinary small enemies have stopped by now, so there should always be a space.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_FindSpace_Loop</td>
+<td class="address-2"><span id="51104"></span>51104</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51009.html#51114">Launch_Formation_Start</a> if this one is free.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51107"></span>51107</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51108"></span>51108</td>
+<td class="instruction">JR Z,<a href="51009.html#51114">Launch_Formation_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51110"></span>51110</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next small enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51112"></span>51112</td>
+<td class="instruction">DJNZ <a href="51009.html#51104">Launch_Formation_FindSpace_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51009.html#51104">Launch_Formation_FindSpace_Loop</a> until all of them are checked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51114"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">IX</span> is now at the space for the new enemy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Launch_Formation_Start</td>
+<td class="address-2"><span id="51114"></span>51114</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at the free small enemy (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51116"></span>51116</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51117"></span>51117</td>
+<td class="instruction">LD HL,(50607)</td>
+<td class="comment-1" rowspan="3">Copy the starting values.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51120"></span>51120</td>
+<td class="instruction">LD BC,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51123"></span>51123</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51125"></span>51125</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51007.html">51007</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51009">Map</a></td>
+<td class="next">
+Next: <a href="51126.html">51126</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/C741.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

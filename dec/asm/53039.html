@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 53039</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 53039. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 53039" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 53039. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/53039.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/53039.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 53039",
+"name": "Yie Ar Kung Fu 2: Routine at 53039",
+"description": "Yie Ar Kung Fu 2: Routine at 53039. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/53039.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 53039"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/53039.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53033.html">53033</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53039">Map</a></td>
+<td class="next">
+Next: <a href="53059.html">53059</a>
+</td>
+</tr>
+</table>
+<div class="description">53039: Remove Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="53303.html">Start_Next_Section</a> and <a href="56239.html">Player_Defeated</a>.
+</div>
+<div class="paragraph">
+Removes all of the sprites from the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Remove_Sprites</td>
+<td class="address-2"><span id="53039"></span>53039</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="23734.html">Table_SpritePositions</a> with a counter of 16 sprites in <span class="register">B</span>, and the length of each entry in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53041"></span>53041</td>
+<td class="instruction">LD DE,16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53044"></span>53044</td>
+<td class="instruction">LD IX,23734</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53048"></span>53048</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 0, for no sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53049"></span>
+<div class="comments">
+<div class="paragraph">
+The previous sprite IDs are left alone, so that the sprites are properly removed from the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Remove_Sprites_Loop</td>
+<td class="address-2"><span id="53049"></span>53049</td>
+<td class="instruction">LD (IX+0),A</td>
+<td class="comment-1" rowspan="1">Clear the sprite ID.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53052"></span>53052</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53054"></span>53054</td>
+<td class="instruction">DJNZ <a href="53039.html#53049">Remove_Sprites_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sprite counter by one and loop back to <a href="53039.html#53049">Remove_Sprites_Loop</a> until all of them are clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53056"></span>53056</td>
+<td class="instruction">JP <a href="51929.html">Draw_Sprites</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51929.html">Draw_Sprites</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53033.html">53033</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53039">Map</a></td>
+<td class="next">
+Next: <a href="53059.html">53059</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/CF2F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

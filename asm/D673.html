@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at D673</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at D673. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at D673" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at D673. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D673.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D673.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at D673",
+"name": "Yie Ar Kung Fu 2: Routine at D673",
+"description": "Yie Ar Kung Fu 2: Routine at D673. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D673.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D673"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D673.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D637.html">D637</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d673">Map</a></td>
+<td class="next">
+Next: <a href="D6CE.html">D6CE</a>
+</td>
+</tr>
+</table>
+<div class="description">D673: Player: Low Kick</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D58E.html">Handler_Player</a>.
+</div>
+<div class="paragraph">
+Handles the low kick, which is down with left or right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_LowKick</td>
+<td class="address-2"><span id="d673"></span>D673</td>
+<td class="instruction">LD A,($D503)</td>
+<td class="comment-1" rowspan="2">Copy *<a href="D503.html">LowKickTimer</a> to <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d676"></span>D676</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d677"></span>D677</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, for the time which is left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d679"></span>D679</td>
+<td class="instruction">JR NZ,<a href="D673.html#d6bf">Player_LowKick_Continue</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D673.html#d6bf">Player_LowKick_Continue</a> if the player is already kicking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d67b"></span>D67B</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the timer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d67c"></span>D67C</td>
+<td class="instruction">CALL <a href="D43E.html">Test_Down</a></td>
+<td class="comment-1" rowspan="2">Call <a href="D43E.html">Test_Down</a> and jump to <a href="D673.html#d689">Player_LowKick_TestKeys</a> if down isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d67f"></span>D67F</td>
+<td class="instruction">JR NZ,<a href="D673.html#d689">Player_LowKick_TestKeys</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d681"></span>D681</td>
+<td class="instruction">CALL <a href="D420.html">Test_Left</a></td>
+<td class="comment-1" rowspan="2">Call <a href="D420.html">Test_Left</a> and jump to <a href="D673.html#d689">Player_LowKick_TestKeys</a> if left is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d684"></span>D684</td>
+<td class="instruction">JR Z,<a href="D673.html#d689">Player_LowKick_TestKeys</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d686"></span>D686</td>
+<td class="instruction">CALL <a href="D42A.html">Test_Right</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D42A.html">Test_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d689"></span>
+<div class="comments">
+<div class="paragraph">
+The zero flag now says if all of the keys for a low kick are being pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_LowKick_TestKeys</td>
+<td class="address-2"><span id="d689"></span>D689</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the timer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d68a"></span>D68A</td>
+<td class="instruction">JR Z,<a href="D673.html#d691">Player_LowKick_TestHeld</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D673.html#d691">Player_LowKick_TestHeld</a> if down is being pressed with left or right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d68c"></span>D68C</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="D503.html">LowKickTimer</a>, now that the keys have been let go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d68d"></span>D68D</td>
+<td class="instruction">LD ($D503),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d690"></span>D690</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d691"></span>
+<div class="comments">
+<div class="paragraph">
+Start a kick unless the keys are still held from the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_LowKick_TestHeld</td>
+<td class="address-2"><span id="d691"></span>D691</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Copy the timer to <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d692"></span>D692</td>
+<td class="instruction">AND %10000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d694"></span>D694</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if the keys haven't been let go yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d695"></span>D695</td>
+<td class="instruction">LD A,($5CD6)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="D673.html#d6a7">Player_LowKick_Turn</a> if the player is standing or walking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d698"></span>D698</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d69a"></span>D69A</td>
+<td class="instruction">JR Z,<a href="D673.html#d6a7">Player_LowKick_Turn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d69c"></span>D69C</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d69e"></span>D69E</td>
+<td class="instruction">JR Z,<a href="D673.html#d6a7">Player_LowKick_Turn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6a0"></span>D6A0</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="2">Return if the player isn't crouching.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6a2"></span>D6A2</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6a3"></span>D6A3</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Take the return address off the stack, as this uses up the turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6a4"></span>D6A4</td>
+<td class="instruction">JP <a href="D637.html#d668">Player_Crouch_Stand</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D637.html#d668">Player_Crouch_Stand</a> to stand up first. The kick starts on the next turn.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6a7"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the player to face the way they are kicking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_LowKick_Turn</td>
+<td class="address-2"><span id="d6a7"></span>D6A7</td>
+<td class="instruction">CALL <a href="D420.html">Test_Left</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D420.html">Test_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6aa"></span>D6AA</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ab"></span>D6AB</td>
+<td class="instruction">CALL Z,<a href="D5C5.html">Face_Player_Left</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D5C5.html">Face_Player_Left</a> if left is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ae"></span>D6AE</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6af"></span>D6AF</td>
+<td class="instruction">JR Z,<a href="D673.html#d6b4">Player_LowKick_Start</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D673.html#d6b4">Player_LowKick_Start</a> if left is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b1"></span>D6B1</td>
+<td class="instruction">CALL <a href="D5D9.html">Face_Player_Right</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D5D9.html">Face_Player_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6b4"></span>
+<div class="comments">
+<div class="paragraph">
+The player is now facing the way that they are kicking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_LowKick_Start</td>
+<td class="address-2"><span id="d6b4"></span>D6B4</td>
+<td class="instruction">LD A,$89</td>
+<td class="comment-1" rowspan="2">Write 89 to *<a href="D503.html">LowKickTimer</a>, for 09 turns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b6"></span>D6B6</td>
+<td class="instruction">LD ($D503),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6b9"></span>D6B9</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="84D0.html#86d3">Graphics_LeeYoung_LowKick</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6bb"></span>D6BB</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6be"></span>D6BE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6bf"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_LowKick_Continue</td>
+<td class="address-2"><span id="d6bf"></span>D6BF</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c1"></span>D6C1</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="3">Decrease the timer by one, set bit 7 and write it back to *<a href="D503.html">LowKickTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c2"></span>D6C2</td>
+<td class="instruction">SET 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c4"></span>D6C4</td>
+<td class="instruction">LD ($D503),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c7"></span>D6C7</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if the kick isn't over yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c8"></span>D6C8</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="84D0.html">Graphics_LeeYoung</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ca"></span>D6CA</td>
+<td class="instruction">LD ($5CD6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6cd"></span>D6CD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D637.html">D637</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d673">Map</a></td>
+<td class="next">
+Next: <a href="D6CE.html">D6CE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/54899.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

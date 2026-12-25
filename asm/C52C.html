@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at C52C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at C52C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at C52C" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at C52C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C52C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C52C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at C52C",
+"name": "Yie Ar Kung Fu 2: Routine at C52C",
+"description": "Yie Ar Kung Fu 2: Routine at C52C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C52C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C52C"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C52C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C512.html">C512</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c52c">Map</a></td>
+<td class="next">
+Next: <a href="C565.html">C565</a>
+</td>
+</tr>
+</table>
+<div class="description">C52C: Read Second Player Keys</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C294.html">Opponent_ChooseMove</a>.
+</div>
+<div class="paragraph">
+Reads the keys for the second player: "A" and "D" for left and right, "W" for up, "X" for down and "F" to fire.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Controls, with a bit reset for each key which is held</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Second_Player_Keys</td>
+<td class="address-2"><span id="c52c"></span>C52C</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c52d"></span>C52D</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1">Start with every control in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c52f"></span>C52F</td>
+<td class="instruction">LD BC,$FDFE</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FD</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c532"></span>C532</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c534"></span>C534</td>
+<td class="instruction">BIT 3,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C52C.html#c53a">Read_Second_Player_Keys_Up</a> if "F" is being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c536"></span>C536</td>
+<td class="instruction">JR Z,<a href="C52C.html#c53a">Read_Second_Player_Keys_Up</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c538"></span>C538</td>
+<td class="instruction">SET 4,D</td>
+<td class="comment-1" rowspan="1">Set bit 4, as fire isn't in use.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c53a"></span>
+<div class="comments">
+<div class="paragraph">
+Each control is checked in turn, from bit 4 for fire down to bit 0 for right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Second_Player_Keys_Up</td>
+<td class="address-2"><span id="c53a"></span>C53A</td>
+<td class="instruction">LD BC,$FBFE</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FB</td>
+<td class="centre" colspan="1" rowspan="1">Q</td>
+<td class="centre" colspan="1" rowspan="1">W</td>
+<td class="centre" colspan="1" rowspan="1">E</td>
+<td class="centre" colspan="1" rowspan="1">R</td>
+<td class="centre" colspan="1" rowspan="1">T</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c53d"></span>C53D</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c53f"></span>C53F</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C52C.html#c545">Read_Second_Player_Keys_Down</a> if "W" is being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c541"></span>C541</td>
+<td class="instruction">JR Z,<a href="C52C.html#c545">Read_Second_Player_Keys_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c543"></span>C543</td>
+<td class="instruction">SET 3,D</td>
+<td class="comment-1" rowspan="1">Set bit 3, as up isn't in use.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c545"></span>
+<div class="comments">
+<div class="paragraph">
+This is "X" and not "S", as it is below "S" on the keyboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Second_Player_Keys_Down</td>
+<td class="address-2"><span id="c545"></span>C545</td>
+<td class="instruction">LD BC,$FEFE</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FE</td>
+<td class="centre" colspan="1" rowspan="1">CAPS SHIFT</td>
+<td class="centre" colspan="1" rowspan="1">Z</td>
+<td class="centre" colspan="1" rowspan="1">X</td>
+<td class="centre" colspan="1" rowspan="1">C</td>
+<td class="centre" colspan="1" rowspan="1">V</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c548"></span>C548</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c54a"></span>C54A</td>
+<td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C52C.html#c550">Read_Second_Player_Keys_Left</a> if "X" is being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c54c"></span>C54C</td>
+<td class="instruction">JR Z,<a href="C52C.html#c550">Read_Second_Player_Keys_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c54e"></span>C54E</td>
+<td class="instruction">SET 2,D</td>
+<td class="comment-1" rowspan="1">Set bit 2, as down isn't in use.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c550"></span>
+<div class="comments">
+<div class="paragraph">
+Left and right are both on the same row of the keyboard, so it only needs to be read once.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Second_Player_Keys_Left</td>
+<td class="address-2"><span id="c550"></span>C550</td>
+<td class="instruction">LD BC,$FDFE</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FD</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c553"></span>C553</td>
+<td class="instruction">IN A,(C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c555"></span>C555</td>
+<td class="instruction">BIT 0,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C52C.html#c55b">Read_Second_Player_Keys_Right</a> if "A" is being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c557"></span>C557</td>
+<td class="instruction">JR Z,<a href="C52C.html#c55b">Read_Second_Player_Keys_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c559"></span>C559</td>
+<td class="instruction">SET 1,D</td>
+<td class="comment-1" rowspan="1">Set bit 1, as left isn't in use.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c55b"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> still has the row from the last read.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Second_Player_Keys_Right</td>
+<td class="address-2"><span id="c55b"></span>C55B</td>
+<td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C52C.html#c561">Read_Second_Player_Keys_Return</a> if "D" is being held.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c55d"></span>C55D</td>
+<td class="instruction">JR Z,<a href="C52C.html#c561">Read_Second_Player_Keys_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c55f"></span>C55F</td>
+<td class="instruction">SET 0,D</td>
+<td class="comment-1" rowspan="1">Set bit 0, as right isn't in use.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c561"></span>
+<div class="comments">
+<div class="paragraph">
+Every key has been checked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Second_Player_Keys_Return</td>
+<td class="address-2"><span id="c561"></span>C561</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Restore <span class="register">DE</span> from the stack, and return the controls in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c562"></span>C562</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c563"></span>C563</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c564"></span>C564</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C512.html">C512</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c52c">Map</a></td>
+<td class="next">
+Next: <a href="C565.html">C565</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/50476.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

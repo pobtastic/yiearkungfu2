@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at D1BA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at D1BA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at D1BA" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at D1BA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D1BA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D1BA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at D1BA",
+"name": "Yie Ar Kung Fu 2: Routine at D1BA",
+"description": "Yie Ar Kung Fu 2: Routine at D1BA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D1BA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D1BA"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/D1BA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D14A.html">D14A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d1ba">Map</a></td>
+<td class="next">
+Next: <a href="D2D8.html">D2D8</a>
+</td>
+</tr>
+</table>
+<div class="description">D1BA: Draw Stage</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D037.html">Start_Next_Section</a>.
+</div>
+<div class="paragraph">
+Draws everything on the screen for the current section, apart from the sprites.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Stage</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage</td>
+<td class="address-2"><span id="d1ba"></span>D1BA</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the stage on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1bb"></span>D1BB</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="3">Call <a href="DAA6.html">Set_Print_Position</a> for column 00 on row 15.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1bd"></span>D1BD</td>
+<td class="instruction">LD L,$15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1bf"></span>D1BF</td>
+<td class="instruction">CALL <a href="DAA6.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c2"></span>D1C2</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the stage from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c3"></span>D1C3</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c5"></span>D1C5</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the opponent on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1c6"></span>
+<div class="comments">
+<div class="paragraph">
+The ground is two rows of characters, which are the same for each pair of opponents.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c6"></span>D1C6</td>
+<td class="instruction">JR Z,<a href="D1BA.html#d1f8">Draw_Stage_FirstGround</a></td>
+<td class="comment-1" rowspan="3">Jump to <a href="D1BA.html#d1f8">Draw_Stage_FirstGround</a> if this is Yen-Pei or Lan-Fang.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c8"></span>D1C8</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ca"></span>D1CA</td>
+<td class="instruction">JR Z,<a href="D1BA.html#d1f8">Draw_Stage_FirstGround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1cc"></span>D1CC</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="4">Jump to <a href="D1BA.html#d21a">Draw_Stage_FourthGround</a> if this is Han-Chen or Li-Jen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ce"></span>D1CE</td>
+<td class="instruction">JR Z,<a href="D1BA.html#d21a">Draw_Stage_FourthGround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d0"></span>D1D0</td>
+<td class="instruction">CP $07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d2"></span>D1D2</td>
+<td class="instruction">JR Z,<a href="D1BA.html#d21a">Draw_Stage_FourthGround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d4"></span>D1D4</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="4">Jump to <a href="D1BA.html#d1df">Draw_Stage_ThirdGround</a> if this is Wei-Chin or Mei-Ling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d6"></span>D1D6</td>
+<td class="instruction">JR Z,<a href="D1BA.html#d1df">Draw_Stage_ThirdGround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d8"></span>D1D8</td>
+<td class="instruction">CP $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1da"></span>D1DA</td>
+<td class="instruction">JR Z,<a href="D1BA.html#d1df">Draw_Stage_ThirdGround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1dc"></span>D1DC</td>
+<td class="instruction">JP <a href="D1BA.html#d258">Draw_Stage_StatusPanel</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D1BA.html#d258">Draw_Stage_StatusPanel</a>, as there is no ground to print for Po-Chin and Wen-Hu.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1df"></span>
+<div class="comments">
+<div class="paragraph">
+Print the ground for Wei-Chin and Mei-Ling, which uses one character for each row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_ThirdGround</td>
+<td class="address-2"><span id="d1df"></span>D1DF</td>
+<td class="instruction">LD B,$20</td>
+<td class="comment-1" rowspan="1">Set a counter of 20 characters in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1e1"></span>
+<div class="comments">
+<div class="paragraph">
+The top row is all the same character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_ThirdGround_TopRow_Loop</td>
+<td class="address-2"><span id="d1e1"></span>D1E1</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the character counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e2"></span>D1E2</td>
+<td class="instruction">LD A,$F4</td>
+<td class="comment-1" rowspan="2">Call <a href="DAB1.html">Print_Character</a> to print character F4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e4"></span>D1E4</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e7"></span>D1E7</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the character counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e8"></span>D1E8</td>
+<td class="instruction">DJNZ <a href="D1BA.html#d1e1">Draw_Stage_ThirdGround_TopRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="D1BA.html#d1e1">Draw_Stage_ThirdGround_TopRow_Loop</a> until the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ea"></span>D1EA</td>
+<td class="instruction">LD B,$20</td>
+<td class="comment-1" rowspan="1">Set a counter of 20 characters in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1ec"></span>
+<div class="comments">
+<div class="paragraph">
+The bottom row is all the same character too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_ThirdGround_BottomRow_Loop</td>
+<td class="address-2"><span id="d1ec"></span>D1EC</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the character counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ed"></span>D1ED</td>
+<td class="instruction">LD A,$F5</td>
+<td class="comment-1" rowspan="2">Call <a href="DAB1.html">Print_Character</a> to print character F5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ef"></span>D1EF</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f2"></span>D1F2</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the character counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f3"></span>D1F3</td>
+<td class="instruction">DJNZ <a href="D1BA.html#d1ec">Draw_Stage_ThirdGround_BottomRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="D1BA.html#d1ec">Draw_Stage_ThirdGround_BottomRow_Loop</a> until the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f5"></span>D1F5</td>
+<td class="instruction">JP <a href="D1BA.html#d258">Draw_Stage_StatusPanel</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D1BA.html#d258">Draw_Stage_StatusPanel</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1f8"></span>
+<div class="comments">
+<div class="paragraph">
+Print the ground for Yen-Pei and Lan-Fang, which repeats every two characters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_FirstGround</td>
+<td class="address-2"><span id="d1f8"></span>D1F8</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">Set a counter of 10 pairs in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1fa"></span>
+<div class="comments">
+<div class="paragraph">
+The top row uses one pair of characters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_FirstGround_TopRow_Loop</td>
+<td class="address-2"><span id="d1fa"></span>D1FA</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the pair counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fb"></span>D1FB</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="4">Call <a href="DAB1.html">Print_Character</a> to print characters FF and FE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fd"></span>D1FD</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d200"></span>D200</td>
+<td class="instruction">LD A,$FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d202"></span>D202</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d205"></span>D205</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the pair counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d206"></span>D206</td>
+<td class="instruction">DJNZ <a href="D1BA.html#d1fa">Draw_Stage_FirstGround_TopRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="D1BA.html#d1fa">Draw_Stage_FirstGround_TopRow_Loop</a> until the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d208"></span>D208</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">Set a counter of 10 pairs in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d20a"></span>
+<div class="comments">
+<div class="paragraph">
+The bottom row uses the other pair.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_FirstGround_BottomRow_Loop</td>
+<td class="address-2"><span id="d20a"></span>D20A</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the pair counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20b"></span>D20B</td>
+<td class="instruction">LD A,$FD</td>
+<td class="comment-1" rowspan="4">Call <a href="DAB1.html">Print_Character</a> to print characters FD and FC.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20d"></span>D20D</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d210"></span>D210</td>
+<td class="instruction">LD A,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d212"></span>D212</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d215"></span>D215</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the pair counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d216"></span>D216</td>
+<td class="instruction">DJNZ <a href="D1BA.html#d20a">Draw_Stage_FirstGround_BottomRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="D1BA.html#d20a">Draw_Stage_FirstGround_BottomRow_Loop</a> until the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d218"></span>D218</td>
+<td class="instruction">JR <a href="D1BA.html#d258">Draw_Stage_StatusPanel</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D1BA.html#d258">Draw_Stage_StatusPanel</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d21a"></span>
+<div class="comments">
+<div class="paragraph">
+Print the ground for Han-Chen and Li-Jen. This repeats every three characters, so there are two more to print at the end of each row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_FourthGround</td>
+<td class="address-2"><span id="d21a"></span>D21A</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1">Set a counter of 0A groups in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d21c"></span>
+<div class="comments">
+<div class="paragraph">
+The top row uses the first three characters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_FourthGround_TopRow_Loop</td>
+<td class="address-2"><span id="d21c"></span>D21C</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the group counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d21d"></span>D21D</td>
+<td class="instruction">LD A,$FB</td>
+<td class="comment-1" rowspan="6">Call <a href="DAB1.html">Print_Character</a> to print characters FB, FA and F9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d21f"></span>D21F</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d222"></span>D222</td>
+<td class="instruction">LD A,$FA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d224"></span>D224</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d227"></span>D227</td>
+<td class="instruction">LD A,$F9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d229"></span>D229</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22c"></span>D22C</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the group counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22d"></span>D22D</td>
+<td class="instruction">DJNZ <a href="D1BA.html#d21c">Draw_Stage_FourthGround_TopRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="D1BA.html#d21c">Draw_Stage_FourthGround_TopRow_Loop</a> until all of the groups are printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d22f"></span>D22F</td>
+<td class="instruction">LD A,$FB</td>
+<td class="comment-1" rowspan="4">Call <a href="DAB1.html">Print_Character</a> to print characters FB and FA.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d231"></span>D231</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d234"></span>D234</td>
+<td class="instruction">LD A,$FA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d236"></span>D236</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d239"></span>D239</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1">Set a counter of 0A groups in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d23b"></span>
+<div class="comments">
+<div class="paragraph">
+The bottom row uses the other three.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_FourthGround_BottomRow_Loop</td>
+<td class="address-2"><span id="d23b"></span>D23B</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the group counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23c"></span>D23C</td>
+<td class="instruction">LD A,$F8</td>
+<td class="comment-1" rowspan="6">Call <a href="DAB1.html">Print_Character</a> to print characters F8, F7 and F6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d23e"></span>D23E</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d241"></span>D241</td>
+<td class="instruction">LD A,$F7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d243"></span>D243</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d246"></span>D246</td>
+<td class="instruction">LD A,$F6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d248"></span>D248</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24b"></span>D24B</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the group counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24c"></span>D24C</td>
+<td class="instruction">DJNZ <a href="D1BA.html#d23b">Draw_Stage_FourthGround_BottomRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="D1BA.html#d23b">Draw_Stage_FourthGround_BottomRow_Loop</a> until all of the groups are printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d24e"></span>D24E</td>
+<td class="instruction">LD A,$F8</td>
+<td class="comment-1" rowspan="4">Call <a href="DAB1.html">Print_Character</a> to print characters F8 and F7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d250"></span>D250</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d253"></span>D253</td>
+<td class="instruction">LD A,$F7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d255"></span>D255</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d258"></span>
+<div class="comments">
+<div class="paragraph">
+Print the status panel at the top of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_StatusPanel</td>
+<td class="address-2"><span id="d258"></span>D258</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="2">Call <a href="DAA6.html">Set_Print_Position</a> for column 00 on row 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25b"></span>D25B</td>
+<td class="instruction">CALL <a href="DAA6.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25e"></span>D25E</td>
+<td class="instruction">LD HL,$D2E4</td>
+<td class="comment-1" rowspan="3">Call <a href="D2D8.html">Print_String</a> to print the 20 characters of <a href="D2E4.html">Messaging_StatusPanel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d261"></span>D261</td>
+<td class="instruction">LD B,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d263"></span>D263</td>
+<td class="instruction">CALL <a href="D2D8.html">Print_String</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d266"></span>D266</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the string pointer on the stack, which is now at <a href="D2E4.html#d304">Messaging_LeeYoung</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d267"></span>D267</td>
+<td class="instruction">LD HL,$1405</td>
+<td class="comment-1" rowspan="2">Call <a href="DAA6.html">Set_Print_Position</a> for column 14 on row 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26a"></span>D26A</td>
+<td class="instruction">CALL <a href="DAA6.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26d"></span>D26D</td>
+<td class="instruction">LD B,$09</td>
+<td class="comment-1" rowspan="1">Set the length of the string to 09 characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26f"></span>D26F</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the string pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d270"></span>D270</td>
+<td class="instruction">CALL <a href="D2D8.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D2D8.html">Print_String</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d273"></span>D273</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the string pointer on the stack, which is now at <a href="D2E4.html#d30d">Messaging_KO</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d274"></span>D274</td>
+<td class="instruction">LD HL,$0E03</td>
+<td class="comment-1" rowspan="2">Call <a href="DAA6.html">Set_Print_Position</a> for column 0E on row 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d277"></span>D277</td>
+<td class="instruction">CALL <a href="DAA6.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d27a"></span>D27A</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the string pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d27b"></span>D27B</td>
+<td class="instruction">LD B,$02</td>
+<td class="comment-1" rowspan="2">Call <a href="D2D8.html">Print_String</a> for 02 characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d27d"></span>D27D</td>
+<td class="instruction">CALL <a href="D2D8.html">Print_String</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d280"></span>D280</td>
+<td class="instruction">LD A,($DB2A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D1BA.html#d294">Draw_Stage_OpponentName</a> if this is a one-player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d283"></span>D283</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d284"></span>D284</td>
+<td class="instruction">JR Z,<a href="D1BA.html#d294">Draw_Stage_OpponentName</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d286"></span>D286</td>
+<td class="instruction">LD HL,$1900</td>
+<td class="comment-1" rowspan="2">Call <a href="DAA6.html">Set_Print_Position</a> for column 19 on row 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d289"></span>D289</td>
+<td class="instruction">CALL <a href="DAA6.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28c"></span>D28C</td>
+<td class="instruction">LD HL,$D30F</td>
+<td class="comment-1" rowspan="3">Call <a href="D2D8.html">Print_String</a> to print the 05 characters of <a href="D2E4.html#d30f">Messaging_Round</a> over "STAGE".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28f"></span>D28F</td>
+<td class="instruction">LD B,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d291"></span>D291</td>
+<td class="instruction">CALL <a href="D2D8.html">Print_String</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d294"></span>
+<div class="comments">
+<div class="paragraph">
+Print the name of the opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_OpponentName</td>
+<td class="address-2"><span id="d294"></span>D294</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the opponent from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d295"></span>D295</td>
+<td class="instruction">LD HL,$ACF0</td>
+<td class="comment-1" rowspan="7">Point <span class="register">HL</span> at the name in <a href="ACF0.html">Table_OpponentNames</a>, which has eight characters for each one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d298"></span>D298</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29a"></span>D29A</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29b"></span>D29B</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29c"></span>D29C</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29d"></span>D29D</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29e"></span>D29E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29f"></span>D29F</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the string pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a0"></span>D2A0</td>
+<td class="instruction">LD HL,$0105</td>
+<td class="comment-1" rowspan="2">Call <a href="DAA6.html">Set_Print_Position</a> for column 01 on row 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a3"></span>D2A3</td>
+<td class="instruction">CALL <a href="DAA6.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a6"></span>D2A6</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the string pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a7"></span>D2A7</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="2">Call <a href="D2D8.html">Print_String</a> for 08 characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a9"></span>D2A9</td>
+<td class="instruction">CALL <a href="D2D8.html">Print_String</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ac"></span>D2AC</td>
+<td class="instruction">CALL <a href="D314.html">Draw_Energy_Frames</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D314.html">Draw_Energy_Frames</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2af"></span>D2AF</td>
+<td class="instruction">CALL <a href="CF86.html">Draw_Energy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CF86.html">Draw_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b2"></span>D2B2</td>
+<td class="instruction">CALL <a href="D383.html">Draw_Progress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D383.html">Draw_Progress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b5"></span>D2B5</td>
+<td class="instruction">CALL <a href="B188.html">Print_Lives</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B188.html">Print_Lives</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d2b8"></span>
+<div class="comments">
+<div class="paragraph">
+Set the colours of the energy bars and the ground.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b8"></span>D2B8</td>
+<td class="instruction">LD IX,$5860</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at 5860 (attribute buffer), with INK:
+GREEN,
+PAPER:
+BLACK
+
+ in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2bc"></span>D2BC</td>
+<td class="instruction">LD A,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2be"></span>D2BE</td>
+<td class="instruction">LD B,$0B</td>
+<td class="comment-1" rowspan="1">Set a counter of 0B characters in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d2c0"></span>
+<div class="comments">
+<div class="paragraph">
+The bars are on the same row and are the same length, so both are done together.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_EnergyColours_Loop</td>
+<td class="address-2"><span id="d2c0"></span>D2C0</td>
+<td class="instruction">LD (IX+$02),A</td>
+<td class="comment-1" rowspan="1">Write the colour to the opponent's bar.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c3"></span>D2C3</td>
+<td class="instruction">LD (IX+$11),A</td>
+<td class="comment-1" rowspan="1">Write the colour to the player's bar.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c6"></span>D2C6</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move right by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c8"></span>D2C8</td>
+<td class="instruction">DJNZ <a href="D1BA.html#d2c0">Draw_Stage_EnergyColours_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="D1BA.html#d2c0">Draw_Stage_EnergyColours_Loop</a> until all of them are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2ca"></span>D2CA</td>
+<td class="instruction">LD B,$60</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at 5AA0 (attribute buffer), with a counter of 60 characters in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2cc"></span>D2CC</td>
+<td class="instruction">LD HL,$5AA0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d2cf"></span>
+<div class="comments">
+<div class="paragraph">
+This covers the ground, and the row below it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Stage_GroundColours_Loop</td>
+<td class="address-2"><span id="d2cf"></span>D2CF</td>
+<td class="instruction">LD (HL),$06</td>
+<td class="comment-1" rowspan="2">Write INK:
+YELLOW,
+PAPER:
+BLACK
+
+ and move on to the next character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d1"></span>D2D1</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d2"></span>D2D2</td>
+<td class="instruction">DJNZ <a href="D1BA.html#d2cf">Draw_Stage_GroundColours_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="D1BA.html#d2cf">Draw_Stage_GroundColours_Loop</a> until all three rows are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d4"></span>D2D4</td>
+<td class="instruction">CALL <a href="B046.html">Draw_Backdrop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B046.html">Draw_Backdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d7"></span>D2D7</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/asm/7418.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/asm/B025.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D14A.html">D14A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d1ba">Map</a></td>
+<td class="next">
+Next: <a href="D2D8.html">D2D8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/53690.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

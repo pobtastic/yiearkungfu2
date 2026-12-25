@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 49007</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 49007. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 49007" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 49007. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49007.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49007.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 49007",
+"name": "Yie Ar Kung Fu 2: Routine at 49007",
+"description": "Yie Ar Kung Fu 2: Routine at 49007. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49007.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 49007"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/49007.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49006.html">49006</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49007">Map</a></td>
+<td class="next">
+Next: <a href="49117.html">49117</a>
+</td>
+</tr>
+</table>
+<div class="description">49007: Test Player Hits Opponent</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="51276.html">Handler_Player_Attack</a>.
+</div>
+<div class="paragraph">
+Checks if the player's punch or kick has hit something, and works out if it was the opponent or their weapon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Player_Hits_Opponent</td>
+<td class="address-2"><span id="49007"></span>49007</td>
+<td class="instruction">CALL <a href="51178.html">Test_Player_Attack</a></td>
+<td class="comment-1" rowspan="2">Call <a href="51178.html">Test_Player_Attack</a> and return if the player hasn't hit anything.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49010"></span>49010</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49011"></span>
+<div class="comments">
+<div class="paragraph">
+Work out if this was the opponent or their weapon. If the weapon is far enough away from the opponent, it must be the weapon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49011"></span>49011</td>
+<td class="instruction">LD A,(23816)</td>
+<td class="comment-1" rowspan="4">Take the horizontal position of the weapon from the opponent's.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49014"></span>49014</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49015"></span>49015</td>
+<td class="instruction">LD A,(23784)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49018"></span>49018</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49019"></span>49019</td>
+<td class="instruction">JP P,<a href="49007.html#49024">Test_Player_Hits_Opponent_Distance</a></td>
+<td class="comment-1" rowspan="2">Make the distance positive if it is negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49022"></span>49022</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49024"></span>
+<div class="comments">
+<div class="paragraph">
+The distance is now positive, whichever side the weapon is on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Player_Hits_Opponent_Distance</td>
+<td class="address-2"><span id="49024"></span>49024</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Store the distance in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49025"></span>
+<div class="comments">
+<div class="paragraph">
+It looks like the distance should depend on which way the opponent is facing. The direction is fetched but isn't tested, so the flags are still from working out the distance.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49025"></span>49025</td>
+<td class="instruction">LD A,(49006)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="49006.html">OpponentDirection</a>, then replace it with the distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49028"></span>49028</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49029"></span>49029</td>
+<td class="instruction">JR Z,<a href="49007.html#49035">Test_Player_Hits_Opponent_SamePosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49007.html#49035">Test_Player_Hits_Opponent_SamePosition</a> if the distance is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49031"></span>49031</td>
+<td class="instruction">SUB 30</td>
+<td class="comment-1" rowspan="1">Take off 30 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49033"></span>49033</td>
+<td class="instruction">JR <a href="49007.html#49037">Test_Player_Hits_Opponent_TestWeapon</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49007.html#49037">Test_Player_Hits_Opponent_TestWeapon</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49035"></span>
+<div class="comments">
+<div class="paragraph">
+The weapon and the opponent are in exactly the same place.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Player_Hits_Opponent_SamePosition</td>
+<td class="address-2"><span id="49035"></span>49035</td>
+<td class="instruction">SUB 5</td>
+<td class="comment-1" rowspan="1">Take off 5 pixels.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49037"></span>
+<div class="comments">
+<div class="paragraph">
+The carry flag is now set if the weapon is too close to tell it apart from the opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Player_Hits_Opponent_TestWeapon</td>
+<td class="address-2"><span id="49037"></span>49037</td>
+<td class="instruction">JP C,<a href="49260.html">Hit_Opponent</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49260.html">Hit_Opponent</a> if the weapon is too close to the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49040"></span>49040</td>
+<td class="instruction">LD A,(46381)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="49260.html">Hit_Opponent</a> if *<a href="46378.html#46381">WeaponStatus_InUse</a> is not set, as there is no weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49043"></span>49043</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49044"></span>49044</td>
+<td class="instruction">JP Z,<a href="49260.html">Hit_Opponent</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49047"></span>49047</td>
+<td class="instruction">LD A,(23817)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="49260.html">Hit_Opponent</a> if the weapon is higher than 118.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49050"></span>49050</td>
+<td class="instruction">CP 118</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49052"></span>49052</td>
+<td class="instruction">JP C,<a href="49260.html">Hit_Opponent</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49055"></span>
+<div class="comments">
+<div class="paragraph">
+The player has hit the weapon, so remove it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49055"></span>49055</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49058"></span>49058</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49060"></span>49060</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49007.html#49067">Test_Player_Hits_Opponent_RemoveWeapon</a> with 0 in <span class="register">A</span> if this is Yen-Pei, as the pigtail can't be knocked away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49062"></span>49062</td>
+<td class="instruction">JR Z,<a href="49007.html#49067">Test_Player_Hits_Opponent_RemoveWeapon</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49064"></span>49064</td>
+<td class="instruction">LD (46381),A</td>
+<td class="comment-1" rowspan="1">Write 0 to *<a href="46378.html#46381">WeaponStatus_InUse</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49067"></span>
+<div class="comments">
+<div class="paragraph">
+This also happens for the pigtail, but it comes back the next time that it is drawn. It just can't hit the player any more during this attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Player_Hits_Opponent_RemoveWeapon</td>
+<td class="address-2"><span id="49067"></span>49067</td>
+<td class="instruction">LD (23814),A</td>
+<td class="comment-1" rowspan="2">Write 0 to the weapon's sprite ID and horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49070"></span>49070</td>
+<td class="instruction">LD (23816),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49073"></span>49073</td>
+<td class="instruction">LD (48204),A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="48204.html">OpponentAttackPoseFlag</a> and *<a href="46378.html#46382">WeaponStatus_PigtailCanHit</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49076"></span>49076</td>
+<td class="instruction">LD (46382),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49079"></span>49079</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="46378.html">WeaponStatus</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49080"></span>49080</td>
+<td class="instruction">LD (46378),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49083"></span>49083</td>
+<td class="instruction">LD A,43</td>
+<td class="comment-1" rowspan="2">Put the opponent back to the <a href="48345.html">standing</a> frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49085"></span>49085</td>
+<td class="instruction">LD (23782),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49088"></span>49088</td>
+<td class="instruction">CALL <a href="48784.html#48788">Set_Opponent_Height</a></td>
+<td class="comment-1" rowspan="1">Call <a href="48784.html#48788">Set_Opponent_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49091"></span>49091</td>
+<td class="instruction">LD HL,46386</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="46378.html#46386">WeaponStatus_Flags</a> with a counter of 7 flags in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49094"></span>49094</td>
+<td class="instruction">LD B,7</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49096"></span>
+<div class="comments">
+<div class="paragraph">
+There is a flag for each kind of weapon, so clearing all of them saves working out which one it was.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Player_Hits_Opponent_ClearFlags_Loop</td>
+<td class="address-2"><span id="49096"></span>49096</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="2">Clear this flag and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49098"></span>49098</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49099"></span>49099</td>
+<td class="instruction">DJNZ <a href="49007.html#49096">Test_Player_Hits_Opponent_ClearFlags_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the flag counter by one and loop back to <a href="49007.html#49096">Test_Player_Hits_Opponent_ClearFlags_Loop</a> until all of them are clear.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49101"></span>
+<div class="comments">
+<div class="paragraph">
+Add the points for this weapon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49101"></span>49101</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49104"></span>49104</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49106"></span>49106</td>
+<td class="instruction">LD HL,49117</td>
+<td class="comment-1" rowspan="5">Fetch the points for this opponent from <a href="49117.html">Table_WeaponPoints</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49109"></span>49109</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49111"></span>49111</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49112"></span>49112</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49113"></span>49113</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49114"></span>49114</td>
+<td class="instruction">JP <a href="53357.html">Add_Points</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="53357.html">Add_Points</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/60883.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/dec/bank0/49625.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49006.html">49006</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49007">Map</a></td>
+<td class="next">
+Next: <a href="49117.html">49117</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/BF6F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

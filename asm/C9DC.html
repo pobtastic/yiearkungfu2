@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at C9DC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at C9DC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at C9DC" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at C9DC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C9DC.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C9DC.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at C9DC",
+"name": "Yie Ar Kung Fu 2: Routine at C9DC",
+"description": "Yie Ar Kung Fu 2: Routine at C9DC. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C9DC.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C9DC"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C9DC.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C9BE.html">C9BE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c9dc">Map</a></td>
+<td class="next">
+Next: <a href="C9F2.html">C9F2</a>
+</td>
+</tr>
+</table>
+<div class="description">C9DC: Print Energy Icons</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C84C.html">Handler_Player_Attack</a>, <a href="D037.html">Start_Next_Section</a> and <a href="DBE9.html">Handler_Energy_Refill</a>.
+</div>
+<div class="paragraph">
+Prints an icon for each one which has been collected.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Energy_Icons</td>
+<td class="address-2"><span id="c9dc"></span>C9DC</td>
+<td class="instruction">LD HL,$0217</td>
+<td class="comment-1" rowspan="2">Call <a href="DAA6.html">Set_Print_Position</a> for column 02 on row 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9df"></span>C9DF</td>
+<td class="instruction">CALL <a href="DAA6.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9e2"></span>C9E2</td>
+<td class="instruction">LD A,($C5B5)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="C5B5.html">EnergyIconsCollected</a> is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9e5"></span>C9E5</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9e6"></span>C9E6</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9e7"></span>C9E7</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Copy the number of icons to <span class="register">B</span> as a counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c9e8"></span>
+<div class="comments">
+<div class="paragraph">
+The print position moves along by itself, so the icons end up next to each other.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Energy_Icons_Loop</td>
+<td class="address-2"><span id="c9e8"></span>C9E8</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the icon counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9e9"></span>C9E9</td>
+<td class="instruction">LD A,$F3</td>
+<td class="comment-1" rowspan="2">Call <a href="DAB1.html">Print_Character</a> to print an energy icon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9eb"></span>C9EB</td>
+<td class="instruction">CALL <a href="DAB1.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9ee"></span>C9EE</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the icon counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9ef"></span>C9EF</td>
+<td class="instruction">DJNZ <a href="C9DC.html#c9e8">Print_Energy_Icons_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="C9DC.html#c9e8">Print_Energy_Icons_Loop</a> until all of them are printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9f1"></span>C9F1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C9BE.html">C9BE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c9dc">Map</a></td>
+<td class="next">
+Next: <a href="C9F2.html">C9F2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/51676.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

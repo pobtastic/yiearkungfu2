@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 45126</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 45126. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 45126" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 45126. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45126.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45126.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 45126",
+"name": "Yie Ar Kung Fu 2: Routine at 45126",
+"description": "Yie Ar Kung Fu 2: Routine at 45126. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45126.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 45126"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/45126.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45110.html">45110</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45126">Map</a></td>
+<td class="next">
+Next: <a href="45440.html">45440</a>
+</td>
+</tr>
+</table>
+<div class="description">45126: Draw Backdrop</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="53690.html">Draw_Stage</a>.
+</div>
+<div class="paragraph">
+Unpacks the backdrop for the current section on to the screen, and copies in its attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45126"></span>
+<div class="comments">
+<div class="paragraph">
+The backdrop for Po-Chin and Wen-Hu's fights only replaces part of the one from the walk, so the walk is drawn first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop</td>
+<td class="address-2"><span id="45126"></span>45126</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45129"></span>45129</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45131"></span>45131</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45126.html#45159">Draw_Backdrop_SetRows</a> if this is Wei-Chin or later.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45133"></span>45133</td>
+<td class="instruction">JR NC,<a href="45126.html#45159">Draw_Backdrop_SetRows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45135"></span>45135</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45126.html#45159">Draw_Backdrop_SetRows</a> if this is Yen-Pei or Lan-Fang.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45137"></span>45137</td>
+<td class="instruction">JR C,<a href="45126.html#45159">Draw_Backdrop_SetRows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45139"></span>45139</td>
+<td class="instruction">LD A,(56070)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45126.html#45159">Draw_Backdrop_SetRows</a> if *<a href="56070.html">CurrentSection</a> is not 3, as this isn't a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45142"></span>45142</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45144"></span>45144</td>
+<td class="instruction">JR NZ,<a href="45126.html#45159">Draw_Backdrop_SetRows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45146"></span>45146</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="2">Write 2 to *<a href="56070.html">CurrentSection</a>, to pretend that this is still the walk.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45148"></span>45148</td>
+<td class="instruction">LD (56070),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45151"></span>45151</td>
+<td class="instruction">CALL <a href="45126.html#45159">Draw_Backdrop_SetRows</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45126.html#45159">Draw_Backdrop_SetRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45154"></span>45154</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="56070.html">CurrentSection</a>, and continue with the fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45156"></span>45156</td>
+<td class="instruction">LD (56070),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45159"></span>
+<div class="comments">
+<div class="paragraph">
+Find out how many rows to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_SetRows</td>
+<td class="address-2"><span id="45159"></span>45159</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="2">Write 64 to *<a href="45440.html">BackdropRowCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45161"></span>45161</td>
+<td class="instruction">LD (45440),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45164"></span>45164</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45167"></span>45167</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45169"></span>45169</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45126.html#45189">Draw_Backdrop_FindPixels</a> if this is Wei-Chin or later.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45171"></span>45171</td>
+<td class="instruction">JR NC,<a href="45126.html#45189">Draw_Backdrop_FindPixels</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45173"></span>45173</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45126.html#45189">Draw_Backdrop_FindPixels</a> if this is Yen-Pei or Lan-Fang.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45175"></span>45175</td>
+<td class="instruction">JR C,<a href="45126.html#45189">Draw_Backdrop_FindPixels</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45177"></span>45177</td>
+<td class="instruction">LD A,(56070)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45126.html#45189">Draw_Backdrop_FindPixels</a> if *<a href="56070.html">CurrentSection</a> is 3, as this is a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45180"></span>45180</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45182"></span>45182</td>
+<td class="instruction">JR Z,<a href="45126.html#45189">Draw_Backdrop_FindPixels</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45184"></span>45184</td>
+<td class="instruction">LD A,40</td>
+<td class="comment-1" rowspan="2">Write 40 to *<a href="45440.html">BackdropRowCounter</a>, as the walk for Po-Chin and Wen-Hu is in two parts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45186"></span>45186</td>
+<td class="instruction">LD (45440),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45189"></span>
+<div class="comments">
+<div class="paragraph">
+Find the backdrop. Each pair of opponents uses the same one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_FindPixels</td>
+<td class="address-2"><span id="45189"></span>45189</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45192"></span>45192</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45194"></span>45194</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="3">Divide by two for the pair, and multiply by four for the offset into the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45196"></span>45196</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45197"></span>45197</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45198"></span>45198</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IX</span> at this pair in <a href="45094.html">Table_Backdrops</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45200"></span>45200</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45201"></span>45201</td>
+<td class="instruction">LD IX,45094</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45205"></span>45205</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45207"></span>45207</td>
+<td class="instruction">LD A,(56070)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45126.html#45218">Draw_Backdrop_Start</a> if *<a href="56070.html">CurrentSection</a> is not 3, as this isn't a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45210"></span>45210</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45212"></span>45212</td>
+<td class="instruction">JR NZ,<a href="45126.html#45218">Draw_Backdrop_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45214"></span>45214</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="2">Move on to the address for the fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45216"></span>45216</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45218"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">IX</span> is now at the right address for either the walk or the fight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_Start</td>
+<td class="address-2"><span id="45218"></span>45218</td>
+<td class="instruction">LD L,(IX+0)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the packed backdrop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45221"></span>45221</td>
+<td class="instruction">LD H,(IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45224"></span>45224</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts, as <span class="register">IY</span> is needed here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45225"></span>45225</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">IY</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45227"></span>45227</td>
+<td class="instruction">LD IY,44480</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="44384.html#44480">Table_PixelRowAddresses_Backdrop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45231"></span>45231</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="45441.html">BackdropGroundFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45232"></span>45232</td>
+<td class="instruction">LD (45441),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45235"></span>
+<div class="comments">
+<div class="paragraph">
+The backdrop starts here, and so does the ground when it follows on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_FirstRow</td>
+<td class="address-2"><span id="45235"></span>45235</td>
+<td class="instruction">CALL <a href="45126.html#45420">Draw_Backdrop_NextRow</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45126.html#45420">Draw_Backdrop_NextRow</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45238"></span>
+<div class="comments">
+<div class="paragraph">
+Most of the backdrop is stored as it is. Only 0 and 255 are packed, as these are the ones which repeat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_Loop</td>
+<td class="address-2"><span id="45238"></span>45238</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45126.html#45397">Draw_Backdrop_Repeat</a> if this byte is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45239"></span>45239</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45240"></span>45240</td>
+<td class="instruction">JP Z,<a href="45126.html#45397">Draw_Backdrop_Repeat</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45243"></span>45243</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45126.html#45397">Draw_Backdrop_Repeat</a> if this byte is 255.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45245"></span>45245</td>
+<td class="instruction">JP Z,<a href="45126.html#45397">Draw_Backdrop_Repeat</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45248"></span>45248</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="3">Copy the byte to the screen, and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45249"></span>45249</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45250"></span>45250</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45251"></span>45251</td>
+<td class="instruction">DJNZ <a href="45126.html#45238">Draw_Backdrop_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="45126.html#45238">Draw_Backdrop_Loop</a> until the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45253"></span>45253</td>
+<td class="instruction">CALL <a href="45126.html#45420">Draw_Backdrop_NextRow</a></td>
+<td class="comment-1" rowspan="2">Call <a href="45126.html#45420">Draw_Backdrop_NextRow</a> and jump back to <a href="45126.html#45238">Draw_Backdrop_Loop</a> until all of the rows are drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45256"></span>45256</td>
+<td class="instruction">JR NZ,<a href="45126.html#45238">Draw_Backdrop_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45258"></span>
+<div class="comments">
+<div class="paragraph">
+The walk for Po-Chin and Wen-Hu also needs the ground to be drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_TestGround</td>
+<td class="address-2"><span id="45258"></span>45258</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45261"></span>45261</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45263"></span>45263</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="4">Jump to <a href="45126.html#45273">Draw_Backdrop_Ground</a> if this is Po-Chin or Wen-Hu.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45265"></span>45265</td>
+<td class="instruction">JR Z,<a href="45126.html#45273">Draw_Backdrop_Ground</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45267"></span>45267</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45269"></span>45269</td>
+<td class="instruction">JR Z,<a href="45126.html#45273">Draw_Backdrop_Ground</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45271"></span>45271</td>
+<td class="instruction">JR <a href="45126.html#45302">Draw_Backdrop_Attributes</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45126.html#45302">Draw_Backdrop_Attributes</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45273"></span>
+<div class="comments">
+<div class="paragraph">
+The ground is only drawn once, and not for the fight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_Ground</td>
+<td class="address-2"><span id="45273"></span>45273</td>
+<td class="instruction">LD A,(56070)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45126.html#45302">Draw_Backdrop_Attributes</a> if *<a href="56070.html">CurrentSection</a> is 3, as this is a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45276"></span>45276</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45278"></span>45278</td>
+<td class="instruction">JR Z,<a href="45126.html#45302">Draw_Backdrop_Attributes</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45280"></span>45280</td>
+<td class="instruction">LD A,(45441)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45126.html#45302">Draw_Backdrop_Attributes</a> if *<a href="45441.html">BackdropGroundFlag</a> is set, as the ground is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45283"></span>45283</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45284"></span>45284</td>
+<td class="instruction">JR NZ,<a href="45126.html#45302">Draw_Backdrop_Attributes</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45286"></span>45286</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="45441.html">BackdropGroundFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45287"></span>45287</td>
+<td class="instruction">LD (45441),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45290"></span>45290</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="2">Write 16 to *<a href="45440.html">BackdropRowCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45292"></span>45292</td>
+<td class="instruction">LD (45440),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45295"></span>45295</td>
+<td class="instruction">LD IY,44720</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="44384.html#44720">Table_PixelRowAddresses_Ground</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45299"></span>45299</td>
+<td class="instruction">JP <a href="45126.html#45235">Draw_Backdrop_FirstRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45126.html#45235">Draw_Backdrop_FirstRow</a>, as the ground follows on from the backdrop.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45302"></span>
+<div class="comments">
+<div class="paragraph">
+All of the pixels are drawn, so copy the attributes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_Attributes</td>
+<td class="address-2"><span id="45302"></span>45302</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">IY</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45304"></span>45304</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45305"></span>45305</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45308"></span>45308</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45310"></span>45310</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="3">Divide by two for the pair, and multiply by four for the offset into the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45312"></span>45312</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45313"></span>45313</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45314"></span>45314</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IX</span> at this pair in <a href="45110.html">Table_BackdropAttributes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45316"></span>45316</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45317"></span>45317</td>
+<td class="instruction">LD IX,45110</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45321"></span>45321</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45323"></span>45323</td>
+<td class="instruction">LD A,(56070)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45126.html#45334">Draw_Backdrop_CopyAttributes</a> if *<a href="56070.html">CurrentSection</a> is not 3, as this isn't a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45326"></span>45326</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45328"></span>45328</td>
+<td class="instruction">JR NZ,<a href="45126.html#45334">Draw_Backdrop_CopyAttributes</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45330"></span>45330</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="2">Move on to the address for the fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45332"></span>45332</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45334"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">IX</span> is now at the right attributes for either the walk or the fight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_CopyAttributes</td>
+<td class="address-2"><span id="45334"></span>45334</td>
+<td class="instruction">LD L,(IX+0)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the attributes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45337"></span>45337</td>
+<td class="instruction">LD H,(IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45340"></span>45340</td>
+<td class="instruction">LD DE,22720</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at 22720 (attribute buffer), with a length of eight rows in <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45343"></span>45343</td>
+<td class="instruction">LD BC,256</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45346"></span>45346</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45349"></span>45349</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45351"></span>45351</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45126.html#45369">Draw_Backdrop_CopyAttributes_Rows</a> if this is Wei-Chin or later.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45353"></span>45353</td>
+<td class="instruction">JR NC,<a href="45126.html#45369">Draw_Backdrop_CopyAttributes_Rows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45355"></span>45355</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45126.html#45369">Draw_Backdrop_CopyAttributes_Rows</a> if this is Yen-Pei or Lan-Fang.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45357"></span>45357</td>
+<td class="instruction">JR C,<a href="45126.html#45369">Draw_Backdrop_CopyAttributes_Rows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45359"></span>45359</td>
+<td class="instruction">LD A,(56070)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45126.html#45369">Draw_Backdrop_CopyAttributes_Rows</a> if *<a href="56070.html">CurrentSection</a> is 3, as this is a fight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45362"></span>45362</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45364"></span>45364</td>
+<td class="instruction">JR Z,<a href="45126.html#45369">Draw_Backdrop_CopyAttributes_Rows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45366"></span>45366</td>
+<td class="instruction">LD BC,160</td>
+<td class="comment-1" rowspan="1">Set the length to only five rows.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45369"></span>
+<div class="comments">
+<div class="paragraph">
+The length is either all eight rows, or five when the ground is drawn separately.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_CopyAttributes_Rows</td>
+<td class="address-2"><span id="45369"></span>45369</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the attributes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45371"></span>
+<div class="comments">
+<div class="paragraph">
+The ground for Po-Chin and Wen-Hu uses the first two rows of the attributes again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45371"></span>45371</td>
+<td class="instruction">LD A,(56071)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45374"></span>45374</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the current opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45376"></span>45376</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="2">Return if this is Wei-Chin or later.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45378"></span>45378</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45379"></span>45379</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Return if this is Yen-Pei or Lan-Fang.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45381"></span>45381</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45382"></span>45382</td>
+<td class="instruction">LD L,(IX+0)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the start of the attributes again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45385"></span>45385</td>
+<td class="instruction">LD H,(IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45388"></span>45388</td>
+<td class="instruction">LD DE,23200</td>
+<td class="comment-1" rowspan="3">Copy two rows to 23200 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45391"></span>45391</td>
+<td class="instruction">LD BC,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45394"></span>45394</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45396"></span>45396</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45397"></span>
+<div class="comments">
+<div class="paragraph">
+The byte is repeated. This can go past the end of the row and on to the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_Repeat</td>
+<td class="address-2"><span id="45397"></span>45397</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Fetch the number of times to repeat the byte into <span class="register">C</span>, and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45398"></span>45398</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45399"></span>45399</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45400"></span>
+<div class="comments">
+<div class="paragraph">
+The repeats are counted separately from the columns, so that they can carry on over the end of a row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_Repeat_Loop</td>
+<td class="address-2"><span id="45400"></span>45400</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="2">Write the byte to the screen and move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45401"></span>45401</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45402"></span>45402</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45403"></span>45403</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the byte on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45404"></span>45404</td>
+<td class="instruction">CALL Z,<a href="45126.html#45420">Draw_Backdrop_NextRow</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45126.html#45420">Draw_Backdrop_NextRow</a> if the row is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45407"></span>45407</td>
+<td class="instruction">JR Z,<a href="45126.html#45416">Draw_Backdrop_Finished</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45126.html#45416">Draw_Backdrop_Finished</a> if all of the rows are drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45409"></span>45409</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the byte from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45410"></span>45410</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the repeat counter by one and loop back to <a href="45126.html#45400">Draw_Backdrop_Repeat_Loop</a> until it is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45411"></span>45411</td>
+<td class="instruction">JR NZ,<a href="45126.html#45400">Draw_Backdrop_Repeat_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45413"></span>45413</td>
+<td class="instruction">JP <a href="45126.html#45238">Draw_Backdrop_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45126.html#45238">Draw_Backdrop_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45416"></span>
+<div class="comments">
+<div class="paragraph">
+The last row ended in the middle of the repeats.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_Finished</td>
+<td class="address-2"><span id="45416"></span>45416</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the byte from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45417"></span>45417</td>
+<td class="instruction">JP <a href="45126.html#45258">Draw_Backdrop_TestGround</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45126.html#45258">Draw_Backdrop_TestGround</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45420"></span>
+<div class="comments">
+<div class="paragraph">
+This part is called to start each row. It sets the zero flag when there are no more rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Backdrop_NextRow</td>
+<td class="address-2"><span id="45420"></span>45420</td>
+<td class="instruction">LD E,(IY+0)</td>
+<td class="comment-1" rowspan="2">Fetch the screen address of this row into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45423"></span>45423</td>
+<td class="instruction">LD D,(IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45426"></span>45426</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="2">Move on to the next row in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45428"></span>45428</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45430"></span>45430</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">Set a counter of 32 columns in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45432"></span>45432</td>
+<td class="instruction">LD A,(45440)</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="45440.html">BackdropRowCounter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45435"></span>45435</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45436"></span>45436</td>
+<td class="instruction">LD (45440),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45439"></span>45439</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Bytes of 0 and 255 are followed by the number of times to repeat them. All the others are copied as they are.
+</div>
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/47430.html">Yie Ar Kung-Fu</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45110.html">45110</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45126">Map</a></td>
+<td class="next">
+Next: <a href="45440.html">45440</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/B046.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

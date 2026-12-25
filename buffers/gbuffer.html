@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Game Status Buffer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Game Status Buffer" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/buffers/gbuffer.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/buffers/gbuffer.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Game Status Buffer",
+"name": "Yie Ar Kung Fu 2: Game Status Buffer",
+"description": "Yie Ar Kung Fu 2: Game Status Buffer. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/buffers/gbuffer.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game Status Buffer"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/buffers/gbuffer.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="GameStatusBuffer">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game Status Buffer</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th class="map-length">Length</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-g"><span id="5cb6"></span><a href="../asm/5CB6.html">5CB6</a></td>
+<td class="map-length">256</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/5CB6.html">Table: Sprite Positions</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The state of each of the 10 sprites. The first few are always used for the same thing: the second is the bowl, the third is the player, the fourth is the opponent and the sixth is the weapon. During a walk, the small enemies use the four from the fifth onwards. The lower numbers are drawn in front of the higher ones. The redraw state is only used by <a href="../asm/CAD9.html">Draw_Sprites</a>, and is 40 while the sprite is part of the area being redrawn, or 80 when it is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af5d"></span><a href="../asm/AF5D.html">AF5D</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF5D.html">Stack Pointer Backup</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The stack pointer from when the game was started.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af63"></span><a href="../asm/AF63.html">AF63</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF63.html">Sprite Workspace Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the area where sprites are put together before they are copied to the screen. This follows the saved backgrounds at <a href="../asm/DC0B.html">Buffer_Sprites</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af65"></span><a href="../asm/AF65.html">AF65</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF65.html">Sprite Area Changed Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is FF when no more sprites overlap the area which is being redrawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af66"></span><a href="../asm/AF66.html">AF66</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF66.html">Sprite Area Width</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The width in bytes of the area which is being redrawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af67"></span><a href="../asm/AF67.html">AF67</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF67.html">Sprite Area</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The edges of the area which is being redrawn, in pixels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af6c"></span><a href="../asm/AF6C.html">AF6C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF6C.html">Knock Back Distance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Added to the horizontal position of the player by the routine at <a href="../asm/B397.html">Knock_Player_Back</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af6d"></span><a href="../asm/AF6D.html">AF6D</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF6D.html">Border And Speaker</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The last value sent to port FE for the sound effects.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af6e"></span><a href="../asm/AF6E.html">AF6E</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF6E.html">Fire Held Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 until fire has been let go in a jump. A flying kick can't start until then.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af6f"></span><a href="../asm/AF6F.html">AF6F</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF6F.html">Bowl Active Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 when the bowl is on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af70"></span><a href="../asm/AF70.html">AF70</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF70.html">Bowl Vertical Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts up as the bowl moves down the screen, and stops at 64.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af71"></span><a href="../asm/AF71.html">AF71</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF71.html">Bowl Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the bowl disappears, once it has stopped moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af72"></span><a href="../asm/AF72.html">AF72</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF72.html">Bowl Random Match</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A random number, the bowl appears when another one matches it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af73"></span><a href="../asm/AF73.html">AF73</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF73.html">Bowl Allowed Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The bowl can only appear after the player has hit the opponent, which sets this flag.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af74"></span><a href="../asm/AF74.html">AF74</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF74.html">Bowl Used Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 when the bowl has already gone in this fight, as there is only one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="af75"></span><a href="../asm/AF75.html">AF75</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF75.html">Invincibility Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The player can't be hit by the opponent until this has counted down to 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b180"></span><a href="../asm/B180.html">B180</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B180.html">Backdrop Row Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of pixel rows which are left to draw. This starts one higher than the number of rows, as it is decreased before each row is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b181"></span><a href="../asm/B181.html">B181</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B181.html">Backdrop Ground Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 when the ground is being drawn, which is only for the walks with Po-Chin and Wen-Hu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b182"></span><a href="../asm/B182.html">B182</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B182.html">Right Player Rounds Won</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of rounds which have been won in a two-player game by the first player, whose energy is on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b183"></span><a href="../asm/B183.html">B183</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B183.html">Left Player Rounds Won</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of rounds which have been won in a two-player game by the second player, whose energy is on the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b184"></span><a href="../asm/B184.html">B184</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B184.html">Round Number</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The current round of a two-player game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b185"></span><a href="../asm/B185.html">B185</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B185.html">Lives</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of lives left. The screen shows one fewer than this, as "REST".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b186"></span><a href="../asm/B186.html">B186</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B186.html">First Extra Life Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+This is set when the extra life for 20,000 points has been given.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b187"></span><a href="../asm/B187.html">B187</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B187.html">Second Extra Life Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+This is set when the extra life for 50,000 points has been given.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b329"></span><a href="../asm/B329.html">B329</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B329.html">Opponent Side Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 when the opponent is to the left of the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b395"></span><a href="../asm/B395.html">B395</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B395.html">Opponent Wait Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the opponent can move again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b52a"></span><a href="../asm/B52A.html">B52A</a></td>
+<td class="map-length">16</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B52A.html">Weapon Status</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The state of the opponent's weapon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b62c"></span><a href="../asm/B62C.html">B62C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B62C.html">Pigtail Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 00 when the pigtail points right, or 01 when it points left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b62d"></span><a href="../asm/B62D.html">B62D</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B62D.html">Pigtail Length</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long the pigtail is at the moment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b62e"></span><a href="../asm/B62E.html">B62E</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B62E.html">Pigtail Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the pigtail moves again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b898"></span><a href="../asm/B898.html">B898</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B898.html">Weapon Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which way the weapon is moving. This is 00 for left and 01 for right, except for the lightning where it's the other way around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b899"></span><a href="../asm/B899.html">B899</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B899.html">Weapon Vertical Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The height at which the weapon is flying.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b962"></span><a href="../asm/B962.html">B962</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B962.html">Bomb Rise Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long the bomb goes up for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b963"></span><a href="../asm/B963.html">B963</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B963.html">Bomb Fall Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long the bomb comes down for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b9b0"></span><a href="../asm/B9B0.html">B9B0</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B9B0.html">Lightning Speed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many pixels the lightning moves sideways on each turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b9d9"></span><a href="../asm/B9D9.html">B9D9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B9D9.html">Weapon Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which frame of the weapon's animation is being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b9da"></span><a href="../asm/B9DA.html">B9DA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B9DA.html">Weapon Frame Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Whether the frames of the weapon are counting up or down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="ba58"></span><a href="../asm/BA58.html">BA58</a></td>
+<td class="map-length">3</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BA58.html">Mask Status</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How the mask is moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="bad4"></span><a href="../asm/BAD4.html">BAD4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BAD4.html">Mask Flash Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The mask is only drawn every other time that it moves.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="bad5"></span><a href="../asm/BAD5.html">BAD5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BAD5.html">Boomerang Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts up until the boomerang turns around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="bb38"></span><a href="../asm/BB38.html">BB38</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BB38.html">Bomb Landed Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 when the bomb has landed and is exploding.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="bbc8"></span><a href="../asm/BBC8.html">BBC8</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BBC8.html">Explosion Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the explosion is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="bbc9"></span><a href="../asm/BBC9.html">BBC9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BBC9.html">Explosion Wobble Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Switches on each turn, to move the explosion from side to side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="bc4c"></span><a href="../asm/BC4C.html">BC4C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BC4C.html">Opponent Attack Pose Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 while the opponent is holding their attack pose.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="bc6f"></span><a href="../asm/BC6F.html">BC6F</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BC6F.html">Weapon Animation Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the weapon changes frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="bf6e"></span><a href="../asm/BF6E.html">BF6E</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BF6E.html">Opponent Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 00 when the opponent is facing left, or 01 when they are facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c11e"></span><a href="../asm/C11E.html">C11E</a></td>
+<td class="map-length">9</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C11E.html">Opponent Move Flags</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One flag for each of the first eight routines in <a href="../asm/C127.html">JumpTable_OpponentMoves</a>. The last one is always set, so that there is always something to do.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c15b"></span><a href="../asm/C15B.html">C15B</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C15B.html">Opponent Walk Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the end of the opponent's step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c1bd"></span><a href="../asm/C1BD.html">C1BD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C1BD.html">First Attack Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left of the first attack, or 00 when it is not being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c200"></span><a href="../asm/C200.html">C200</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C200.html">Second Attack Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left of the second attack, or 00 when it is not being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c240"></span><a href="../asm/C240.html">C240</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C240.html">Third Attack Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left of the third attack, or 00 when it is not being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c426"></span><a href="../asm/C426.html">C426</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C426.html">Opponent Speed Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts the turns, for how often the opponent moves.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c427"></span><a href="../asm/C427.html">C427</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C427.html">Opponent Controls</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The controls from the last move, so that a key which is held down only counts once.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c5ad"></span><a href="../asm/C5AD.html">C5AD</a></td>
+<td class="map-length">6</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C5AD.html">Small Enemy Status</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Keeps track of the formations. The progress is 00 when there isn't one, 80 when one is waiting to start, then the number of enemies sent so far, and 40 when all three have been sent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c5b3"></span><a href="../asm/C5B3.html">C5B3</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C5B3.html">Opponent Defeated Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 when the opponent has no energy left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c5b4"></span><a href="../asm/C5B4.html">C5B4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C5B4.html">Energy Refills Earned</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Nothing more can be earned in a game once this reaches three. A refill is counted when it is earned, and then again at the start of each section while the player is still holding it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c5b5"></span><a href="../asm/C5B5.html">C5B5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C5B5.html">Energy Icons Collected</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next refill is given when there are five of these.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c5b6"></span><a href="../asm/C5B6.html">C5B6</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C5B6.html">Energy Refill Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 when the player has a refill ready to use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c73f"></span><a href="../asm/C73F.html">C73F</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C73F.html">Random Seed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The last two random numbers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cad7"></span><a href="../asm/CAD7.html">CAD7</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CAD7.html">Mirror Sprite Width</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The width in bytes of the sprite which is being flipped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cf7b"></span><a href="../asm/CF7B.html">CF7B</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CF7B.html">Player Energy</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How much energy the player has left. Full energy is 58, which is one for each pixel of the bar.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cf7c"></span><a href="../asm/CF7C.html">CF7C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CF7C.html">Opponent Energy</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How much energy the opponent has left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d146"></span><a href="../asm/D146.html">D146</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D146.html">Score</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+This is binary coded decimal, and doesn't include the last zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d148"></span><a href="../asm/D148.html">D148</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D148.html">Hi-Score</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+This is binary coded decimal, and doesn't include the last zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d501"></span><a href="../asm/D501.html">D501</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D501.html">Player Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 00 when the player is facing left, or 01 when they are facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d502"></span><a href="../asm/D502.html">D502</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D502.html">Punch Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left of a punch, in bits 0-3. Bit 7 is set until the key is let go, so that the move doesn't repeat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d503"></span><a href="../asm/D503.html">D503</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D503.html">Low Kick Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left of a low kick, in bits 0-3. Bit 7 is set until the key is let go, so that the move doesn't repeat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d504"></span><a href="../asm/D504.html">D504</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D504.html">High Kick Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left of a high kick, in bits 0-3. Bit 7 is set until the key is let go, so that the move doesn't repeat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d505"></span><a href="../asm/D505.html">D505</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D505.html">Jump Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which step of the jump the player is on, or 00 when they are on the ground.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d506"></span><a href="../asm/D506.html">D506</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D506.html">Jump Speed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the player moves sideways in a jump.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d507"></span><a href="../asm/D507.html">D507</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D507.html">Jump Held Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Stops the player from jumping again until up is let go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d508"></span><a href="../asm/D508.html">D508</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D508.html">Flying Kick Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long is left of a flying kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d509"></span><a href="../asm/D509.html">D509</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D509.html">Flying Kick Used Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Only one flying kick is allowed in each jump.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d50a"></span><a href="../asm/D50A.html">D50A</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D50A.html">Jump Counter Copy</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The step of the jump which the player is on, for the flying kick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d50b"></span><a href="../asm/D50B.html">D50B</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D50B.html">Flying Kick Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which way the player was facing when the flying kick started.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d50c"></span><a href="../asm/D50C.html">D50C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D50C.html">Player Defeated Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 when the player has run out of energy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d50d"></span><a href="../asm/D50D.html">D50D</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D50D.html">Player Animation Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the next frame of the defeated or victory animations.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d50e"></span><a href="../asm/D50E.html">D50E</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D50E.html">Victory Animation Step</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which frame of the victory animation is next, or 00 when it is not being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d50f"></span><a href="../asm/D50F.html">D50F</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D50F.html">Victory Animation Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Becomes 00 at the end of the victory animation.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d510"></span><a href="../asm/D510.html">D510</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D510.html">Walk Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts up to 08, when the player takes another step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d511"></span><a href="../asm/D511.html">D511</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D511.html">Walk Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which of the two walking frames is being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d58c"></span><a href="../asm/D58C.html">D58C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D58C.html">Stunned Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Switches between the two frames which are used when the player is stunned.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d58d"></span><a href="../asm/D58D.html">D58D</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D58D.html">Stunned Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The player can't move until this has counted down to 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="daaf"></span><a href="../asm/DAAF.html">DAAF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DAAF.html">Print Column</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the next character will be printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="dab0"></span><a href="../asm/DAB0.html">DAB0</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DAB0.html">Print Row</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the next character will be printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="db06"></span><a href="../asm/DB06.html">DB06</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DB06.html">Current Section</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The first three sections are the walk, and 03 is the fight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="db07"></span><a href="../asm/DB07.html">DB07</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DB07.html">Current Stage</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Bits 0-2 are the current opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="db08"></span><a href="../asm/DB08.html">DB08</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DB08.html">Control Method</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One bit is set for the option which was picked from the menu: keyboard, Sinclair, Kempston or cursor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="db09"></span><a href="../asm/DB09.html">DB09</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DB09.html">Small Enemy Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the next small enemy can appear.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="db0a"></span><a href="../asm/DB0A.html">DB0A</a></td>
+<td class="map-length">30</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DB0A.html">Small Enemies</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The four small enemies, in the same format as <a href="../asm/C6C1.html">Table_SmallEnemies</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="db28"></span><a href="../asm/DB28.html">DB28</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DB28.html">Defeated Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts how long the defeated player has been shown for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="db29"></span><a href="../asm/DB29.html">DB29</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DB29.html">Second Player Choice</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One bit is set for the opponent which was picked from the menu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="db2a"></span><a href="../asm/DB2A.html">DB2A</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DB2A.html">Two-Player Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Is 01 in a two-player game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="dc0b"></span><a href="../asm/DC0B.html">DC0B</a></td>
+<td class="map-length">8405</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/DC0B.html">Buffer: Sprites</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The background behind each sprite is saved here, and the space after that is where overlapping sprites are put together.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/buffers/gbuffer.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

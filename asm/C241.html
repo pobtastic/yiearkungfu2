@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at C241</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at C241. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at C241" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at C241. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C241.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C241.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at C241",
+"name": "Yie Ar Kung Fu 2: Routine at C241",
+"description": "Yie Ar Kung Fu 2: Routine at C241. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C241.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C241"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/C241.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C240.html">C240</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c241">Map</a></td>
+<td class="next">
+Next: <a href="C280.html">C280</a>
+</td>
+</tr>
+</table>
+<div class="description">C241: Opponent: Third Attack</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Continues with the attack which uses the <a href="BCD9.html">third attack</a> frame. This is started by pressing down with left or right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c241"></span>
+<div class="comments">
+<div class="paragraph">
+The timer is still 00 on the first turn of the attack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ThirdAttack</td>
+<td class="address-2"><span id="c241"></span>C241</td>
+<td class="instruction">LD A,($C240)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C241.html#c249">Opponent_ThirdAttack_Tick</a> if *<a href="C240.html">ThirdAttackTimer</a> is not 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c244"></span>C244</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c245"></span>C245</td>
+<td class="instruction">JR NZ,<a href="C241.html#c249">Opponent_ThirdAttack_Tick</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c247"></span>C247</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1">Set the timer to 10.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c249"></span>
+<div class="comments">
+<div class="paragraph">
+This is used on every turn of the attack, including the first one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ThirdAttack_Tick</td>
+<td class="address-2"><span id="c249"></span>C249</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="C240.html">ThirdAttackTimer</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c24a"></span>C24A</td>
+<td class="instruction">LD ($C240),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c24d"></span>C24D</td>
+<td class="instruction">CP $0D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C241.html#c262">Opponent_ThirdAttack_TestFinished</a> if the timer is not 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c24f"></span>C24F</td>
+<td class="instruction">JR NZ,<a href="C241.html#c262">Opponent_ThirdAttack_TestFinished</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c251"></span>
+<div class="comments">
+<div class="paragraph">
+The fist or foot is out as far as it goes, so see if it has hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c251"></span>C251</td>
+<td class="instruction">LD HL,$BE57</td>
+<td class="comment-1" rowspan="2">Call <a href="C428.html">Test_Opponent_Hits_Player</a> with <span class="register">HL</span> pointing at <a href="BE51.html#be57">BE57</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c254"></span>C254</td>
+<td class="instruction">CALL <a href="C428.html">Test_Opponent_Hits_Player</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c257"></span>C257</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if it missed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c258"></span>C258</td>
+<td class="instruction">CALL <a href="C47A.html">Hit_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C47A.html">Hit_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c25b"></span>C25B</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="C240.html">ThirdAttackTimer</a>, so that the attack ends straight away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c25d"></span>C25D</td>
+<td class="instruction">LD ($C240),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c260"></span>C260</td>
+<td class="instruction">JR <a href="C241.html#c241">Opponent_ThirdAttack</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="C241.html">Opponent_ThirdAttack</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c262"></span>
+<div class="comments">
+<div class="paragraph">
+The attack is over when the timer gets to zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Opponent_ThirdAttack_TestFinished</td>
+<td class="address-2"><span id="c262"></span>C262</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Return if the timer is not 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c263"></span>C263</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c264"></span>C264</td>
+<td class="instruction">LD ($C121),A</td>
+<td class="comment-1" rowspan="1">Write 00 to *<a href="C11E.html#c121">C121</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c267"></span>C267</td>
+<td class="instruction">LD A,$2B</td>
+<td class="comment-1" rowspan="2">Put the opponent back to the <a href="BCD9.html">standing</a> frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c269"></span>C269</td>
+<td class="instruction">LD ($5CE6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c26c"></span>C26C</td>
+<td class="instruction">LD HL,$BE3B</td>
+<td class="comment-1" rowspan="2">Call <a href="C1A4.html">Fetch_Attack_Shift</a> with <span class="register">HL</span> pointing at <a href="BE39.html">BE3B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c26f"></span>C26F</td>
+<td class="instruction">CALL <a href="C1A4.html">Fetch_Attack_Shift</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c272"></span>C272</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="4">Move the opponent back to where they were before the attack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c273"></span>C273</td>
+<td class="instruction">LD A,($5CE8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c276"></span>C276</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c277"></span>C277</td>
+<td class="instruction">LD ($5CE8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c27a"></span>C27A</td>
+<td class="instruction">CALL <a href="BE90.html#be94">Set_Opponent_Height</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BE90.html#be94">Set_Opponent_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c27d"></span>C27D</td>
+<td class="instruction">JP <a href="B62F.html#b648">Update_Pigtail_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B62F.html#b648">Update_Pigtail_Draw</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C240.html">C240</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c241">Map</a></td>
+<td class="next">
+Next: <a href="C280.html">C280</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/asm/49729.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

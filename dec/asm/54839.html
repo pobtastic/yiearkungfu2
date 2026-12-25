@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 54839</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 54839. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 54839" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 54839. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54839.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54839.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 54839",
+"name": "Yie Ar Kung Fu 2: Routine at 54839",
+"description": "Yie Ar Kung Fu 2: Routine at 54839. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54839.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 54839"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/54839.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54766.html">54766</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54839">Map</a></td>
+<td class="next">
+Next: <a href="54899.html">54899</a>
+</td>
+</tr>
+</table>
+<div class="description">54839: Player: Crouch</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="54670.html">Handler_Player</a>.
+</div>
+<div class="paragraph">
+Handles crouching, which is down without any other direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Crouch</td>
+<td class="address-2"><span id="54839"></span>54839</td>
+<td class="instruction">CALL <a href="54334.html">Test_Down</a></td>
+<td class="comment-1" rowspan="2">Call <a href="54334.html">Test_Down</a> and jump to <a href="54839.html#54846">Player_Crouch_Test</a> if down is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54842"></span>54842</td>
+<td class="instruction">JR Z,<a href="54839.html#54846">Player_Crouch_Test</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54844"></span>54844</td>
+<td class="instruction">JR <a href="54839.html#54882">Player_Crouch_TestStand</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54839.html#54882">Player_Crouch_TestStand</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54846"></span>
+<div class="comments">
+<div class="paragraph">
+Any other direction makes this a different move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Crouch_Test</td>
+<td class="address-2"><span id="54846"></span>54846</td>
+<td class="instruction">CALL <a href="54304.html">Test_Left</a></td>
+<td class="comment-1" rowspan="2">Call <a href="54304.html">Test_Left</a> and return if left is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54849"></span>54849</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54850"></span>54850</td>
+<td class="instruction">CALL <a href="54314.html">Test_Right</a></td>
+<td class="comment-1" rowspan="2">Call <a href="54314.html">Test_Right</a> and return if right is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54853"></span>54853</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54854"></span>54854</td>
+<td class="instruction">CALL <a href="54324.html">Test_Up</a></td>
+<td class="comment-1" rowspan="2">Call <a href="54324.html">Test_Up</a> and return if up is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54857"></span>54857</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54858"></span>54858</td>
+<td class="instruction">LD A,(23766)</td>
+<td class="comment-1" rowspan="3">Return if the player is already crouching.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54861"></span>54861</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54863"></span>54863</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54864"></span>54864</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="4">Return if the player isn't standing or walking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54866"></span>54866</td>
+<td class="instruction">JR Z,<a href="54839.html#54871">Player_Crouch_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54868"></span>54868</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54870"></span>54870</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54871"></span>
+<div class="comments">
+<div class="paragraph">
+The player is able to crouch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Crouch_Start</td>
+<td class="address-2"><span id="54871"></span>54871</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="34000.html#34432">Graphics_LeeYoung_Crouching</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54873"></span>54873</td>
+<td class="instruction">LD (23766),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54876"></span>54876</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="2">Call <a href="54990.html">Move_Player_For_Frame</a> for the start of a crouch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54878"></span>54878</td>
+<td class="instruction">CALL <a href="54990.html">Move_Player_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54881"></span>54881</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54882"></span>
+<div class="comments">
+<div class="paragraph">
+Down isn't being pressed, so stand up again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Crouch_TestStand</td>
+<td class="address-2"><span id="54882"></span>54882</td>
+<td class="instruction">LD A,(23766)</td>
+<td class="comment-1" rowspan="3">Return if the player isn't crouching.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54885"></span>54885</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54887"></span>54887</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54888"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="54899.html">Player_LowKick</a>.
+</div>
+<div class="paragraph">
+This part is also used by <a href="54899.html">Player_LowKick</a>, as a low kick can't start while the player is crouching.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Crouch_Stand</td>
+<td class="address-2"><span id="54888"></span>54888</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Set the player to <a href="34000.html">Graphics_LeeYoung</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54890"></span>54890</td>
+<td class="instruction">LD (23766),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54893"></span>54893</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Call <a href="54990.html">Move_Player_For_Frame</a> for the end of a crouch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54895"></span>54895</td>
+<td class="instruction">CALL <a href="54990.html">Move_Player_For_Frame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54898"></span>54898</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/60241.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/dec/bank7/58447.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54766.html">54766</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54839">Map</a></td>
+<td class="next">
+Next: <a href="54899.html">54899</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/D637.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

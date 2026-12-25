@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 48609</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 48609. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 48609" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 48609. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/48609.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/48609.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 48609",
+"name": "Yie Ar Kung Fu 2: Data at 48609",
+"description": "Yie Ar Kung Fu 2: Data at 48609. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/48609.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 48609"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/48609.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48521.html">48521</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48609">Map</a></td>
+<td class="next">
+Next: <a href="48697.html">48697</a>
+</td>
+</tr>
+</table>
+<div class="description">48609: Table: Frame Heights</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Added to the vertical position of the opponent for each frame, so that their feet stay on the ground.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48609"></span>
+<div class="comments">
+<div class="paragraph">
+YEN-PEI .
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_FrameHeights</td>
+<td class="address-1"><span id="48609"></span>48609</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Standing: no change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48610"></span>48610</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Walking: no change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48611"></span>48611</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">First attack: no change.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48612"></span>48612</td>
+<td class="instruction">DEFB 10</td>
+<td class="comment-1" rowspan="1">Second attack: 10 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48613"></span>48613</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Third attack: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48614"></span>48614</td>
+<td class="instruction">DEFB 12</td>
+<td class="comment-1" rowspan="1">Crouching: 12 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48615"></span>48615</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">High weapon: 5 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48616"></span>48616</td>
+<td class="instruction">DEFB 12</td>
+<td class="comment-1" rowspan="1">Middle weapon: 12 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48617"></span>48617</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Low weapon: 7 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48618"></span>48618</td>
+<td class="instruction">DEFB 21</td>
+<td class="comment-1" rowspan="1">Defeated: 21 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48619"></span>48619</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Weapon ready: no change.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48620"></span>
+<div class="comments">
+<div class="paragraph">
+LAN-FANG.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48620"></span>48620</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Standing: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48621"></span>48621</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Walking: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48622"></span>48622</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">First attack: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48623"></span>48623</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Second attack: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48624"></span>48624</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Third attack: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48625"></span>48625</td>
+<td class="instruction">DEFB 11</td>
+<td class="comment-1" rowspan="1">Crouching: 11 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48626"></span>48626</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">High weapon: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48627"></span>48627</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Middle weapon: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48628"></span>48628</td>
+<td class="instruction">DEFB 11</td>
+<td class="comment-1" rowspan="1">Low weapon: 11 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48629"></span>48629</td>
+<td class="instruction">DEFB 26</td>
+<td class="comment-1" rowspan="1">Defeated: 26 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48630"></span>48630</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Weapon ready: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48631"></span>
+<div class="comments">
+<div class="paragraph">
+PO-CHIN .
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48631"></span>48631</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Standing: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48632"></span>48632</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Walking: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48633"></span>48633</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">First attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48634"></span>48634</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Second attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48635"></span>48635</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Third attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48636"></span>48636</td>
+<td class="instruction">DEFB 15</td>
+<td class="comment-1" rowspan="1">Crouching: 15 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48637"></span>48637</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">High weapon: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48638"></span>48638</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Middle weapon: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48639"></span>48639</td>
+<td class="instruction">DEFB 18</td>
+<td class="comment-1" rowspan="1">Low weapon: 18 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48640"></span>48640</td>
+<td class="instruction">DEFB 22</td>
+<td class="comment-1" rowspan="1">Defeated: 22 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48641"></span>48641</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Weapon ready: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48642"></span>
+<div class="comments">
+<div class="paragraph">
+WEN-HU&#160;&#160;.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48642"></span>48642</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Standing: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48643"></span>48643</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Walking: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48644"></span>48644</td>
+<td class="instruction">DEFB 3</td>
+<td class="comment-1" rowspan="1">First attack: 3 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48645"></span>48645</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Second attack: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48646"></span>48646</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Third attack: 13 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48647"></span>48647</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Crouching: 13 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48648"></span>48648</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">High weapon: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48649"></span>48649</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Middle weapon: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48650"></span>48650</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Low weapon: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48651"></span>48651</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Defeated: 24 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48652"></span>48652</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Weapon ready: 1 pixel down.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48653"></span>
+<div class="comments">
+<div class="paragraph">
+WEI-CHIN.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48653"></span>48653</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Standing: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48654"></span>48654</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Walking: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48655"></span>48655</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">First attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48656"></span>48656</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Second attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48657"></span>48657</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Third attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48658"></span>48658</td>
+<td class="instruction">DEFB 11</td>
+<td class="comment-1" rowspan="1">Crouching: 11 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48659"></span>48659</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">High weapon: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48660"></span>48660</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Middle weapon: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48661"></span>48661</td>
+<td class="instruction">DEFB 11</td>
+<td class="comment-1" rowspan="1">Low weapon: 11 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48662"></span>48662</td>
+<td class="instruction">DEFB 25</td>
+<td class="comment-1" rowspan="1">Defeated: 25 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48663"></span>48663</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Weapon ready: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48664"></span>
+<div class="comments">
+<div class="paragraph">
+MEI-LING.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48664"></span>48664</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Standing: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48665"></span>48665</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Walking: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48666"></span>48666</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">First attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48667"></span>48667</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Second attack: 5 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48668"></span>48668</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Third attack: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48669"></span>48669</td>
+<td class="instruction">DEFB 14</td>
+<td class="comment-1" rowspan="1">Crouching: 14 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48670"></span>48670</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">High weapon: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48671"></span>48671</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Middle weapon: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48672"></span>48672</td>
+<td class="instruction">DEFB 14</td>
+<td class="comment-1" rowspan="1">Low weapon: 14 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48673"></span>48673</td>
+<td class="instruction">DEFB 29</td>
+<td class="comment-1" rowspan="1">Defeated: 29 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48674"></span>48674</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Weapon ready: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48675"></span>
+<div class="comments">
+<div class="paragraph">
+HAN-CHEN.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48675"></span>48675</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Standing: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48676"></span>48676</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Walking: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48677"></span>48677</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">First attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48678"></span>48678</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Second attack: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48679"></span>48679</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Third attack: 13 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48680"></span>48680</td>
+<td class="instruction">DEFB 13</td>
+<td class="comment-1" rowspan="1">Crouching: 13 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48681"></span>48681</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">High weapon: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48682"></span>48682</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Middle weapon: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48683"></span>48683</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Low weapon: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48684"></span>48684</td>
+<td class="instruction">DEFB 23</td>
+<td class="comment-1" rowspan="1">Defeated: 23 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48685"></span>48685</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Weapon ready: 1 pixel up.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48686"></span>
+<div class="comments">
+<div class="paragraph">
+LI-JEN&#160;&#160;.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48686"></span>48686</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Standing: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48687"></span>48687</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Walking: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48688"></span>48688</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">First attack: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48689"></span>48689</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Second attack: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48690"></span>48690</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Third attack: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48691"></span>48691</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Crouching: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48692"></span>48692</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">High weapon: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48693"></span>48693</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Middle weapon: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48694"></span>48694</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Low weapon: 2 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48695"></span>48695</td>
+<td class="instruction">DEFB 27</td>
+<td class="comment-1" rowspan="1">Defeated: 27 pixels down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48696"></span>48696</td>
+<td class="instruction">DEFB 2</td>
+<td class="comment-1" rowspan="1">Weapon ready: 2 pixels down.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48521.html">48521</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48609">Map</a></td>
+<td class="next">
+Next: <a href="48697.html">48697</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/BDE1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

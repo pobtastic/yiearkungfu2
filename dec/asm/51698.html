@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 51698</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 51698. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 51698" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 51698. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51698.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51698.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 51698",
+"name": "Yie Ar Kung Fu 2: Routine at 51698",
+"description": "Yie Ar Kung Fu 2: Routine at 51698. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51698.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51698"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/51698.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51676.html">51676</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51698">Map</a></td>
+<td class="next">
+Next: <a href="51716.html">51716</a>
+</td>
+</tr>
+</table>
+<div class="description">51698: Clear Energy Icons</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="51646.html">Add_Energy_Refill</a> and <a href="56297.html">Handler_Energy_Refill</a>.
+</div>
+<div class="paragraph">
+Prints spaces over the energy icons.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Energy_Icons</td>
+<td class="address-2"><span id="51698"></span>51698</td>
+<td class="instruction">LD HL,535</td>
+<td class="comment-1" rowspan="2">Call <a href="55974.html">Set_Print_Position</a> for column 2 on row 23.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51701"></span>51701</td>
+<td class="instruction">CALL <a href="55974.html">Set_Print_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51704"></span>51704</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">Set a counter of 5 spaces in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51706"></span>
+<div class="comments">
+<div class="paragraph">
+There can be five icons at most, so this covers all of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Energy_Icons_Loop</td>
+<td class="address-2"><span id="51706"></span>51706</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the space counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51707"></span>51707</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="2">Call <a href="55985.html">Print_Character</a> to print a space.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51709"></span>51709</td>
+<td class="instruction">CALL <a href="55985.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51712"></span>51712</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the space counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51713"></span>51713</td>
+<td class="instruction">DJNZ <a href="51698.html#51706">Clear_Energy_Icons_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="51698.html#51706">Clear_Energy_Icons_Loop</a> until all of them are printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51715"></span>51715</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51676.html">51676</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51698">Map</a></td>
+<td class="next">
+Next: <a href="51716.html">51716</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/C9F2.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

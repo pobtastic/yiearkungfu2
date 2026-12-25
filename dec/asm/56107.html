@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Routine at 56107</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Routine at 56107. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Routine at 56107" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Routine at 56107. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/56107.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/56107.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Routine at 56107",
+"name": "Yie Ar Kung Fu 2: Routine at 56107",
+"description": "Yie Ar Kung Fu 2: Routine at 56107. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/56107.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 56107"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/56107.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56106.html">56106</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56107">Map</a></td>
+<td class="next">
+Next: <a href="56207.html">56207</a>
+</td>
+</tr>
+</table>
+<div class="description">56107: New Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="44200.html">Controller_Menu</a>, <a href="45571.html">End_Fight</a> and <a href="54208.html">Handler_Game_Keys</a>.
+</div>
+<div class="paragraph">
+Starts a new game. The main loop at <a href="56107.html#56166">Main_Loop</a> runs until the section ends.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">New_Game</td>
+<td class="address-2"><span id="56107"></span>56107</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="3">Write 0 to both bytes of *<a href="53574.html">Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56108"></span>56108</td>
+<td class="instruction">LD (53574),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56111"></span>56111</td>
+<td class="instruction">LD (53575),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56114"></span>56114</td>
+<td class="instruction">LD (56071),A</td>
+<td class="comment-1" rowspan="1">Write 0 to *<a href="56071.html">CurrentStage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56117"></span>56117</td>
+<td class="instruction">LD (50614),A</td>
+<td class="comment-1" rowspan="3">Write 0 to *<a href="50614.html">EnergyRefillFlag</a>, *<a href="50613.html">EnergyIconsCollected</a> and *<a href="50612.html">EnergyRefillsEarned</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56120"></span>56120</td>
+<td class="instruction">LD (50613),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56123"></span>56123</td>
+<td class="instruction">LD (50612),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56126"></span>56126</td>
+<td class="instruction">LD (45446),A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="45446.html">FirstExtraLifeFlag</a> and *<a href="45447.html">SecondExtraLifeFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56129"></span>56129</td>
+<td class="instruction">LD (45447),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56132"></span>56132</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="45445.html">Lives</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56134"></span>56134</td>
+<td class="instruction">LD (45445),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56137"></span>56137</td>
+<td class="instruction">CALL <a href="46308.html">Select_Players</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46308.html">Select_Players</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56140"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="45571.html">End_Fight</a>.
+</div>
+<div class="paragraph">
+Each stage starts from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">New_Game_NextStage</td>
+<td class="address-2"><span id="56140"></span>56140</td>
+<td class="instruction">SUB A</td>
+<td class="comment-1" rowspan="2">Call <a href="44230.html">Clear_Screen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56141"></span>56141</td>
+<td class="instruction">CALL <a href="44230.html">Clear_Screen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56144"></span>56144</td>
+<td class="instruction">CALL <a href="53117.html">Reset_Energy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53117.html">Reset_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56147"></span>56147</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="56070.html">CurrentSection</a>, so that the next section is the first one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56149"></span>56149</td>
+<td class="instruction">LD (56070),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56152"></span>56152</td>
+<td class="instruction">CALL <a href="45527.html">Start_TwoPlayer_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45527.html">Start_TwoPlayer_Game</a>. This doesn't come back here for a two-player game.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56155"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="45527.html">Start_TwoPlayer_Game</a>.
+</div>
+<div class="paragraph">
+The two-player game joins in here. The routines which end a fight jump out from the middle of a call, so the stack has to be reset.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">New_Game_Fight</td>
+<td class="address-2"><span id="56155"></span>56155</td>
+<td class="instruction">LD HL,65535</td>
+<td class="comment-1" rowspan="2">Point the stack pointer at 65535.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56158"></span>56158</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56159"></span>56159</td>
+<td class="instruction">CALL <a href="46408.html">Initialise_Weapon</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46408.html">Initialise_Weapon</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56162"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="53303.html">Start_Next_Section</a> takes two return addresses off the stack, so there has to be something extra there for it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56162"></span>56162</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash a spare value on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56163"></span>56163</td>
+<td class="instruction">CALL <a href="53303.html">Start_Next_Section</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53303.html">Start_Next_Section</a>. This goes straight on to the main loop.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56166"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="53303.html">Start_Next_Section</a>.
+</div>
+<div class="paragraph">
+This is the main loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Main_Loop</td>
+<td class="address-2"><span id="56166"></span>56166</td>
+<td class="instruction">CALL <a href="53126.html">Draw_Energy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53126.html">Draw_Energy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56169"></span>56169</td>
+<td class="instruction">CALL <a href="54208.html">Handler_Game_Keys</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54208.html">Handler_Game_Keys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56172"></span>56172</td>
+<td class="instruction">CALL <a href="44947.html">Handler_Bowl</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44947.html">Handler_Bowl</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56175"></span>56175</td>
+<td class="instruction">CALL <a href="50636.html">Handler_Small_Enemies</a></td>
+<td class="comment-1" rowspan="1">Call <a href="50636.html">Handler_Small_Enemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56178"></span>56178</td>
+<td class="instruction">CALL <a href="49465.html">Handler_Opponent</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49465.html">Handler_Opponent</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56181"></span>56181</td>
+<td class="instruction">CALL <a href="47537.html">Handler_Weapon</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47537.html">Handler_Weapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56184"></span>56184</td>
+<td class="instruction">CALL <a href="54670.html">Handler_Player</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54670.html">Handler_Player</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56187"></span>56187</td>
+<td class="instruction">CALL <a href="51929.html">Draw_Sprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51929.html">Draw_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56190"></span>56190</td>
+<td class="instruction">CALL <a href="51276.html">Handler_Player_Attack</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51276.html">Handler_Player_Attack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56193"></span>56193</td>
+<td class="instruction">CALL <a href="56297.html">Handler_Energy_Refill</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56297.html">Handler_Energy_Refill</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56196"></span>56196</td>
+<td class="instruction">CALL <a href="56063.html">Wait_For_Frame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56063.html">Wait_For_Frame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56199"></span>56199</td>
+<td class="instruction">LD A,(54540)</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="56107.html#56166">Main_Loop</a> until the player is defeated.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56202"></span>56202</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56203"></span>56203</td>
+<td class="instruction">JR Z,<a href="56107.html#56166">Main_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56205"></span>56205</td>
+<td class="instruction">JR <a href="56239.html">Player_Defeated</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="56239.html">Player_Defeated</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/yiearkungfu/dec/asm/29468.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu/dec/asm/58252.html">Yie Ar Kung-Fu</a></li>
+<li><a href="/yiearkungfu128k/dec/asm/43946.html">Yie Ar Kung-Fu 128K</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56106.html">56106</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56107">Map</a></td>
+<td class="next">
+Next: <a href="56207.html">56207</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/DB2B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

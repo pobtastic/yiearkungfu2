@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Data at 47240</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Data at 47240. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Data at 47240" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Data at 47240. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47240.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47240.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Data at 47240",
+"name": "Yie Ar Kung Fu 2: Data at 47240",
+"description": "Yie Ar Kung Fu 2: Data at 47240. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47240.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 47240"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/asm/47240.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47163.html">47163</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47240">Map</a></td>
+<td class="next">
+Next: <a href="47256.html">47256</a>
+</td>
+</tr>
+</table>
+<div class="description">47240: Jump Table: Start Weapon</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The routine which starts the weapon for each opponent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JumpTable_StartWeapon</td>
+<td class="address-1"><span id="47240"></span>47240</td>
+<td class="instruction">DEFW <a href="47083.html">StartAttack_Pigtail</a></td>
+<td class="comment-1" rowspan="1"><a href="47083.html">StartAttack_Pigtail</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47242"></span>47242</td>
+<td class="instruction">DEFW <a href="47258.html">Start_Fan</a></td>
+<td class="comment-1" rowspan="1"><a href="47258.html">Start_Fan</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47244"></span>47244</td>
+<td class="instruction">DEFW <a href="47292.html">Start_Breath</a></td>
+<td class="comment-1" rowspan="1"><a href="47292.html">Start_Breath</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47246"></span>47246</td>
+<td class="instruction">DEFW <a href="47326.html">Start_Mask</a></td>
+<td class="comment-1" rowspan="1"><a href="47326.html">Start_Mask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47248"></span>47248</td>
+<td class="instruction">DEFW <a href="47352.html">Start_Boomerang</a></td>
+<td class="comment-1" rowspan="1"><a href="47352.html">Start_Boomerang</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47250"></span>47250</td>
+<td class="instruction">DEFW <a href="47381.html">Start_Knife</a></td>
+<td class="comment-1" rowspan="1"><a href="47381.html">Start_Knife</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47252"></span>47252</td>
+<td class="instruction">DEFW <a href="47408.html">Start_Bomb</a></td>
+<td class="comment-1" rowspan="1"><a href="47408.html">Start_Bomb</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47254"></span>47254</td>
+<td class="instruction">DEFW <a href="47460.html">Start_Lightning</a></td>
+<td class="comment-1" rowspan="1"><a href="47460.html">Start_Lightning</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47163.html">47163</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47240">Map</a></td>
+<td class="next">
+Next: <a href="47256.html">47256</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../../asm/B888.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>
