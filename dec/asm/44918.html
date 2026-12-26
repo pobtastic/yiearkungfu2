@@ -93,7 +93,7 @@ Next: <a href="44947.html">44947</a>
 </td>
 </tr>
 </table>
-<div class="description">44918: Initialise Bowl</div>
+<div class="description">44918: Initialise Noodles</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,16 +102,16 @@ Next: <a href="44947.html">44947</a>
 Used by the routine at <a href="53303.html">Start_Next_Section</a>.
 </div>
 <div class="paragraph">
-Resets the bowl ready for the next section, and picks the random number which it waits for.
+Resets the noodles ready for the next section, and picks the random number which they wait for.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Initialise_Bowl</td>
+<td class="asm-label">Initialise_Noodles</td>
 <td class="address-2"><span id="44918"></span>44918</td>
 <td class="instruction">SUB A</td>
-<td class="comment-1" rowspan="5">Write 0 to *<a href="44911.html">BowlActiveFlag</a>, *<a href="44915.html">BowlAllowedFlag</a>, *<a href="44916.html">BowlUsedFlag</a> and *<a href="44917.html">InvincibilityTimer</a>.</td>
+<td class="comment-1" rowspan="5">Write 0 to *<a href="44911.html">NoodlesActiveFlag</a>, *<a href="44915.html">NoodlesAllowedFlag</a>, *<a href="44916.html">NoodlesUsedFlag</a> and *<a href="44917.html">InvincibilityTimer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -137,7 +137,7 @@ Resets the bowl ready for the next section, and picks the random number which it
 <td class="asm-label"></td>
 <td class="address-1"><span id="44931"></span>44931</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="2">Write 255 to *<a href="44913.html">BowlTimer</a>.</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="44913.html">NoodlesTimer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,7 +148,7 @@ Resets the bowl ready for the next section, and picks the random number which it
 <td class="asm-label"></td>
 <td class="address-1"><span id="44935"></span>44935</td>
 <td class="instruction">LD A,50</td>
-<td class="comment-1" rowspan="2">Write 50 to *<a href="44912.html">BowlVerticalPosition</a>.</td>
+<td class="comment-1" rowspan="2">Write 50 to *<a href="44912.html">NoodlesVerticalPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -159,7 +159,7 @@ Resets the bowl ready for the next section, and picks the random number which it
 <td class="asm-label"></td>
 <td class="address-1"><span id="44940"></span>44940</td>
 <td class="instruction">CALL <a href="50974.html">Random_Number</a></td>
-<td class="comment-1" rowspan="2">Call <a href="50974.html">Random_Number</a> and write the result to *<a href="44914.html">BowlRandomMatch</a>.</td>
+<td class="comment-1" rowspan="2">Call <a href="50974.html">Random_Number</a> and write the result to *<a href="44914.html">NoodlesRandomMatch</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

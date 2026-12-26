@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Yie Ar Kung Fu 2: Trivia</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yie Ar Kung Fu 2: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Yie Ar Kung Fu 2: Trivia" />
+<meta property="og:description" content="Yie Ar Kung Fu 2: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/reference/facts.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/reference/facts.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Yie Ar Kung Fu 2: Trivia",
+"name": "Yie Ar Kung Fu 2: Trivia",
+"description": "Yie Ar Kung Fu 2: Trivia. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Yie Ar Kung Fu 2",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/reference/facts.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Yie Ar Kung Fu 2"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Trivia"
+,"item": "https://skoolkit.arcadegeek.co.uk/yiearkungfu2/reference/facts.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Facts">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Trivia</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#noodles">Noodles</a></li>
+<li><a href="#knockBack">Only Knocked To The Right</a></li>
+<li><a href="#invisibleMask">The Invisible Mask</a></li>
+<li><a href="#breath">Breath Doesn't Hurt</a></li>
+<li><a href="#harderHits">Harder Hits</a></li>
+<li><a href="#extraLives">Only Two Extra Lives</a></li>
+<li><a href="#lastZero">The Last Zero</a></li>
+<li><a href="#secondPlayer">Choosing The Second Player</a></li>
+<li><a href="#unusedVictory">The Unused Victory</a></li>
+</ul>
+<div><span id="noodles"></span></div>
+<div class="box box-1">
+<div class="box-title">Noodles</div>
+<div class="paragraph">
+A bowl of <a href="../graphics/graphics.html#noodles">noodles</a> sometimes appears during a fight.
+Jump up to it, and the opponent can't hurt the player until <a href="../asm/AF75.html">InvincibilityTimer</a> has counted
+down from C8. The border is blue for as long as it lasts.
+</div>
+<div class="paragraph">
+It isn't easy to find:
+<ul class="">
+<li>It's only in the one-player game.</li>
+<li>The player has to hit the opponent first.</li>
+<li>After that, there's a one in 0100 chance on each turn of the main loop.</li>
+<li>It only appears once in each fight, and it doesn't wait for long.</li>
+</ul>
+</div>
+</div>
+<div><span id="knockBack"></span></div>
+<div class="box box-2">
+<div class="box-title">Only Knocked To The Right</div>
+<div class="paragraph">
+Hitting an opponent is meant to push the player back by 08 pixels. This works
+if the player is facing left, but not if they are facing right.
+</div>
+<div class="paragraph">
+To move left, <a href="../asm/B397.html">Knock_Player_Back</a> adds a negative number to the position. That always sets
+the carry flag, which the routine takes to mean that the player has gone off the
+right of the screen, so it gives up without moving them.
+</div>
+</div>
+<div><span id="invisibleMask"></span></div>
+<div class="box box-1">
+<div class="box-title">The Invisible Mask</div>
+<div class="paragraph">
+Wen-Hu's <a href="../graphics/graphics.html#mask">mask</a> flickers because <a href="../asm/BA5B.html">Move_Mask</a> hides it on every
+other move. It's only hidden, though. It can still hit the player when it isn't
+there to be seen.
+</div>
+</div>
+<div><span id="breath"></span></div>
+<div class="box box-2">
+<div class="box-title">Breath Doesn't Hurt</div>
+<div class="paragraph">
+Po-Chin's <a href="../graphics/graphics.html#breath">breath</a> is the only weapon which doesn't take
+any energy. <a href="../asm/BA31.html">Move_Breath</a> stops the player from moving for a while instead.
+</div>
+</div>
+<div><span id="harderHits"></span></div>
+<div class="box box-1">
+<div class="box-title">Harder Hits</div>
+<div class="paragraph">
+A hit takes more energy as the game goes on. <a href="../asm/C565.html">Reduce_Player_Energy</a> takes 06 units in the
+first fight, and one more for each stage after that, up to 0F. Full energy is
+58 units. A hit during a walk is always 07 units.
+</div>
+</div>
+<div><span id="extraLives"></span></div>
+<div class="box box-2">
+<div class="box-title">Only Two Extra Lives</div>
+<div class="paragraph">
+There's an extra life at 20,000 points and another at 50,000, but that's all.
+<a href="../asm/D06D.html">Add_Points</a> remembers that each one has been given, and there aren't any more.
+</div>
+</div>
+<div><span id="lastZero"></span></div>
+<div class="box box-1">
+<div class="box-title">The Last Zero</div>
+<div class="paragraph">
+Every score ends in zero, so the game doesn't store it. The score at <a href="../asm/D146.html">Score</a> is
+only four digits long, in two bytes.
+</div>
+</div>
+<div><span id="secondPlayer"></span></div>
+<div class="box box-2">
+<div class="box-title">Choosing The Second Player</div>
+<div class="paragraph">
+In a two-player game, the second player controls one of the opponents. Only
+the first three can be chosen: Yen-Pei, Lan-Fang and Po-Chin.
+</div>
+</div>
+<div><span id="unusedVictory"></span></div>
+<div class="box box-1">
+<div class="box-title">The Unused Victory</div>
+<div class="paragraph">
+The routine at <a href="../asm/DB8F.html">DB91</a> shows the player's victory animation on its own,
+but nothing uses it. The end of a fight is handled by <a href="../asm/C06C.html">Hit_Opponent</a> instead.
+</div>
+<div class="paragraph">
+There are also five returns in a row at <a href="../asm/DB01.html">DB01</a>, which nothing uses either.
+</div>
+</div>
+<footer>
+<div class="release">Yie Ar Kung Fu 2 RAM disassembly 20261225</div>
+<div class="copyright">&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/yiearkungfu2/">Source code</a>.</div>
+<div><a href="../dec/reference/facts.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

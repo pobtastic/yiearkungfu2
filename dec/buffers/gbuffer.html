@@ -96,7 +96,7 @@
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23734.html">Table: Sprite Positions</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The state of each of the 16 sprites. The first few are always used for the same thing: the second is the bowl, the third is the player, the fourth is the opponent and the sixth is the weapon. During a walk, the small enemies use the four from the fifth onwards. The lower numbers are drawn in front of the higher ones. The redraw state is only used by <a href="../asm/51929.html">Draw_Sprites</a>, and is 64 while the sprite is part of the area being redrawn, or 128 when it is finished.
+The state of each of the 16 sprites. The first few are always used for the same thing: the second is the noodles, the third is the player, the fourth is the opponent and the sixth is the weapon. During a walk, the small enemies use the four from the fifth onwards. The lower numbers are drawn in front of the higher ones. The redraw state is only used by <a href="../asm/51929.html">Draw_Sprites</a>, and is 64 while the sprite is part of the area being redrawn, or 128 when it is finished.
 </div>
 </div>
 </td>
@@ -201,10 +201,10 @@ Is 1 until fire has been let go in a jump. A flying kick can't start until then.
 <td class="map-g"><span id="44911"></span><a href="../asm/44911.html">44911</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44911.html">Bowl Active Flag</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44911.html">Noodles Active Flag</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Is 1 when the bowl is on the screen.
+Is 1 when the noodles are on the screen.
 </div>
 </div>
 </td>
@@ -213,10 +213,10 @@ Is 1 when the bowl is on the screen.
 <td class="map-g"><span id="44912"></span><a href="../asm/44912.html">44912</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44912.html">Bowl Vertical Position</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44912.html">Noodles Vertical Position</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Counts up as the bowl moves down the screen, and stops at 100.
+Counts up as the noodles move down the screen, and stops at 100.
 </div>
 </div>
 </td>
@@ -225,10 +225,10 @@ Counts up as the bowl moves down the screen, and stops at 100.
 <td class="map-g"><span id="44913"></span><a href="../asm/44913.html">44913</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44913.html">Bowl Timer</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44913.html">Noodles Timer</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Counts down until the bowl disappears, once it has stopped moving.
+Counts down until the noodles disappear, once they have stopped moving.
 </div>
 </div>
 </td>
@@ -237,10 +237,10 @@ Counts down until the bowl disappears, once it has stopped moving.
 <td class="map-g"><span id="44914"></span><a href="../asm/44914.html">44914</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44914.html">Bowl Random Match</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44914.html">Noodles Random Match</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-A random number, the bowl appears when another one matches it.
+A random number, the noodles appear when another one matches it.
 </div>
 </div>
 </td>
@@ -249,10 +249,10 @@ A random number, the bowl appears when another one matches it.
 <td class="map-g"><span id="44915"></span><a href="../asm/44915.html">44915</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44915.html">Bowl Allowed Flag</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44915.html">Noodles Allowed Flag</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The bowl can only appear after the player has hit the opponent, which sets this flag.
+The noodles can only appear after the player has hit the opponent, which sets this flag.
 </div>
 </div>
 </td>
@@ -261,10 +261,10 @@ The bowl can only appear after the player has hit the opponent, which sets this 
 <td class="map-g"><span id="44916"></span><a href="../asm/44916.html">44916</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44916.html">Bowl Used Flag</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44916.html">Noodles Used Flag</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Is 1 when the bowl has already gone in this fight, as there is only one.
+Is 1 when the noodles have already gone in this fight, as they only appear once.
 </div>
 </div>
 </td>

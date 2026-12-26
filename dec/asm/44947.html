@@ -93,7 +93,7 @@ Next: <a href="45094.html">45094</a>
 </td>
 </tr>
 </table>
-<div class="description">44947: Handler: Bowl</div>
+<div class="description">44947: Handler: Noodles</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,13 +102,13 @@ Next: <a href="45094.html">45094</a>
 Used by the routine at <a href="56107.html">New_Game</a>.
 </div>
 <div class="paragraph">
-Makes the bowl appear in one-player fights, and moves it down to the middle of the screen. If the player jumps up to it, they can't be hit until *<a href="44917.html">InvincibilityTimer</a> has counted down to 0.
+Makes the noodles appear in one-player fights, and moves them down to the middle of the screen. If the player jumps up to them, they can't be hit until *<a href="44917.html">InvincibilityTimer</a> has counted down to 0.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bowl</td>
+<td class="asm-label">Handler_Noodles</td>
 <td class="address-2"><span id="44947"></span>44947</td>
 <td class="instruction">LD A,(56070)</td>
 <td class="comment-1" rowspan="3">Return if *<a href="56070.html">CurrentSection</a> is not 3, as this isn't a fight.</td>
@@ -127,7 +127,7 @@ Makes the bowl appear in one-player fights, and moves it down to the middle of t
 <td class="asm-label"></td>
 <td class="address-1"><span id="44953"></span>44953</td>
 <td class="instruction">LD A,(44917)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="44947.html#44970">Handler_Bowl_TestAllowed</a> if *<a href="44917.html">InvincibilityTimer</a> is 0.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44947.html#44970">Handler_Noodles_TestAllowed</a> if *<a href="44917.html">InvincibilityTimer</a> is 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -137,7 +137,7 @@ Makes the bowl appear in one-player fights, and moves it down to the middle of t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44957"></span>44957</td>
-<td class="instruction">JR Z,<a href="44947.html#44970">Handler_Bowl_TestAllowed</a></td>
+<td class="instruction">JR Z,<a href="44947.html#44970">Handler_Noodles_TestAllowed</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -187,13 +187,13 @@ The player can't be hit at the moment.
 <span id="44970"></span>
 <div class="comments">
 <div class="paragraph">
-See if the bowl can be used.
+See if the noodles can be used.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bowl_TestAllowed</td>
+<td class="asm-label">Handler_Noodles_TestAllowed</td>
 <td class="address-2"><span id="44970"></span>44970</td>
 <td class="instruction">LD A,(56106)</td>
 <td class="comment-1" rowspan="3">Return if this is a two-player game.</td>
@@ -212,7 +212,7 @@ See if the bowl can be used.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44975"></span>44975</td>
 <td class="instruction">LD A,(44915)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="44915.html">BowlAllowedFlag</a> is not set, as the opponent hasn't been hit yet.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="44915.html">NoodlesAllowedFlag</a> is not set, as the opponent hasn't been hit yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -228,7 +228,7 @@ See if the bowl can be used.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44980"></span>44980</td>
 <td class="instruction">LD A,(44916)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="44916.html">BowlUsedFlag</a> is set, as the bowl has already been used.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="44916.html">NoodlesUsedFlag</a> is set, as the noodles have already been used.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -244,7 +244,7 @@ See if the bowl can be used.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44985"></span>44985</td>
 <td class="instruction">LD A,(44911)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45005">Handler_Bowl_Move</a> if the bowl is on the screen.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45005">Handler_Noodles_Move</a> if the noodles are on the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -254,7 +254,7 @@ See if the bowl can be used.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44989"></span>44989</td>
-<td class="instruction">JR NZ,<a href="44947.html#45005">Handler_Bowl_Move</a></td>
+<td class="instruction">JR NZ,<a href="44947.html#45005">Handler_Noodles_Move</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,7 +271,7 @@ See if the bowl can be used.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44995"></span>44995</td>
 <td class="instruction">LD A,(44914)</td>
-<td class="comment-1" rowspan="3">Return if this doesn't match *<a href="44914.html">BowlRandomMatch</a>, which is a one in 256 chance.</td>
+<td class="comment-1" rowspan="3">Return if this doesn't match *<a href="44914.html">NoodlesRandomMatch</a>, which is a one in 256 chance.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -287,7 +287,7 @@ See if the bowl can be used.
 <td class="asm-label"></td>
 <td class="address-1"><span id="45000"></span>45000</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Write 1 to *<a href="44911.html">BowlActiveFlag</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="44911.html">NoodlesActiveFlag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -299,16 +299,16 @@ See if the bowl can be used.
 <span id="45005"></span>
 <div class="comments">
 <div class="paragraph">
-Move the bowl. It flickers, as it is only shown on every other turn.
+Move the noodles. They flicker, as they are only shown on every other turn.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bowl_Move</td>
+<td class="asm-label">Handler_Noodles_Move</td>
 <td class="address-2"><span id="45005"></span>45005</td>
 <td class="instruction">LD A,128</td>
-<td class="comment-1" rowspan="2">Set the bowl's horizontal position to 128, which is the middle of the screen.</td>
+<td class="comment-1" rowspan="2">Set the noodles' horizontal position to 128, which is the middle of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -319,7 +319,7 @@ Move the bowl. It flickers, as it is only shown on every other turn.
 <td class="asm-label"></td>
 <td class="address-1"><span id="45010"></span>45010</td>
 <td class="instruction">LD A,(44912)</td>
-<td class="comment-1" rowspan="2">Copy *<a href="44912.html">BowlVerticalPosition</a> to the bowl's sprite.</td>
+<td class="comment-1" rowspan="2">Copy *<a href="44912.html">NoodlesVerticalPosition</a> to the noodles' sprite.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -330,13 +330,13 @@ Move the bowl. It flickers, as it is only shown on every other turn.
 <td class="asm-label"></td>
 <td class="address-1"><span id="45016"></span>45016</td>
 <td class="instruction">LD B,33</td>
-<td class="comment-1" rowspan="1">Set <span class="register">B</span> to <a href="35615.html">Graphics_Bowl</a>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">B</span> to <a href="35615.html">Graphics_Noodles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45018"></span>45018</td>
 <td class="instruction">LD A,(23750)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45026">Handler_Bowl_SetFrame</a> if the bowl was hidden on the last turn.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45026">Handler_Noodles_SetFrame</a> if the noodles were hidden on the last turn.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -346,29 +346,29 @@ Move the bowl. It flickers, as it is only shown on every other turn.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45022"></span>45022</td>
-<td class="instruction">JR Z,<a href="44947.html#45026">Handler_Bowl_SetFrame</a></td>
+<td class="instruction">JR Z,<a href="44947.html#45026">Handler_Noodles_SetFrame</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45024"></span>45024</td>
 <td class="instruction">LD B,0</td>
-<td class="comment-1" rowspan="1">Hide the bowl on this turn instead.</td>
+<td class="comment-1" rowspan="1">Hide the noodles on this turn instead.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="45026"></span>
 <div class="comments">
 <div class="paragraph">
-This is either the bowl or nothing, for the flicker.
+This is either the noodles or nothing, for the flicker.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bowl_SetFrame</td>
+<td class="asm-label">Handler_Noodles_SetFrame</td>
 <td class="address-2"><span id="45026"></span>45026</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="2">Write the bowl's sprite ID.</td>
+<td class="comment-1" rowspan="2">Write the noodles' sprite ID.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -379,7 +379,7 @@ This is either the bowl or nothing, for the flicker.
 <td class="asm-label"></td>
 <td class="address-1"><span id="45030"></span>45030</td>
 <td class="instruction">LD A,(44912)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45042">Handler_Bowl_Wait</a> if the bowl has stopped moving down.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44947.html#45042">Handler_Noodles_Wait</a> if the noodles have stopped moving down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -389,13 +389,13 @@ This is either the bowl or nothing, for the flicker.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45035"></span>45035</td>
-<td class="instruction">JR Z,<a href="44947.html#45042">Handler_Bowl_Wait</a></td>
+<td class="instruction">JR Z,<a href="44947.html#45042">Handler_Noodles_Wait</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45037"></span>45037</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="2">Move the bowl down by one pixel.</td>
+<td class="comment-1" rowspan="2">Move the noodles down by one pixel.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -413,16 +413,16 @@ This is either the bowl or nothing, for the flicker.
 <span id="45042"></span>
 <div class="comments">
 <div class="paragraph">
-The bowl waits here for the player to jump up to it.
+The noodles wait here for the player to jump up to them.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bowl_Wait</td>
+<td class="asm-label">Handler_Noodles_Wait</td>
 <td class="address-2"><span id="45042"></span>45042</td>
 <td class="instruction">LD A,(44913)</td>
-<td class="comment-1" rowspan="4">Decrease *<a href="44913.html">BowlTimer</a> by one, and jump to <a href="44947.html#45063">Handler_Bowl_TestPlayer</a> if it isn't 0 yet.</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="44913.html">NoodlesTimer</a> by one, and jump to <a href="44947.html#45063">Handler_Noodles_TestPlayer</a> if it isn't 0 yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -437,23 +437,23 @@ The bowl waits here for the player to jump up to it.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45049"></span>45049</td>
-<td class="instruction">JR NZ,<a href="44947.html#45063">Handler_Bowl_TestPlayer</a></td>
+<td class="instruction">JR NZ,<a href="44947.html#45063">Handler_Noodles_TestPlayer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="45051"></span>
 <div class="comments">
 <div class="paragraph">
-The bowl has been collected, or it has been there for too long.
+The noodles have been collected, or they have been there for too long.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bowl_Remove</td>
+<td class="asm-label">Handler_Noodles_Remove</td>
 <td class="address-2"><span id="45051"></span>45051</td>
 <td class="instruction">SUB A</td>
-<td class="comment-1" rowspan="3">Write 0 to *<a href="44911.html">BowlActiveFlag</a> and the bowl's sprite ID.</td>
+<td class="comment-1" rowspan="3">Write 0 to *<a href="44911.html">NoodlesActiveFlag</a> and the noodles' sprite ID.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -469,7 +469,7 @@ The bowl has been collected, or it has been there for too long.
 <td class="asm-label"></td>
 <td class="address-1"><span id="45058"></span>45058</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="2">Write 1 to *<a href="44916.html">BowlUsedFlag</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="44916.html">NoodlesUsedFlag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -487,13 +487,13 @@ The bowl has been collected, or it has been there for too long.
 <span id="45063"></span>
 <div class="comments">
 <div class="paragraph">
-See if the player has reached the bowl.
+See if the player has reached the noodles.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bowl_TestPlayer</td>
+<td class="asm-label">Handler_Noodles_TestPlayer</td>
 <td class="address-2"><span id="45063"></span>45063</td>
 <td class="instruction">LD A,(23769)</td>
 <td class="comment-1" rowspan="3">Return if the player isn't high enough.</td>
@@ -523,7 +523,7 @@ See if the player has reached the bowl.
 <td class="asm-label"></td>
 <td class="address-1"><span id="45074"></span>45074</td>
 <td class="instruction">CP 124</td>
-<td class="comment-1" rowspan="4">Return if the player isn't lined up with the bowl.</td>
+<td class="comment-1" rowspan="4">Return if the player isn't lined up with the noodles.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -570,8 +570,8 @@ See if the player has reached the bowl.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45092"></span>45092</td>
-<td class="instruction">JR <a href="44947.html#45051">Handler_Bowl_Remove</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="44947.html#45051">Handler_Bowl_Remove</a>.</td>
+<td class="instruction">JR <a href="44947.html#45051">Handler_Noodles_Remove</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44947.html#45051">Handler_Noodles_Remove</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
