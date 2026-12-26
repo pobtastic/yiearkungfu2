@@ -11,7 +11,7 @@
 [Config]
 Expand=#INCLUDE(Expand)
 HtmlWriterClass=:linking.YieArKungFuHtmlWriter
-RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;facts.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
 GameDir=yiearkungfu2
 
 [Game]

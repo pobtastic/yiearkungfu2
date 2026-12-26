@@ -279,12 +279,12 @@ enemy. The graphics are at #R$8ACF.
 | #UDGARRAY2,$47,,$02($8AE9-$8AFA-$01-$10){,,$20,$16}(impact-2) }
 UDGTABLE#
 
-[Graphics:bowl:Bowl]
-This makes the player safe from the opponent for a while. The graphic is at
-#R$8B1F, and it is moved by #R$AF93.
+[Graphics:noodles:Noodles]
+These make the player safe from the opponent for a while. The graphic is at
+#R$8B1F, and they are moved by #R$AF93.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(bowl) }
+{ #UDGARRAY2,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(noodles) }
 UDGTABLE#
 
 [Graphics:energy-icons:Energy Icons]

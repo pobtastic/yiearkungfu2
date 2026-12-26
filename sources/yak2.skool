@@ -295,7 +295,7 @@ i$5B00 DEFB $00,$00,$00,$00,$00,$00,$00,$00
 ; Table: Sprite Positions
 ;
 ; The state of each of the #N$10 sprites. The first few are always used
-; for the same thing: the second is the bowl, the third is the player, the
+; for the same thing: the second is the noodles, the third is the player, the
 ; fourth is the opponent and the sixth is the weapon. During a walk, the small
 ; enemies use the four from the fifth onwards. The lower numbers are drawn in
 ; front of the higher ones. The redraw state is only used by #R$CAD9, and is
@@ -1856,11 +1856,11 @@ b$8AFF DEFB $02      ; Width in bytes.
  $8B1B DEFB $17,$80  ;
  $8B1D DEFB $02,$00  ; }
 
-; Graphics: Bowl
-@label=Graphics_Bowl
+; Graphics: Noodles
+@label=Graphics_Noodles
 b$8B1F DEFB $02      ; Width in bytes.
  $8B20 DEFB $0F      ; Height in pixels.
- $8B21 DEFB $04,$80  ; {#UDGARRAY2,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(bowl)
+ $8B21 DEFB $04,$80  ; {#UDGARRAY2,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(noodles)
  $8B23 DEFB $42,$40  ;
  $8B25 DEFB $62,$40  ;
  $8B27 DEFB $34,$80  ;
@@ -4864,42 +4864,42 @@ g$AF6D DEFB $00
 @label=FireHeldFlag
 g$AF6E DEFB $00
 
-; Bowl Active Flag
+; Noodles Active Flag
 ;
-; Is #N$01 when the bowl is on the screen.
-@label=BowlActiveFlag
+; Is #N$01 when the noodles are on the screen.
+@label=NoodlesActiveFlag
 g$AF6F DEFB $00
 
-; Bowl Vertical Position
+; Noodles Vertical Position
 ;
-; Counts up as the bowl moves down the screen, and stops at #N$64.
-@label=BowlVerticalPosition
+; Counts up as the noodles move down the screen, and stops at #N$64.
+@label=NoodlesVerticalPosition
 g$AF70 DEFB $32
 
-; Bowl Timer
+; Noodles Timer
 ;
-; Counts down until the bowl disappears, once it has stopped moving.
-@label=BowlTimer
+; Counts down until the noodles disappear, once they have stopped moving.
+@label=NoodlesTimer
 g$AF71 DEFB $FF
 
-; Bowl Random Match
+; Noodles Random Match
 ;
-; A random number, the bowl appears when another one matches it.
-@label=BowlRandomMatch
+; A random number, the noodles appear when another one matches it.
+@label=NoodlesRandomMatch
 g$AF72 DEFB $00
 
-; Bowl Allowed Flag
+; Noodles Allowed Flag
 ;
-; The bowl can only appear after the player has hit the opponent, which
+; The noodles can only appear after the player has hit the opponent, which
 ; sets this flag.
-@label=BowlAllowedFlag
+@label=NoodlesAllowedFlag
 g$AF73 DEFB $00
 
-; Bowl Used Flag
+; Noodles Used Flag
 ;
-; Is #N$01 when the bowl has already gone in this fight, as there is only
-; one.
-@label=BowlUsedFlag
+; Is #N$01 when the noodles have already gone in this fight, as they
+; only appear once.
+@label=NoodlesUsedFlag
 g$AF74 DEFB $00
 
 ; Invincibility Timer
@@ -4909,13 +4909,13 @@ g$AF74 DEFB $00
 @label=InvincibilityTimer
 g$AF75 DEFB $00
 
-; Initialise Bowl
+; Initialise Noodles
 ;
 ; Used by the routine at #R$D037.
 ; .
-; Resets the bowl ready for the next section, and picks the random number
-; which it waits for.
-@label=Initialise_Bowl
+; Resets the noodles ready for the next section, and picks the random
+; number which they wait for.
+@label=Initialise_Noodles
 c$AF76 SUB A         ; {Write #N$00 to *#R$AF6F, *#R$AF73, *#R$AF74 and
  $AF77 LD ($AF6F),A  ; *#R$AF75.
  $AF7A LD ($AF73),A  ;
@@ -4929,14 +4929,14 @@ c$AF76 SUB A         ; {Write #N$00 to *#R$AF6F, *#R$AF73, *#R$AF74 and
  $AF8F LD ($AF72),A  ; }
  $AF92 RET           ; Return.
 
-; Handler: Bowl
+; Handler: Noodles
 ;
 ; Used by the routine at #R$DB2B.
 ; .
-; Makes the bowl appear in one-player fights, and moves it down to the
-; middle of the screen. If the player jumps up to it, they can't be hit until
-; *#R$AF75 has counted down to #N$00.
-@label=Handler_Bowl
+; Makes the noodles appear in one-player fights, and moves them down to
+; the middle of the screen. If the player jumps up to them, they can't be hit
+; until *#R$AF75 has counted down to #N$00.
+@label=Handler_Noodles
 c$AF93 LD A,($DB06)  ; {Return if *#R$DB06 is not #N($03), as this isn't a
  $AF96 CP $03        ; fight.
  $AF98 RET NZ        ; }
@@ -4950,18 +4950,18 @@ c$AF93 LD A,($DB06)  ; {Return if *#R$DB06 is not #N($03), as this isn't a
  $AFA4 LD ($AF6D),A  ; {Set the border back to #INK$00 and write it to
  $AFA7 OUT ($FE),A   ; *#R$AF6D.}
  $AFA9 RET           ; Return.
-; See if the bowl can be used.
-@label=Handler_Bowl_TestAllowed
+; See if the noodles can be used.
+@label=Handler_Noodles_TestAllowed
 *$AFAA LD A,($DB2A)  ; {Return if this is a two-player game.
  $AFAD AND A         ;
  $AFAE RET NZ        ; }
  $AFAF LD A,($AF73)  ; {Return if *#R$AF73 is not set, as the opponent hasn't
  $AFB2 AND A         ; been hit yet.
  $AFB3 RET Z         ; }
- $AFB4 LD A,($AF74)  ; {Return if *#R$AF74 is set, as the bowl has already been
- $AFB7 AND A         ; used.
+ $AFB4 LD A,($AF74)  ; {Return if *#R$AF74 is set, as the noodles have already
+ $AFB7 AND A         ; been used.
  $AFB8 RET NZ        ; }
- $AFB9 LD A,($AF6F)  ; {Jump to #R$AFCD if the bowl is on the screen.
+ $AFB9 LD A,($AF6F)  ; {Jump to #R$AFCD if the noodles are on the screen.
  $AFBC AND A         ;
  $AFBD JR NZ,$AFCD   ; }
  $AFBF CALL $C71E    ; {Call #R$C71E and store the result in #REGb.
@@ -4971,49 +4971,50 @@ c$AF93 LD A,($DB06)  ; {Return if *#R$DB06 is not #N($03), as this isn't a
  $AFC7 RET NZ        ; }
  $AFC8 LD A,$01      ; {Write #N$01 to *#R$AF6F.
  $AFCA LD ($AF6F),A  ; }
-; Move the bowl. It flickers, as it is only shown on every other turn.
-@label=Handler_Bowl_Move
-*$AFCD LD A,$80      ; {Set the bowl's horizontal position to #N($80), which is the middle
+; Move the noodles. They flicker, as they are only shown on every other
+; turn.
+@label=Handler_Noodles_Move
+*$AFCD LD A,$80      ; {Set the noodles' horizontal position to #N($80), which is the middle
  $AFCF LD ($5CC8),A  ; of the screen.}
- $AFD2 LD A,($AF70)  ; {Copy *#R$AF70 to the bowl's sprite.
+ $AFD2 LD A,($AF70)  ; {Copy *#R$AF70 to the noodles' sprite.
  $AFD5 LD ($5CC9),A  ; }
  $AFD8 LD B,$21      ; Set #REGb to #SPRITE$21.
- $AFDA LD A,($5CC6)  ; {Jump to #R$AFE2 if the bowl was hidden on the last
+ $AFDA LD A,($5CC6)  ; {Jump to #R$AFE2 if the noodles were hidden on the last
  $AFDD AND A         ; turn.
  $AFDE JR Z,$AFE2    ; }
- $AFE0 LD B,$00      ; Hide the bowl on this turn instead.
-; This is either the bowl or nothing, for the flicker.
-@label=Handler_Bowl_SetFrame
-*$AFE2 LD A,B        ; {Write the bowl's sprite ID.
+ $AFE0 LD B,$00      ; Hide the noodles on this turn instead.
+; This is either the noodles or nothing, for the flicker.
+@label=Handler_Noodles_SetFrame
+*$AFE2 LD A,B        ; {Write the noodles' sprite ID.
  $AFE3 LD ($5CC6),A  ; }
- $AFE6 LD A,($AF70)  ; {Jump to #R$AFF2 if the bowl has stopped moving down.
- $AFE9 CP $64        ;
+ $AFE6 LD A,($AF70)  ; {Jump to #R$AFF2 if the noodles have stopped moving
+ $AFE9 CP $64        ; down.
  $AFEB JR Z,$AFF2    ; }
- $AFED INC A         ; {Move the bowl down by one pixel.
+ $AFED INC A         ; {Move the noodles down by one pixel.
  $AFEE LD ($AF70),A  ; }
  $AFF1 RET           ; Return.
-; The bowl waits here for the player to jump up to it.
-@label=Handler_Bowl_Wait
+; The noodles wait here for the player to jump up to them.
+@label=Handler_Noodles_Wait
 *$AFF2 LD A,($AF71)  ; {Decrease *#R$AF71 by one, and jump to #R$B007 if it
  $AFF5 DEC A         ; isn't #N$00 yet.
  $AFF6 LD ($AF71),A  ;
  $AFF9 JR NZ,$B007   ; }
-; The bowl has been collected, or it has been there for too long.
-@label=Handler_Bowl_Remove
-*$AFFB SUB A         ; {Write #N$00 to *#R$AF6F and the bowl's sprite ID.
+; The noodles have been collected, or they have been there for too long.
+@label=Handler_Noodles_Remove
+*$AFFB SUB A         ; {Write #N$00 to *#R$AF6F and the noodles' sprite ID.
  $AFFC LD ($AF6F),A  ;
  $AFFF LD ($5CC6),A  ; }
  $B002 INC A         ; {Write #N$01 to *#R$AF74.
  $B003 LD ($AF74),A  ; }
  $B006 RET           ; Return.
-; See if the player has reached the bowl.
-@label=Handler_Bowl_TestPlayer
+; See if the player has reached the noodles.
+@label=Handler_Noodles_TestPlayer
 *$B007 LD A,($5CD9)  ; {Return if the player isn't high enough.
  $B00A CP $73        ;
  $B00C RET NC        ; }
  $B00D LD A,($5CD8)  ; {Add #N$0B to the player's horizontal position.
  $B010 ADD A,$0B     ; }
- $B012 CP $7C        ; {Return if the player isn't lined up with the bowl.
+ $B012 CP $7C        ; {Return if the player isn't lined up with the noodles.
  $B014 RET C         ;
  $B015 CP $90        ;
  $B017 RET NC        ; }
@@ -7581,7 +7582,7 @@ c$BC7A LD IX,$5CD6   ; {Fetch the player's position into #REGde.
 ; sprite needs.
 @label=Table_FightSprites
 b$BCC1 DEFB $1F      ; Unused: #R$8AE7.
- $BCC2 DEFB $21      ; Bowl: #R$8B1F.
+ $BCC2 DEFB $21      ; Noodles: #R$8B1F.
  $BCC3 DEFB $06      ; Player: #R$8781.
  $BCC4 DEFB $2A      ; Opponent: #R$BEBF.
  $BCC5 DEFB $21      ; Unused: #R$8B1F.
@@ -7590,7 +7591,7 @@ b$BCC1 DEFB $1F      ; Unused: #R$8AE7.
  $BCC8 DEFB $24      ; Unused: #R$8B56.
 ; The starting position of each sprite, horizontal then vertical.
  $BCC9 DEFB $00,$00  ; Unused.
- $BCCB DEFB $00,$00  ; Bowl.
+ $BCCB DEFB $00,$00  ; Noodles.
  $BCCD DEFB $D2,$7D  ; Player.
  $BCCF DEFB $30,$7E  ; Opponent.
  $BCD1 DEFB $00,$00  ; Unused.
@@ -13856,7 +13857,7 @@ u$DB8F JR $DB66      ; Jump to #R$DB66.
 c$DBAF LD IX,$5CB6   ; {Remove the first sprite.
  $DBB3 SUB A         ;
  $DBB4 LD (IX+$00),A ; }
- $DBB7 LD DE,$0010   ; {Remove the bowl.
+ $DBB7 LD DE,$0010   ; {Remove the noodles.
  $DBBA ADD IX,DE     ;
  $DBBC LD (IX+$00),A ; }
  $DBBF LD IX,$5CF6   ; {Point #REGix at the fifth sprite, with a counter of #N$0C sprites in

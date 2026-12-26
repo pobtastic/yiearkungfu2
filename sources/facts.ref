@@ -1,0 +1,55 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Fact:noodles:Noodles]
+A bowl of #LINK(Graphics#noodles)(noodles) sometimes appears during a fight.
+Jump up to it, and the opponent can't hurt the player until #R$AF75 has counted
+down from #N$C8. The border is blue for as long as it lasts.
+
+It isn't easy to find:
+#LIST
+{ It's only in the one-player game. }
+{ The player has to hit the opponent first. }
+{ After that, there's a one in #N($0100,$04,$04) chance on each turn of the main
+loop. }
+{ It only appears once in each fight, and it doesn't wait for long. }
+LIST#
+
+[Fact:knockBack:Only Knocked To The Right]
+Hitting an opponent is meant to push the player back by #N$08 pixels. This works
+if the player is facing left, but not if they are facing right.
+
+To move left, #R$B397 adds a negative number to the position. That always sets
+the carry flag, which the routine takes to mean that the player has gone off the
+right of the screen, so it gives up without moving them.
+
+[Fact:invisibleMask:The Invisible Mask]
+Wen-Hu's #LINK(Graphics#mask)(mask) flickers because #R$BA5B hides it on every
+other move. It's only hidden, though. It can still hit the player when it isn't
+there to be seen.
+
+[Fact:breath:Breath Doesn't Hurt]
+Po-Chin's #LINK(Graphics#breath)(breath) is the only weapon which doesn't take
+any energy. #R$BA31 stops the player from moving for a while instead.
+
+[Fact:harderHits:Harder Hits]
+A hit takes more energy as the game goes on. #R$C565 takes #N$06 units in the
+first fight, and one more for each stage after that, up to #N$0F. Full energy is
+#N$58 units. A hit during a walk is always #N$07 units.
+
+[Fact:extraLives:Only Two Extra Lives]
+There's an extra life at 20,000 points and another at 50,000, but that's all.
+#R$D06D remembers that each one has been given, and there aren't any more.
+
+[Fact:lastZero:The Last Zero]
+Every score ends in zero, so the game doesn't store it. The score at #R$D146 is
+only four digits long, in two bytes.
+
+[Fact:secondPlayer:Choosing The Second Player]
+In a two-player game, the second player controls one of the opponents. Only
+the first three can be chosen: Yen-Pei, Lan-Fang and Po-Chin.
+
+[Fact:unusedVictory:The Unused Victory]
+The routine at #R$DB8F(#N$DB91) shows the player's victory animation on its own,
+but nothing uses it. The end of a fight is handled by #R$C06C instead.
+
+There are also five returns in a row at #R$DB01, which nothing uses either.

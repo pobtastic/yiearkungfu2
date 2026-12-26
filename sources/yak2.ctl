@@ -31,7 +31,7 @@ i $5B00
 g $5CB6 Table: Sprite Positions
 @ $5CB6 label=Table_SpritePositions
 D $5CB6 The state of each of the #N$10 sprites. The first few are always used
-. for the same thing: the second is the bowl, the third is the player, the
+. for the same thing: the second is the noodles, the third is the player, the
 . fourth is the opponent and the sixth is the weapon. During a walk, the small
 . enemies use the four from the fifth onwards. The lower numbers are drawn in
 . front of the higher ones. The redraw state is only used by #R$CAD9, and is
@@ -387,11 +387,11 @@ b $8AFF Graphics: Explosion
   $8B00,$01 Height in pixels.
   $8B01,$1E,$02 #UDGARRAY2,$47,,$02($8B01-$8B12-$01-$10){,,$20,$1E}(explosion)
 
-b $8B1F Graphics: Bowl
-@ $8B1F label=Graphics_Bowl
+b $8B1F Graphics: Noodles
+@ $8B1F label=Graphics_Noodles
   $8B1F,$01 Width in bytes.
   $8B20,$01 Height in pixels.
-  $8B21,$1E,$02 #UDGARRAY2,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(bowl)
+  $8B21,$1E,$02 #UDGARRAY2,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(noodles)
 
 b $8B3F Graphics: Small Shapes
 @ $8B3F label=Graphics_SmallShapes
@@ -934,36 +934,36 @@ D $AF6E Is #N$01 until fire has been let go in a jump. A flying kick can't start
 . until then.
 B $AF6E,$01
 
-g $AF6F Bowl Active Flag
-@ $AF6F label=BowlActiveFlag
-D $AF6F Is #N$01 when the bowl is on the screen.
+g $AF6F Noodles Active Flag
+@ $AF6F label=NoodlesActiveFlag
+D $AF6F Is #N$01 when the noodles are on the screen.
 B $AF6F,$01
 
-g $AF70 Bowl Vertical Position
-@ $AF70 label=BowlVerticalPosition
-D $AF70 Counts up as the bowl moves down the screen, and stops at #N$64.
+g $AF70 Noodles Vertical Position
+@ $AF70 label=NoodlesVerticalPosition
+D $AF70 Counts up as the noodles move down the screen, and stops at #N$64.
 B $AF70,$01
 
-g $AF71 Bowl Timer
-@ $AF71 label=BowlTimer
-D $AF71 Counts down until the bowl disappears, once it has stopped moving.
+g $AF71 Noodles Timer
+@ $AF71 label=NoodlesTimer
+D $AF71 Counts down until the noodles disappear, once they have stopped moving.
 B $AF71,$01
 
-g $AF72 Bowl Random Match
-@ $AF72 label=BowlRandomMatch
-D $AF72 A random number, the bowl appears when another one matches it.
+g $AF72 Noodles Random Match
+@ $AF72 label=NoodlesRandomMatch
+D $AF72 A random number, the noodles appear when another one matches it.
 B $AF72,$01
 
-g $AF73 Bowl Allowed Flag
-@ $AF73 label=BowlAllowedFlag
-D $AF73 The bowl can only appear after the player has hit the opponent, which
+g $AF73 Noodles Allowed Flag
+@ $AF73 label=NoodlesAllowedFlag
+D $AF73 The noodles can only appear after the player has hit the opponent, which
 . sets this flag.
 B $AF73,$01
 
-g $AF74 Bowl Used Flag
-@ $AF74 label=BowlUsedFlag
-D $AF74 Is #N$01 when the bowl has already gone in this fight, as there is only
-. one.
+g $AF74 Noodles Used Flag
+@ $AF74 label=NoodlesUsedFlag
+D $AF74 Is #N$01 when the noodles have already gone in this fight, as they
+. only appear once.
 B $AF74,$01
 
 g $AF75 Invincibility Timer
@@ -972,64 +972,65 @@ D $AF75 The player can't be hit by the opponent until this has counted down to
 . #N$00.
 B $AF75,$01
 
-c $AF76 Initialise Bowl
-@ $AF76 label=Initialise_Bowl
-D $AF76 Resets the bowl ready for the next section, and picks the random number
-. which it waits for.
+c $AF76 Initialise Noodles
+@ $AF76 label=Initialise_Noodles
+D $AF76 Resets the noodles ready for the next section, and picks the random
+. number which they wait for.
   $AF76,$0D Write #N$00 to *#R$AF6F, *#R$AF73, *#R$AF74 and *#R$AF75.
   $AF83,$04 Write #N$FF to *#R$AF71.
   $AF87,$05 Write #N$32 to *#R$AF70.
   $AF8C,$06 Call #R$C71E and write the result to *#R$AF72.
   $AF92,$01 Return.
 
-c $AF93 Handler: Bowl
-@ $AF93 label=Handler_Bowl
-D $AF93 Makes the bowl appear in one-player fights, and moves it down to the
-. middle of the screen. If the player jumps up to it, they can't be hit until
-. *#R$AF75 has counted down to #N$00.
+c $AF93 Handler: Noodles
+@ $AF93 label=Handler_Noodles
+D $AF93 Makes the noodles appear in one-player fights, and moves them down to
+. the middle of the screen. If the player jumps up to them, they can't be hit
+. until *#R$AF75 has counted down to #N$00.
   $AF93,$06 Return if *#R$DB06 is not #N($03), as this isn't a fight.
   $AF99,$06 Jump to #R$AFAA if *#R$AF75 is #N$00.
 N $AF9F The player can't be hit at the moment.
   $AF9F,$05 Decrease *#R$AF75 by one, and return if it isn't #N$00 yet.
   $AFA4,$05 Set the border back to #INK$00 and write it to *#R$AF6D.
   $AFA9,$01 Return.
-N $AFAA See if the bowl can be used.
-@ $AFAA label=Handler_Bowl_TestAllowed
+N $AFAA See if the noodles can be used.
+@ $AFAA label=Handler_Noodles_TestAllowed
   $AFAA,$05 Return if this is a two-player game.
   $AFAF,$05 Return if *#R$AF73 is not set, as the opponent hasn't been hit yet.
-  $AFB4,$05 Return if *#R$AF74 is set, as the bowl has already been used.
-  $AFB9,$06 Jump to #R$AFCD if the bowl is on the screen.
+  $AFB4,$05 Return if *#R$AF74 is set, as the noodles have already been used.
+  $AFB9,$06 Jump to #R$AFCD if the noodles are on the screen.
   $AFBF,$04 Call #R$C71E and store the result in #REGb.
   $AFC3,$05 Return if this doesn't match *#R$AF72, which is a one in #N$0100
 . chance.
   $AFC8,$05 Write #N$01 to *#R$AF6F.
-N $AFCD Move the bowl. It flickers, as it is only shown on every other turn.
-@ $AFCD label=Handler_Bowl_Move
-  $AFCD,$05 Set the bowl's horizontal position to #N($80), which is the middle
+N $AFCD Move the noodles. They flicker, as they are only shown on every other
+. turn.
+@ $AFCD label=Handler_Noodles_Move
+  $AFCD,$05 Set the noodles' horizontal position to #N($80), which is the middle
 . of the screen.
-  $AFD2,$06 Copy *#R$AF70 to the bowl's sprite.
+  $AFD2,$06 Copy *#R$AF70 to the noodles' sprite.
   $AFD8,$02 Set #REGb to #SPRITE$21.
-  $AFDA,$06 Jump to #R$AFE2 if the bowl was hidden on the last turn.
-  $AFE0,$02 Hide the bowl on this turn instead.
-N $AFE2 This is either the bowl or nothing, for the flicker.
-@ $AFE2 label=Handler_Bowl_SetFrame
-  $AFE2,$04 Write the bowl's sprite ID.
-  $AFE6,$07 Jump to #R$AFF2 if the bowl has stopped moving down.
-  $AFED,$04 Move the bowl down by one pixel.
+  $AFDA,$06 Jump to #R$AFE2 if the noodles were hidden on the last turn.
+  $AFE0,$02 Hide the noodles on this turn instead.
+N $AFE2 This is either the noodles or nothing, for the flicker.
+@ $AFE2 label=Handler_Noodles_SetFrame
+  $AFE2,$04 Write the noodles' sprite ID.
+  $AFE6,$07 Jump to #R$AFF2 if the noodles have stopped moving down.
+  $AFED,$04 Move the noodles down by one pixel.
   $AFF1,$01 Return.
-N $AFF2 The bowl waits here for the player to jump up to it.
-@ $AFF2 label=Handler_Bowl_Wait
+N $AFF2 The noodles wait here for the player to jump up to them.
+@ $AFF2 label=Handler_Noodles_Wait
   $AFF2,$09 Decrease *#R$AF71 by one, and jump to #R$B007 if it isn't #N$00 yet.
-N $AFFB The bowl has been collected, or it has been there for too long.
-@ $AFFB label=Handler_Bowl_Remove
-  $AFFB,$07 Write #N$00 to *#R$AF6F and the bowl's sprite ID.
+N $AFFB The noodles have been collected, or they have been there for too long.
+@ $AFFB label=Handler_Noodles_Remove
+  $AFFB,$07 Write #N$00 to *#R$AF6F and the noodles' sprite ID.
   $B002,$04 Write #N$01 to *#R$AF74.
   $B006,$01 Return.
-N $B007 See if the player has reached the bowl.
-@ $B007 label=Handler_Bowl_TestPlayer
+N $B007 See if the player has reached the noodles.
+@ $B007 label=Handler_Noodles_TestPlayer
   $B007,$06 Return if the player isn't high enough.
   $B00D,$05 Add #N$0B to the player's horizontal position.
-  $B012,$06 Return if the player isn't lined up with the bowl.
+  $B012,$06 Return if the player isn't lined up with the noodles.
   $B018,$05 Write #N$C8 to *#R$AF75.
   $B01D,$07 Set the border to #INK$01 and write it to *#R$AF6D.
   $B024,$02 Jump to #R$AFFB.
@@ -2802,7 +2803,7 @@ D $BCC1 How the first eight sprites in #R$5CB6 are set up for a fight. Only the
 N $BCC1 The sprite ID to reserve space for, which is the largest size that each
 . sprite needs.
   $BCC1,$01 Unused: #R$8AE7.
-  $BCC2,$01 Bowl: #R$8B1F.
+  $BCC2,$01 Noodles: #R$8B1F.
   $BCC3,$01 Player: #R$8781.
   $BCC4,$01 Opponent: #R$BEBF.
   $BCC5,$01 Unused: #R$8B1F.
@@ -2811,7 +2812,7 @@ N $BCC1 The sprite ID to reserve space for, which is the largest size that each
   $BCC8,$01 Unused: #R$8B56.
 N $BCC9 The starting position of each sprite, horizontal then vertical.
   $BCC9,$02 Unused.
-  $BCCB,$02 Bowl.
+  $BCCB,$02 Noodles.
   $BCCD,$02 Player.
   $BCCF,$02 Opponent.
   $BCD1,$02 Unused.
@@ -7130,7 +7131,7 @@ E $DBAF View the equivalent code in;
 . LIST#
 N $DBAF Leave only the player and the opponent on the screen.
   $DBAF,$08 Remove the first sprite.
-  $DBB7,$08 Remove the bowl.
+  $DBB7,$08 Remove the noodles.
   $DBBF,$06 Point #REGix at the fifth sprite, with a counter of #N$0C sprites in
 . #REGb.
 N $DBC5 This removes all of the small enemies.
