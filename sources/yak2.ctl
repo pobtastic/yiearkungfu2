@@ -17,6 +17,11 @@ D $4000 #UDGTABLE
 . { #SCR$02(loading) }
 . UDGTABLE#
 @ $4000 label=Loading
+E $4000 View the equivalent data in;
+. #LIST
+. { #YAKF$4000 }
+. { #YAKFOTHER$4000 }
+. LIST#
   $4000,$1800,$20 Pixels.
   $5800,$0300,$20 Attributes.
 
@@ -267,6 +272,11 @@ N $890B Defeated, frame #N$02.
 
 b $8961 Graphics: Fan
 @ $8961 label=Graphics_Fan
+E $8961 View the equivalent data in;
+. #LIST
+. { #YAKF$7BE0 }
+. { #YAKFOTHER$DF4B@bank7 }
+. LIST#
   $8961,$01 Width in bytes.
   $8962,$01 Height in pixels.
   $8963,$1E,$02 #UDGARRAY2,$47,,$02($8963-$8974-$01-$10){,,$20,$1E}(fan-1)
@@ -745,6 +755,11 @@ c $ACA8 Controller Menu Entry
 @ $ACA8 label=Controller_Menu
 D $ACA8 Sets the hi-score to zero, then shows the controller menu and starts the
 . game.
+E $ACA8 View the equivalent code in;
+. #LIST
+. { #YAKF$6A80 }
+. { #YAKFOTHER$A8E8 }
+. LIST#
   $ACA8,$04 Write the stack pointer to *#R$AF5D.
   $ACAC,$03 Set the border to #INK$00.
   $ACAF,$06 Write #N$00 to both bytes of *#R$D148.
@@ -798,6 +813,11 @@ t $ACF0 Table: Opponent Names
 @ $ACF0 label=Table_OpponentNames
 D $ACF0 The names printed above the energy bar, in the order that they are
 . fought. Each one is padded to eight characters.
+E $ACF0 View the equivalent data in;
+. #LIST
+. { #YAKF$6A40 }
+. { #YAKFOTHER$DEE8@bank7 }
+. LIST#
   $ACF0,$08 "#STR(#PC,$04,$08)".
   $ACF8,$08 "#STR(#PC,$04,$08)".
   $AD00,$08 "#STR(#PC,$04,$08)".
@@ -815,6 +835,11 @@ D $AD30 The screen address of each of the #N$18 character rows.
 w $AD60 Table: Pixel Row Addresses
 @ $AD60 label=Table_PixelRowAddresses
 D $AD60 The screen address of each of the #N$C0 pixel rows.
+E $AD60 View the equivalent data in;
+. #LIST
+. { #YAKF$766E }
+. { #YAKFOTHER$6B00 }
+. LIST#
   $AD60,$60,$10
 N $ADC0 This is pixel row #N($30), where the backdrops start.
 @ $ADC0 label=Table_PixelRowAddresses_Backdrop
@@ -1013,12 +1038,20 @@ w $B026 Table: Backdrops
 @ $B026 label=Table_Backdrops
 D $B026 The pixels for each pair of opponents. The first address of each pair is
 . for the walk, the second is for the fight.
+E $B026 View the equivalent data in;
+. #LIST
+. { #YAKFOTHER$BDD0 }
+. LIST#
   $B026,$10,$04
 
 w $B036 Table: Backdrop Attributes
 @ $B036 label=Table_BackdropAttributes
 D $B036 The attributes for each pair of opponents. The first address of each
 . pair is for the walk, the second is for the fight.
+E $B036 View the equivalent data in;
+. #LIST
+. { #YAKFOTHER$BDD0 }
+. LIST#
   $B036,$10,$04
 
 c $B046 Draw Backdrop
@@ -1210,6 +1243,7 @@ D $B188 Prints the number of lives left. In a two-player game, this prints a
 . marker for each round which has been won instead.
 E $B188 View the equivalent code in;
 . #LIST
+. { #YAKF$752F }
 . { #YAKFOTHER$B7F4 }
 . LIST#
   $B188,$06 Jump to #R$B1BA if this is a one-player game.
@@ -1275,6 +1309,12 @@ D $B203 Updates the lives or the rounds won when a fight is over, then either
 . starts the next one or ends the game.
 R $B203 A Is #N$01 if the player has won, or #N$00 if they have lost
 R $B203 F Zero flag set if the player has lost
+E $B203 View the equivalent code in;
+. #LIST
+. { #YAKF$731C }
+. { #YAKFOTHER$ABAA }
+. { #YAKFOTHER$F3F0@bank7 }
+. LIST#
   $B203,$01 Stash the result on the stack.
   $B204,$07 Jump to #R$B250 if this is a one-player game.
 N $B20B Add one to the rounds for whoever won.
@@ -1353,6 +1393,11 @@ N $B28D The number of the winner is written here.
 
 t $B29D Messaging: Game Over
 @ $B29D label=Messaging_GameOver
+E $B29D View the equivalent data in;
+. #LIST
+. { #YAKF$AD42 }
+. { #YAKFOTHER$DCC1@bank7 }
+. LIST#
   $B29D,$09 "#STR(#PC,$04,$09)".
 
 c $B2A6 Choose Opponent Move
@@ -1363,6 +1408,7 @@ D $B2A6 Decides what the opponent does next when it is controlled by the
 R $B2A6 O:C Controls, with a bit set for each one in use: right, left, down, up and fire for bits 0-4
 E $B2A6 View the equivalent code in;
 . #LIST
+. { #YAKF$E38C }
 . { #YAKFOTHER$F00B@bank7 }
 . LIST#
 N $B2A6 Find out which side of the player the opponent is on.
@@ -1486,6 +1532,11 @@ D $B33A The moves for #R$B2A6 to pick from at random. There are #N$20 in each
 . { #N$07 | Low weapon | #N$00 | #N$04 }
 . { #N$08 | Past the end of the table | #N$00 | #N$04 }
 . TABLE#
+E $B33A View the equivalent data in;
+. #LIST
+. { #YAKF$772E }
+. { #YAKFOTHER$BAFC }
+. LIST#
 N $B33A These are for when the player is close enough to hit.
   $B33A,$20,$08
 N $B35A These are for when the player is further away. Li-Jen always uses these.
@@ -1496,6 +1547,10 @@ c $B37A Opponent Wait
 @ $B37A label=Opponent_Wait
 D $B37A Makes the opponent stand still for a short random time between moves.
 . This returns past the caller with no controls in use until they are ready.
+E $B37A View the equivalent code in;
+. #LIST
+. { #YAKFOTHER$F160@bank7 }
+. LIST#
   $B37A,$07 Jump to #R$B391 if the opponent isn't standing still, as they are in
 . the middle of a move.
   $B381,$06 Decrease *#R$B395 by one, and jump to #R$B391 if it isn't #N$00 yet.
@@ -1546,6 +1601,11 @@ D $B3A8 Flips the speaker, to make a single click.
 t $B3B3 Messaging: Controller Menu
 @ $B3B3 label=Messaging_ControllerMenu
 D $B3B3 Each line starts with the position to print it at.
+E $B3B3 View the equivalent data in;
+. #LIST
+. { #YAKF$AD42 }
+. { #YAKFOTHER$DE3C@bank7 }
+. LIST#
 B $B3B3,$02 Column #N(#PEEK(#PC)), row #N(#PEEK(#PC+$01)).
   $B3B5,$0F "#STR(#PC,$04,$0F)".
 B $B3C4,$01 Terminator.
@@ -1652,6 +1712,12 @@ c $B4E4 Select Players
 @ $B4E4 label=Select_Players
 D $B4E4 Asks for one or two players. For two players, it also asks for the
 . opponent which the second player will be.
+E $B4E4 View the equivalent code in;
+. #LIST
+. { #YAKF$B816 }
+. { #YAKF$B81A }
+. { #YAKFOTHER$B34C }
+. LIST#
   $B4E4,$04 Call #R$ACC6.
   $B4E8,$06 Call #R$B4AB for #R$B43D.
   $B4EE,$03 Call #R$B522.
@@ -2756,6 +2822,11 @@ N $BCC9 The starting position of each sprite, horizontal then vertical.
 w $BCD9 Table: Opponent Frames
 @ $BCD9 label=Table_OpponentFrames
 D $BCD9 The graphics for sprites #N$2B to #N($35), for each opponent.
+E $BCD9 View the equivalent data in;
+. #LIST
+. { #YAKF$7898 }
+. { #YAKFOTHER$BC8A }
+. LIST#
 N $BCD9 #STR($ACF0,$04,$08).
   $BCD9,$02 Standing: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
   $BCDB,$02 Walking: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
@@ -3006,6 +3077,11 @@ D $BE51 Where the fist or foot is for the first, second and third attack of each
 . { #N$02 | Which pixels to test, reversed when facing left }
 . { #N$03 | Columns to the right, only used when facing right }
 . TABLE#
+E $BE51 View the equivalent data in;
+. #LIST
+. { #YAKF$7940 }
+. { #YAKFOTHER$C3C6@bank0 }
+. LIST#
 N $BE51 #STR($ACF0,$04,$08).
   $BE51,$03,$01:b$01:$01 First attack.
   $BE54,$03,$01:b$01:$01 Second attack.
@@ -3074,6 +3150,11 @@ D $BEBF The largest size for a sprite. This is used to reserve space, and isn't
 c $BEC1 Set Up Fight
 @ $BEC1 label=Set_Up_Fight
 D $BEC1 Prepares all of the sprites for a fight against the current opponent.
+E $BEC1 View the equivalent code in;
+. #LIST
+. { #YAKF$7605 }
+. { #YAKFOTHER$B025 }
+. LIST#
 N $BEC1 Find the row of graphics for the current opponent.
   $BEC1,$03 Fetch *#R$DB07.
   $BEC4,$06 Point #REGhl at #R$BCD9, where each row is #N($0016,$04,$04) bytes
@@ -3335,6 +3416,7 @@ E $C06C View the equivalent code in;
 . #LIST
 . { #YAKF$EFE1 }
 . { #YAKFOTHER$AD27 }
+. { #YAKFOTHER$AD95 }
 . LIST#
   $C06C,$08 Write #N$01 to *#R$B395 and *#R$AF73.
   $C074,$03 Call #R$C58C.
@@ -3401,6 +3483,10 @@ c $C0F6 Add Perfect Bonus
 @ $C0F6 label=Add_Perfect_Bonus
 D $C0F6 Adds 5,000 points for finishing a fight without losing any energy.
 R $C0F6 O:F Carry flag set if there is no bonus
+E $C0F6 View the equivalent code in;
+. #LIST
+. { #YAKFOTHER$AD95 }
+. LIST#
   $C0F6,$07 Return with the carry flag set if *#R$CF7B is not full.
 N $C0FD The energy bar goes down smoothly, but nothing is added for it here as
 . the bonus is always the same.
@@ -3435,6 +3521,11 @@ B $C11E,$09,$01
 w $C127 Jump Table: Opponent Moves
 @ $C127 label=JumpTable_OpponentMoves
 D $C127 The routine for each move.
+E $C127 View the equivalent data in;
+. #LIST
+. { #YAKF$772E }
+. { #YAKFOTHER$BA11 }
+. LIST#
   $C127,$02 #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
   $C129,$02 #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
   $C12B,$02 #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
@@ -3658,6 +3749,7 @@ D $C294 Reads the controls for the opponent, from the second player or from
 E $C294 View the equivalent code in;
 . #LIST
 . { #YAKF$E4FA }
+. { #YAKFOTHER$F00B@bank7 }
 . LIST#
   $C294,$06 Jump to #R$C2A4 if *#R$DB2A is set, as the second player is in
 . control.
@@ -3911,6 +4003,7 @@ D $C47A Shakes the player and takes some of their energy. When there is none
 E $C47A View the equivalent code in;
 . #LIST
 . { #YAKF$EFE1 }
+. { #YAKFOTHER$ABAA }
 . LIST#
   $C47A,$05 Return if *#R$AF75 is not #N($00), as the player can't be hit.
   $C47F,$03 Call #R$CA0F.
@@ -4481,6 +4574,11 @@ D $C81C Where the player's fist or foot is for each of their frames, first
 . TABLE#
 .
 . The first byte is #N$00 when the frame isn't an attack.
+E $C81C View the equivalent data in;
+. #LIST
+. { #YAKF$7940 }
+. { #YAKFOTHER$C3C6@bank0 }
+. LIST#
 N $C81C Sprite #N$00 is not used.
   $C81C,$06,$03
 N $C822 Standing.
@@ -5248,6 +5346,7 @@ D $CF86 Draws both energy bars. They change to #INK$02 when there isn't much
 . left.
 E $CF86 View the equivalent code in;
 . #LIST
+. { #YAKF$752F }
 . { #YAKFOTHER$B7F4 }
 . LIST#
 N $CF86 The player's bar goes from left to right.
@@ -5444,6 +5543,7 @@ E $D0C9 View the equivalent code in;
 . #LIST
 . { #YAKF$752F }
 . { #YAKFOTHER$B962 }
+. { #YAKFOTHER$B987 }
 . LIST#
   $D0C9,$06 Jump to #R$D0D4 if this is a one-player game.
   $D0CF,$03 Fetch *#R$B184.
@@ -5505,11 +5605,20 @@ R $D129 L Row
 g $D146 Score
 @ $D146 label=Score
 D $D146 This is binary coded decimal, and doesn't include the last zero.
+E $D146 View the equivalent data in;
+. #LIST
+. { #YAKFOTHER$BE39 }
+. LIST#
 W $D146,$02
 
 g $D148 Hi-Score
 @ $D148 label=HiScore
 D $D148 This is binary coded decimal, and doesn't include the last zero.
+E $D148 View the equivalent data in;
+. #LIST
+. { #YAKF$765D }
+. { #YAKFOTHER$BE39 }
+. LIST#
 W $D148,$02
 
 b $D14A Graphics: Extra Characters
@@ -5674,6 +5783,10 @@ E $D2D8 View the equivalent code in;
 
 t $D2E4 Messaging: Status Panel
 @ $D2E4 label=Messaging_StatusPanel
+E $D2E4 View the equivalent data in;
+. #LIST
+. { #YAKFOTHER$B89F }
+. LIST#
   $D2E4,$20 "#STR(#PC,$04,$20)".
 @ $D304 label=Messaging_LeeYoung
   $D304,$09 "#STR(#PC,$04,$09)".
@@ -5790,6 +5903,7 @@ D $D3C0 Pauses the game with "P" until ENTER is pressed. CAPS SHIFT and ENTER
 . menu.
 E $D3C0 View the equivalent code in;
 . #LIST
+. { #YAKF$E459 }
 . { #YAKFOTHER$AF27 }
 . LIST#
   $D3C0,$05 Read from the keyboard;
@@ -6652,6 +6766,11 @@ b $D894 Table: Jump Heights
 D $D894 How far to move the player up for each step of a jump. The first one
 . isn't used, as the step has already moved on to #N$02 by the time that this is
 . read.
+E $D894 View the equivalent data in;
+. #LIST
+. { #YAKF$ED66 }
+. { #YAKFOTHER$BAE1 }
+. LIST#
   $D894,$1B,$01
   $D8AF,$01 Terminator.
 
@@ -6681,6 +6800,13 @@ c $D8E7 Start Jump Sideways
 @ $D8E7 label=Start_Jump_Sideways
 D $D8E7 Makes the jump go sideways if fire is held at the start of it.
 R $D8E7 A Jump counter
+E $D8E7 View the equivalent code in;
+. #LIST
+. { #YAKF$EB6F }
+. { #YAKF$EB8F }
+. { #YAKFOTHER$E1C9@bank7 }
+. { #YAKFOTHER$E250@bank7 }
+. LIST#
   $D8E7,$03 Return if this isn't the start of the jump.
   $D8EA,$04 Call #R$D448 and return if fire isn't being pressed.
   $D8EE,$04 Test *#R$D501.
@@ -6738,6 +6864,10 @@ E $D949 View the equivalent code in;
 c $D95F Start Player Defeated
 @ $D95F label=Start_Player_Defeated
 D $D95F Puts the player on the ground.
+E $D95F View the equivalent code in;
+. #LIST
+. { #YAKFOTHER$E2F6@bank7 }
+. LIST#
   $D95F,$03 Call #R$D9D6.
   $D962,$03 Call #R$CAD9.
   $D965,$08 Move the player down by #N$16 pixels, as the frame is a lot shorter.

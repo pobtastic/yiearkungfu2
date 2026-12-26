@@ -230,6 +230,11 @@ b$4000 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
  $5AA0 DEFB $07,$07,$07,$07,$07,$07,$07,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$42,$07,$07,$07,$07,$07 ;
  $5AC0 DEFB $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07 ;
  $5AE0 DEFB $07,$07,$07,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45 ; }
+; View the equivalent data in;
+; #LIST
+; { #YAKF$4000 }
+; { #YAKFOTHER$4000 }
+; LIST#
 
 i$5B00 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $5B08 DEFB $00,$00,$00,$00,$00,$00,$00,$00
@@ -1626,6 +1631,11 @@ b$8961 DEFB $02      ; Width in bytes.
  $8A11 DEFB $58,$00  ;
  $8A13 DEFB $78,$00  ;
  $8A15 DEFB $60,$00  ; }
+; View the equivalent data in;
+; #LIST
+; { #YAKF$7BE0 }
+; { #YAKFOTHER$DF4B@bank7 }
+; LIST#
 
 ; Graphics: Breath
 @label=Graphics_Breath
@@ -4537,6 +4547,11 @@ c$ACA8 LD ($AF5D),SP ; Write the stack pointer to *#R$AF5D.
  $ACBC LD ($AF63),DE ; }
  $ACC0 CALL $B4C6    ; Call #R$B4C6.
  $ACC3 JP $DB2B      ; Jump to #R$DB2B.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$6A80 }
+; { #YAKFOTHER$A8E8 }
+; LIST#
 
 ; Clear Screen
 ;
@@ -4599,6 +4614,11 @@ t$ACF0 DEFM "YEN-PEI " ; "#STR(#PC,$04,$08)".
  $AD18 DEFM "MEI-LING" ; "#STR(#PC,$04,$08)".
  $AD20 DEFM "HAN-CHEN" ; "#STR(#PC,$04,$08)".
  $AD28 DEFM "LI-JEN  " ; "#STR(#PC,$04,$08)".
+; View the equivalent data in;
+; #LIST
+; { #YAKF$6A40 }
+; { #YAKFOTHER$DEE8@bank7 }
+; LIST#
 
 ; Table: Character Row Addresses
 ;
@@ -4661,6 +4681,11 @@ w$AD60 DEFW $4000,$4100,$4200,$4300,$4400,$4500,$4600,$4700
  $AEB0 DEFW $50A0,$51A0,$52A0,$53A0,$54A0,$55A0,$56A0,$57A0
  $AEC0 DEFW $50C0,$51C0,$52C0,$53C0,$54C0,$55C0,$56C0,$57C0
  $AED0 DEFW $50E0,$51E0,$52E0,$53E0,$54E0,$55E0,$56E0,$57E0
+; View the equivalent data in;
+; #LIST
+; { #YAKF$766E }
+; { #YAKFOTHER$6B00 }
+; LIST#
 
 ; Unused
 u$AEE0 DEFB $FF
@@ -5008,6 +5033,10 @@ w$B026 DEFW $67BF,$6E58
  $B02A DEFW $641A,$5DC0
  $B02E DEFW $7BE1,$7437
  $B032 DEFW $816C,$6AF1
+; View the equivalent data in;
+; #LIST
+; { #YAKFOTHER$BDD0 }
+; LIST#
 
 ; Table: Backdrop Attributes
 ;
@@ -5018,6 +5047,10 @@ w$B036 DEFW $69F0,$7337
  $B03A DEFW $66BF,$631A
  $B03E DEFW $806C,$7AE0
  $B042 DEFW $830D,$6D58
+; View the equivalent data in;
+; #LIST
+; { #YAKFOTHER$BDD0 }
+; LIST#
 
 ; Draw Backdrop
 ;
@@ -5331,6 +5364,7 @@ c$B188 LD A,($DB2A)  ; {Jump to #R$B1BA if this is a one-player game.
  $B1D1 RET           ; Return.
 ; View the equivalent code in;
 ; #LIST
+; { #YAKF$752F }
 ; { #YAKFOTHER$B7F4 }
 ; LIST#
 
@@ -5474,6 +5508,12 @@ c$B203 PUSH AF       ; Stash the result on the stack.
  $B280 INC A         ;
  $B281 LD ($DB07),A  ; }
  $B284 JP $DB4C      ; Jump to #R$DB4C.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$731C }
+; { #YAKFOTHER$ABAA }
+; { #YAKFOTHER$F3F0@bank7 }
+; LIST#
 
 ; Messaging: Winner
 @label=Messaging_Winner
@@ -5484,6 +5524,11 @@ t$B287 DEFM "PLAYER"           ; "#STR(#PC,$04,$06)".
 ; Messaging: Game Over
 @label=Messaging_GameOver
 t$B29D DEFM "GAME OVER" ; "#STR(#PC,$04,$09)".
+; View the equivalent data in;
+; #LIST
+; { #YAKF$AD42 }
+; { #YAKFOTHER$DCC1@bank7 }
+; LIST#
 
 ; Choose Opponent Move
 ;
@@ -5604,6 +5649,7 @@ c$B2A6 LD A,($5CD8)  ; {Fetch the player's horizontal position into #REGd and
  $B328 RET           ; Return.
 ; View the equivalent code in;
 ; #LIST
+; { #YAKF$E38C }
 ; { #YAKFOTHER$F00B@bank7 }
 ; LIST#
 
@@ -5675,6 +5721,11 @@ b$B33A DEFB $03,$02,$00,$02,$01,$04,$03,$00
  $B362 DEFB $05,$04,$06,$04,$04,$08,$07,$04
  $B36A DEFB $08,$04,$05,$04,$04,$06,$05,$04
  $B372 DEFB $07,$04,$06,$04,$08,$04,$06,$04
+; View the equivalent data in;
+; #LIST
+; { #YAKF$772E }
+; { #YAKFOTHER$BAFC }
+; LIST#
 
 ; Opponent Wait
 ;
@@ -5701,6 +5752,10 @@ c$B37A LD A,($5CE6)  ; {Jump to #R$B391 if the opponent isn't standing still, as
 *$B391 POP HL        ; Take the return address off the stack.
  $B392 LD C,$00      ; Set the controls to nothing.
  $B394 RET           ; Return past the caller.
+; View the equivalent code in;
+; #LIST
+; { #YAKFOTHER$F160@bank7 }
+; LIST#
 
 ; Opponent Wait Timer
 ;
@@ -5773,6 +5828,11 @@ t$B3B3 DEFB $08,$01                     ; Column #N(#PEEK(#PC)), row
                                         ; #N(#PEEK(#PC+$01)).
  $B429 DEFM "4. CURSOR INTERFACE"       ; "#STR(#PC,$04,$13)".
  $B43C DEFB $FF                         ; Terminator.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$AD42 }
+; { #YAKFOTHER$DE3C@bank7 }
+; LIST#
 
 ; Messaging: Play Select
 ;
@@ -5932,6 +5992,12 @@ c$B4E4 SUB A         ; {Call #R$ACC6.
  $B51C JR Z,$B514    ; Jump to #R$B514 until one of them is pressed.
  $B51E LD ($DB29),A  ; Write the choice to *#R$DB29.
  $B521 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$B816 }
+; { #YAKF$B81A }
+; { #YAKFOTHER$B34C }
+; LIST#
 
 ; Pause
 ;
@@ -7635,6 +7701,11 @@ w$BCD9 DEFW $AAD6    ; Standing: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
  $BD83 DEFW $8CA0    ; Low weapon: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
  $BD85 DEFW $8D42    ; Defeated: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
  $BD87 DEFW $8CA0    ; Weapon ready: #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
+; View the equivalent data in;
+; #LIST
+; { #YAKF$7898 }
+; { #YAKFOTHER$BC8A }
+; LIST#
 
 ; Table: Mirrored Frames
 ;
@@ -7832,6 +7903,11 @@ b$BE51 DEFB $08,%00011100,$03 ; First attack.
  $BE87 DEFB $03,%11100000,$04 ; First attack.
  $BE8A DEFB $0A,%00001111,$03 ; Second attack.
  $BE8D DEFB $0A,%11110000,$04 ; Third attack.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$7940 }
+; { #YAKFOTHER$C3C6@bank0 }
+; LIST#
 
 ; Set Opponent Controls
 ;
@@ -7965,6 +8041,11 @@ c$BEC1 LD A,($DB07)  ; Fetch *#R$DB07.
  $BF2B CALL $BE94    ; Call #R$BE94.
  $BF2E CALL $BF65    ; Call #R$BF65.
  $BF31 JP $D561      ; Jump to #R$D561.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$7605 }
+; { #YAKFOTHER$B025 }
+; LIST#
 
 ; Face Opponent Left
 ;
@@ -8328,6 +8409,7 @@ c$C06C LD A,$01      ; {Write #N$01 to *#R$B395 and *#R$AF73.
 ; #LIST
 ; { #YAKF$EFE1 }
 ; { #YAKFOTHER$AD27 }
+; { #YAKFOTHER$AD95 }
 ; LIST#
 
 ; Update Victory Animation
@@ -8376,6 +8458,10 @@ c$C0F6 LD A,($CF7B)  ; {Return with the carry flag set if *#R$CF7B is not full.
                      ; zero.
  $C11C AND A         ; Reset the carry flag.
  $C11D RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #YAKFOTHER$AD95 }
+; LIST#
 
 ; Opponent Move Flags
 ;
@@ -8405,6 +8491,11 @@ w$C127 DEFW $C15C    ; #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
  $C133 DEFW $B825    ; #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
  $C135 DEFW $B831    ; #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
  $C137 DEFW $C294    ; #R(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
+; View the equivalent data in;
+; #LIST
+; { #YAKF$772E }
+; { #YAKFOTHER$BA11 }
+; LIST#
 
 ; Handler: Opponent
 ;
@@ -8955,6 +9046,7 @@ c$C294 LD A,($DB2A)  ; {Jump to #R$C2A4 if *#R$DB2A is set, as the second player
 ; View the equivalent code in;
 ; #LIST
 ; { #YAKF$E4FA }
+; { #YAKFOTHER$F00B@bank7 }
 ; LIST#
 
 ; Limit Opponent Speed
@@ -9177,6 +9269,7 @@ c$C47A LD A,($AF75)  ; {Return if *#R$AF75 is not #N($00), as the player can't
 ; View the equivalent code in;
 ; #LIST
 ; { #YAKF$EFE1 }
+; { #YAKFOTHER$ABAA }
 ; LIST#
 
 ; Table: Opponent Victory Animation
@@ -9872,6 +9965,11 @@ b$C81C DEFB $00,$00,$00
 ; Flying kick.
  $C846 DEFB $74,%11000000,$00 ; Facing left.
  $C849 DEFB $77,%00000011,$1C ; Facing right.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$7940 }
+; { #YAKFOTHER$C3C6@bank0 }
+; LIST#
 
 ; Handler: Player Attack
 ;
@@ -11334,6 +11432,7 @@ c$CF86 LD A,($CF7B)  ; Fetch *#R$CF7B.
  $D036 RET           ; Return.
 ; View the equivalent code in;
 ; #LIST
+; { #YAKF$752F }
 ; { #YAKFOTHER$B7F4 }
 ; LIST#
 
@@ -11513,6 +11612,7 @@ c$D0C9 LD A,($DB2A)  ; {Jump to #R$D0D4 if this is a one-player game.
 ; #LIST
 ; { #YAKF$752F }
 ; { #YAKFOTHER$B962 }
+; { #YAKFOTHER$B987 }
 ; LIST#
 
 ; Print Two Digits
@@ -11546,12 +11646,21 @@ c$D129 PUSH AF       ; Stash the value on the stack.
 ; This is binary coded decimal, and doesn't include the last zero.
 @label=Score
 g$D146 DEFW $0000
+; View the equivalent data in;
+; #LIST
+; { #YAKFOTHER$BE39 }
+; LIST#
 
 ; Hi-Score
 ;
 ; This is binary coded decimal, and doesn't include the last zero.
 @label=HiScore
 g$D148 DEFW $0000
+; View the equivalent data in;
+; #LIST
+; { #YAKF$765D }
+; { #YAKFOTHER$BE39 }
+; LIST#
 
 ; Graphics: Extra Characters
 ;
@@ -11815,6 +11924,10 @@ t$D2E4 DEFM "  SCORE     HI-SCORE     STAGE  " ; "#STR(#PC,$04,$20)".
  $D30D DEFM "KO"                               ; "#STR(#PC,$04,$02)".
 @label=Messaging_Round
  $D30F DEFM "ROUND"                            ; "#STR(#PC,$04,$05)".
+; View the equivalent data in;
+; #LIST
+; { #YAKFOTHER$B89F }
+; LIST#
 
 ; Draw Energy Frames
 ;
@@ -12043,6 +12156,7 @@ c$D3C0 LD BC,$DFFE   ; {Read from the keyboard;
  $D415 JP $ACB5      ; Jump to #R$ACB5.
 ; View the equivalent code in;
 ; #LIST
+; { #YAKF$E459 }
 ; { #YAKFOTHER$AF27 }
 ; LIST#
 
@@ -13160,6 +13274,11 @@ b$D894 DEFB $06
  $D8AD DEFB $FA
  $D8AE DEFB $FA
  $D8AF DEFB $00      ; Terminator.
+; View the equivalent data in;
+; #LIST
+; { #YAKF$ED66 }
+; { #YAKFOTHER$BAE1 }
+; LIST#
 
 ; Move Player In Jump
 ;
@@ -13220,6 +13339,13 @@ c$D8E7 CP $05        ; {Return if this isn't the start of the jump.
 @label=Start_Jump_Sideways_SetSpeed
 *$D8F8 LD ($D506),A  ; Write the speed to *#R$D506.
  $D8FB RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #YAKF$EB6F }
+; { #YAKF$EB8F }
+; { #YAKFOTHER$E1C9@bank7 }
+; { #YAKFOTHER$E250@bank7 }
+; LIST#
 
 ; Player: Flying Kick
 ;
@@ -13313,6 +13439,10 @@ c$D95F CALL $D9D6    ; Call #R$D9D6.
  $D977 LD A,$0A      ; {Write #N$0A to *#R$D50D.
  $D979 LD ($D50D),A  ; }
  $D97C RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #YAKFOTHER$E2F6@bank7 }
+; LIST#
 
 ; Table: Victory Animation
 ;
