@@ -1,19 +1,19 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Graphics:lee-young:Lee-Young]
-The player, who has nine frames at #R$84D0. They are mirrored in place by
-#R$CA3B when the player turns around.
+The player, who has nine frames at #R$84D0. The first seven are
+mirrored in place by #R$CA3B when the player turns around.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY3,$47,,$03($84D2-$854C-$01-$18){,,$30,$56}(lee-young-1*)
-| #UDGARRAY3,$47,,$03($8555-$85CF-$01-$18){,,$30,$56}(lee-young-2*)
-| #UDGARRAY4,$47,,$04($85D8-$867B-$01-$20){,,$40,$54}(lee-young-punch)
-| #UDGARRAY4,$47,,$04($8783-$8826-$01-$20){,,$40,$56}(lee-young-high-kick)
-| #UDGARRAY4,$47,,$04($86D5-$8778-$01-$20){,,$40,$56}(lee-young-low-kick) }
-{ #UDGARRAY3,$47,,$03($8682-$86CC-$01-$18){,,$30,$36}(lee-young-crouch)
-| #UDGARRAY4,$47,,$04($8831-$88B4-$01-$20){,,$40,$42}(lee-young-flying-kick)
-| #UDGARRAY4,$47,,$04($88B7-$88FA-$01-$20){,,$40,$2A}(lee-young-defeated-1)
-| #UDGARRAY4,$47,,$04($890D-$8950-$01-$20){,,$40,$2A}(lee-young-defeated-2) }
+{ #UDGARRAY$03,$47,,$03($84D2-$854C-$01-$18){,,$30,$56}(lee-young-1*)
+| #UDGARRAY$03,$47,,$03($8555-$85CF-$01-$18){,,$30,$56}(lee-young-2*)
+| #UDGARRAY$04,$47,,$04($85D8-$867B-$01-$20){,,$40,$54}(lee-young-punch)
+| #UDGARRAY$04,$47,,$04($8783-$8826-$01-$20){,,$40,$56}(lee-young-high-kick)
+| #UDGARRAY$04,$47,,$04($86D5-$8778-$01-$20){,,$40,$56}(lee-young-low-kick) }
+{ #UDGARRAY$03,$47,,$03($8682-$86CC-$01-$18){,,$30,$36}(lee-young-crouch)
+| #UDGARRAY$04,$47,,$04($8831-$88B4-$01-$20){,,$40,$42}(lee-young-flying-kick)
+| #UDGARRAY$04,$47,,$04($88B7-$88FA-$01-$20){,,$40,$2A}(lee-young-defeated-1)
+| #UDGARRAY$04,$47,,$04($890D-$8950-$01-$20){,,$40,$2A}(lee-young-defeated-2) }
 UDGTABLE#
 
 Walking:
@@ -23,19 +23,19 @@ Walking:
 UDGTABLE#
 
 [Graphics:yen-pei:Yen-Pei]
-The first opponent, who has eight frames at #R$A788, and one more for flying at #R$D9E4. The weapon is
-the #LINK(Graphics#pigtail)(pigtail).
+The first opponent, who has eight frames at #R$A788, and one more for
+flying at #R$D9E4. The weapon is the #LINK(Graphics#pigtail)(pigtail).
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY5,$47,,$05($A78A-$A82E-$01-$28){,,$50,$46}(yen-pei-1)
-| #UDGARRAY5,$47,,$05($A83B-$A907-$01-$28){,,$50,$52}(yen-pei-2)
-| #UDGARRAY4,$47,,$04($A90A-$A96D-$01-$20){,,$40,$3C}(yen-pei-3)
-| #UDGARRAY4,$47,,$04($A984-$AA27-$01-$20){,,$40,$54}(yen-pei-4)
-| #UDGARRAY4,$47,,$04($AA2E-$AAD1-$01-$20){,,$40,$54}(yen-pei-5*) }
-{ #UDGARRAY4,$47,,$04($AAD8-$AB7B-$01-$20){,,$40,$54}(yen-pei-6*)
-| #UDGARRAY4,$47,,$04($AB82-$AC05-$01-$20){,,$40,$4A}(yen-pei-7)
-| #UDGARRAY4,$47,,$04($AC18-$AC5B-$01-$20){,,$40,$2A}(yen-pei-8)
-| #UDGARRAY6,$47,,$06($D9E6-$DA7B-$01-$30)(yen-pei-flying) }
+{ #UDGARRAY$05,$47,,$05($A78A-$A82E-$01-$28){,,$50,$46}(yen-pei-1)
+| #UDGARRAY$05,$47,,$05($A83B-$A907-$01-$28){,,$50,$52}(yen-pei-2)
+| #UDGARRAY$04,$47,,$04($A90A-$A96D-$01-$20){,,$40,$3C}(yen-pei-3)
+| #UDGARRAY$04,$47,,$04($A984-$AA27-$01-$20){,,$40,$54}(yen-pei-4)
+| #UDGARRAY$04,$47,,$04($AA2E-$AAD1-$01-$20){,,$40,$54}(yen-pei-5*) }
+{ #UDGARRAY$04,$47,,$04($AAD8-$AB7B-$01-$20){,,$40,$54}(yen-pei-6*)
+| #UDGARRAY$04,$47,,$04($AB82-$AC05-$01-$20){,,$40,$4A}(yen-pei-7)
+| #UDGARRAY$04,$47,,$04($AC18-$AC5B-$01-$20){,,$40,$2A}(yen-pei-8)
+| #UDGARRAY$06,$47,,$06($D9E6-$DA7B-$01-$30)(yen-pei-flying) }
 UDGTABLE#
 
 Walking:
@@ -49,13 +49,13 @@ The second opponent, who has seven frames at #R$969E. The weapon is
 the #LINK(Graphics#fan)(fan).
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY2,$47,,$02($96A0-$96F1-$01-$10){,,$20,$52}(lan-fang-1*)
-| #UDGARRAY2,$47,,$02($96F4-$9745-$01-$10){,,$20,$52}(lan-fang-2*)
-| #UDGARRAY3,$47,,$03($9748-$9792-$01-$18){,,$30,$3E}(lan-fang-3)
-| #UDGARRAY4,$47,,$04($97A7-$984A-$01-$20){,,$40,$52}(lan-fang-4)
-| #UDGARRAY4,$47,,$04($984D-$98F0-$01-$20){,,$40,$52}(lan-fang-5) }
-{ #UDGARRAY3,$47,,$03($98F3-$996D-$01-$18){,,$30,$52}(lan-fang-6)
-| #UDGARRAY3,$47,,$03($9970-$998A-$01-$18)(lan-fang-7) }
+{ #UDGARRAY$02,$47,,$02($96A0-$96F1-$01-$10){,,$20,$52}(lan-fang-1*)
+| #UDGARRAY$02,$47,,$02($96F4-$9745-$01-$10){,,$20,$52}(lan-fang-2*)
+| #UDGARRAY$03,$47,,$03($9748-$9792-$01-$18){,,$30,$3E}(lan-fang-3)
+| #UDGARRAY$04,$47,,$04($97A7-$984A-$01-$20){,,$40,$52}(lan-fang-4)
+| #UDGARRAY$04,$47,,$04($984D-$98F0-$01-$20){,,$40,$52}(lan-fang-5) }
+{ #UDGARRAY$03,$47,,$03($98F3-$996D-$01-$18){,,$30,$52}(lan-fang-6)
+| #UDGARRAY$03,$47,,$03($9970-$998A-$01-$18)(lan-fang-7) }
 UDGTABLE#
 
 Walking:
@@ -69,14 +69,14 @@ The third opponent, who has eight frames at #R$9DE1. The weapon is
 #LINK(Graphics#breath)(breath).
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY3,$47,,$03($9DE3-$9E5D-$01-$18){,,$30,$56}(po-chin-1*)
-| #UDGARRAY5,$47,,$05($9E66-$9F32-$01-$28){,,$50,$56}(po-chin-2)
-| #UDGARRAY4,$47,,$04($9F3F-$9FE2-$01-$20){,,$40,$56}(po-chin-3)
-| #UDGARRAY4,$47,,$04($9FED-$A090-$01-$20){,,$40,$56}(po-chin-4)
-| #UDGARRAY4,$47,,$04($A09B-$A13E-$01-$20){,,$40,$56}(po-chin-5*) }
-{ #UDGARRAY4,$47,,$04($A149-$A18C-$01-$20){,,$40,$28}(po-chin-6)
-| #UDGARRAY4,$47,,$04($A19B-$A1FE-$01-$20){,,$40,$36}(po-chin-7)
-| #UDGARRAY4,$47,,$04($A209-$A24C-$01-$20)(po-chin-8) }
+{ #UDGARRAY$03,$47,,$03($9DE3-$9E5D-$01-$18){,,$30,$56}(po-chin-1*)
+| #UDGARRAY$05,$47,,$05($9E66-$9F32-$01-$28){,,$50,$56}(po-chin-2)
+| #UDGARRAY$04,$47,,$04($9F3F-$9FE2-$01-$20){,,$40,$56}(po-chin-3)
+| #UDGARRAY$04,$47,,$04($9FED-$A090-$01-$20){,,$40,$56}(po-chin-4)
+| #UDGARRAY$04,$47,,$04($A09B-$A13E-$01-$20){,,$40,$56}(po-chin-5*) }
+{ #UDGARRAY$04,$47,,$04($A149-$A18C-$01-$20){,,$40,$28}(po-chin-6)
+| #UDGARRAY$04,$47,,$04($A19B-$A1FE-$01-$20){,,$40,$36}(po-chin-7)
+| #UDGARRAY$04,$47,,$04($A209-$A24C-$01-$20)(po-chin-8) }
 UDGTABLE#
 
 Walking:
@@ -90,14 +90,14 @@ The fourth opponent, who has eight frames at #R$9266. The weapon is
 the #LINK(Graphics#mask)(mask).
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY4,$47,,$04($9268-$930B-$01-$20){,,$40,$52}(wen-hu-1*)
-| #UDGARRAY4,$47,,$04($930E-$93B1-$01-$20){,,$40,$52}(wen-hu-2*)
-| #UDGARRAY3,$47,,$03($93B4-$942E-$01-$18){,,$30,$52}(wen-hu-3)
-| #UDGARRAY4,$47,,$04($9431-$94D4-$01-$20){,,$40,$52}(wen-hu-4)
-| #UDGARRAY3,$47,,$03($94D7-$9551-$01-$18){,,$30,$52}(wen-hu-5) }
-{ #UDGARRAY4,$47,,$04($9554-$95B7-$01-$20){,,$40,$3A}(wen-hu-6)
-| #UDGARRAY4,$47,,$04($95CA-$964D-$01-$20){,,$40,$4E}(wen-hu-7)
-| #UDGARRAY3,$47,,$03($9668-$969A-$01-$18){,,$30,$24}(wen-hu-8) }
+{ #UDGARRAY$04,$47,,$04($9268-$930B-$01-$20){,,$40,$52}(wen-hu-1*)
+| #UDGARRAY$04,$47,,$04($930E-$93B1-$01-$20){,,$40,$52}(wen-hu-2*)
+| #UDGARRAY$03,$47,,$03($93B4-$942E-$01-$18){,,$30,$52}(wen-hu-3)
+| #UDGARRAY$04,$47,,$04($9431-$94D4-$01-$20){,,$40,$52}(wen-hu-4)
+| #UDGARRAY$03,$47,,$03($94D7-$9551-$01-$18){,,$30,$52}(wen-hu-5) }
+{ #UDGARRAY$04,$47,,$04($9554-$95B7-$01-$20){,,$40,$3A}(wen-hu-6)
+| #UDGARRAY$04,$47,,$04($95CA-$964D-$01-$20){,,$40,$4E}(wen-hu-7)
+| #UDGARRAY$03,$47,,$03($9668-$969A-$01-$18){,,$30,$24}(wen-hu-8) }
 UDGTABLE#
 
 Walking:
@@ -111,15 +111,15 @@ The fifth opponent, who has nine frames at #R$A269. The weapon is
 the #LINK(Graphics#boomerang)(boomerang).
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY3,$47,,$03($A26B-$A2E5-$01-$18){,,$30,$56}(wei-chin-1*)
-| #UDGARRAY4,$47,,$04($A2EE-$A391-$01-$20){,,$40,$56}(wei-chin-2)
-| #UDGARRAY4,$47,,$04($A39C-$A43F-$01-$20){,,$40,$56}(wei-chin-3)
-| #UDGARRAY4,$47,,$04($A44A-$A4ED-$01-$20){,,$40,$56}(wei-chin-4)
-| #UDGARRAY4,$47,,$04($A4F8-$A59B-$01-$20){,,$40,$56}(wei-chin-5) }
-{ #UDGARRAY4,$47,,$04($A5A6-$A649-$01-$20){,,$40,$56}(wei-chin-6)
-| #UDGARRAY3,$47,,$03($A654-$A6CE-$01-$18){,,$30,$56}(wei-chin-7*)
-| #UDGARRAY4,$47,,$04($A6D7-$A73A-$01-$20){,,$40,$3E}(wei-chin-8)
-| #UDGARRAY3,$47,,$03($A755-$A787-$01-$18){,,$30,$22}(wei-chin-9) }
+{ #UDGARRAY$03,$47,,$03($A26B-$A2E5-$01-$18){,,$30,$56}(wei-chin-1*)
+| #UDGARRAY$04,$47,,$04($A2EE-$A391-$01-$20){,,$40,$56}(wei-chin-2)
+| #UDGARRAY$04,$47,,$04($A39C-$A43F-$01-$20){,,$40,$56}(wei-chin-3)
+| #UDGARRAY$04,$47,,$04($A44A-$A4ED-$01-$20){,,$40,$56}(wei-chin-4)
+| #UDGARRAY$04,$47,,$04($A4F8-$A59B-$01-$20){,,$40,$56}(wei-chin-5) }
+{ #UDGARRAY$04,$47,,$04($A5A6-$A649-$01-$20){,,$40,$56}(wei-chin-6)
+| #UDGARRAY$03,$47,,$03($A654-$A6CE-$01-$18){,,$30,$56}(wei-chin-7*)
+| #UDGARRAY$04,$47,,$04($A6D7-$A73A-$01-$20){,,$40,$3E}(wei-chin-8)
+| #UDGARRAY$03,$47,,$03($A755-$A787-$01-$18){,,$30,$22}(wei-chin-9) }
 UDGTABLE#
 
 Walking:
@@ -133,15 +133,15 @@ The sixth opponent, who has nine frames at #R$99A0. The weapon is
 the #LINK(Graphics#knife)(knife).
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY3,$47,,$03($99A2-$9A1C-$01-$18){,,$30,$56}(mei-ling-1*)
-| #UDGARRAY3,$47,,$03($9A25-$9A9F-$01-$18){,,$30,$56}(mei-ling-2*)
-| #UDGARRAY3,$47,,$03($9AA8-$9B0A-$01-$18)(mei-ling-3)
-| #UDGARRAY3,$47,,$03($9B22-$9B84-$01-$18)(mei-ling-4)
-| #UDGARRAY4,$47,,$04($9B9C-$9C1F-$01-$20){,,$40,$4A}(mei-ling-5) }
-{ #UDGARRAY3,$47,,$03($9C32-$9CAC-$01-$18){,,$30,$56}(mei-ling-6)
-| #UDGARRAY4,$47,,$04($9CB5-$9D38-$01-$20)(mei-ling-7)
-| #UDGARRAY3,$47,,$03($9D57-$9DA1-$01-$18){,,$30,$38}(mei-ling-8)
-| #UDGARRAY4,$47,,$04($9DAD-$9DD0-$01-$20){,,$40,$1A}(mei-ling-9) }
+{ #UDGARRAY$03,$47,,$03($99A2-$9A1C-$01-$18){,,$30,$56}(mei-ling-1*)
+| #UDGARRAY$03,$47,,$03($9A25-$9A9F-$01-$18){,,$30,$56}(mei-ling-2*)
+| #UDGARRAY$03,$47,,$03($9AA8-$9B0A-$01-$18)(mei-ling-3)
+| #UDGARRAY$03,$47,,$03($9B22-$9B84-$01-$18)(mei-ling-4)
+| #UDGARRAY$04,$47,,$04($9B9C-$9C1F-$01-$20){,,$40,$4A}(mei-ling-5) }
+{ #UDGARRAY$03,$47,,$03($9C32-$9CAC-$01-$18){,,$30,$56}(mei-ling-6)
+| #UDGARRAY$04,$47,,$04($9CB5-$9D38-$01-$20)(mei-ling-7)
+| #UDGARRAY$03,$47,,$03($9D57-$9DA1-$01-$18){,,$30,$38}(mei-ling-8)
+| #UDGARRAY$04,$47,,$04($9DAD-$9DD0-$01-$20){,,$40,$1A}(mei-ling-9) }
 UDGTABLE#
 
 Walking:
@@ -155,14 +155,14 @@ The seventh opponent, who has eight frames at #R$8D71. The weapon is
 the #LINK(Graphics#bomb)(bomb).
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY4,$47,,$04($8D73-$8E16-$01-$20){,,$40,$56}(han-chen-1*)
-| #UDGARRAY4,$47,,$04($8E21-$8EC4-$01-$20){,,$40,$56}(han-chen-2*)
-| #UDGARRAY3,$47,,$03($8ECF-$8F49-$01-$18){,,$30,$56}(han-chen-3)
-| #UDGARRAY4,$47,,$04($8F52-$8FF5-$01-$20){,,$40,$56}(han-chen-4)
-| #UDGARRAY5,$47,,$05($9000-$907C-$01-$28){,,$50,$3A}(han-chen-5) }
-{ #UDGARRAY4,$47,,$04($9093-$9136-$01-$20){,,$40,$56}(han-chen-6)
-| #UDGARRAY5,$47,,$05($9141-$920D-$01-$28){,,$50,$56}(han-chen-7)
-| #UDGARRAY4,$47,,$04($921A-$925D-$01-$20){,,$40,$26}(han-chen-8) }
+{ #UDGARRAY$04,$47,,$04($8D73-$8E16-$01-$20){,,$40,$56}(han-chen-1*)
+| #UDGARRAY$04,$47,,$04($8E21-$8EC4-$01-$20){,,$40,$56}(han-chen-2*)
+| #UDGARRAY$03,$47,,$03($8ECF-$8F49-$01-$18){,,$30,$56}(han-chen-3)
+| #UDGARRAY$04,$47,,$04($8F52-$8FF5-$01-$20){,,$40,$56}(han-chen-4)
+| #UDGARRAY$05,$47,,$05($9000-$907C-$01-$28){,,$50,$3A}(han-chen-5) }
+{ #UDGARRAY$04,$47,,$04($9093-$9136-$01-$20){,,$40,$56}(han-chen-6)
+| #UDGARRAY$05,$47,,$05($9141-$920D-$01-$28){,,$50,$56}(han-chen-7)
+| #UDGARRAY$04,$47,,$04($921A-$925D-$01-$20){,,$40,$26}(han-chen-8) }
 UDGTABLE#
 
 Walking:
@@ -176,98 +176,98 @@ The last opponent, who has three frames at #R$8C26. The weapon is
 #LINK(Graphics#lightning)(lightning).
 
 #UDGTABLE(default,centre,centre,centre)
-{ #UDGARRAY3,$47,,$03($8C28-$8C8A-$01-$18)(li-jen-1)
-| #UDGARRAY4,$47,,$04($8CA2-$8D25-$01-$20)(li-jen-2)
-| #UDGARRAY3,$47,,$03($8D44-$8D5E-$01-$18){,,$30,$1E}(li-jen-3) }
+{ #UDGARRAY$03,$47,,$03($8C28-$8C8A-$01-$18)(li-jen-1)
+| #UDGARRAY$04,$47,,$04($8CA2-$8D25-$01-$20)(li-jen-2)
+| #UDGARRAY$03,$47,,$03($8D44-$8D5E-$01-$18){,,$30,$1E}(li-jen-3) }
 UDGTABLE#
 
 [Graphics:pigtail:Pigtail]
 Yen-Pei's weapon, which has a graphic for each length at #R$B55A.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$47,,$02($B55C-$B55D-$01){,,$20,$06}(pigtail-1) }
-{ #UDGARRAY4,$47,,$04($B564-$B567-$01){,,$40,$06}(pigtail-2) }
-{ #UDGARRAY6,$47,,$06($B572-$B577-$01){,,$60,$06}(pigtail-3) }
-{ #UDGARRAY8,$47,,$08($B586-$B58D-$01){,,$80,$06}(pigtail-4) }
-{ #UDGARRAY10,$47,,$0A($B5A0-$B5A9-$01){,,$A0,$06}(pigtail-5) }
-{ #UDGARRAY12,$47,,$0C($B5C0-$B5CB-$01){,,$C0,$06}(pigtail-6) }
-{ #UDGARRAY14,$47,,$0E($B5E6-$B5F3-$01){,,$E0,$06}(pigtail-7) }
+{ #UDGARRAY$02,$47,,$02($B55C-$B55D-$01){,,$20,$06}(pigtail-1) }
+{ #UDGARRAY$04,$47,,$04($B564-$B567-$01){,,$40,$06}(pigtail-2) }
+{ #UDGARRAY$06,$47,,$06($B572-$B577-$01){,,$60,$06}(pigtail-3) }
+{ #UDGARRAY$08,$47,,$08($B586-$B58D-$01){,,$80,$06}(pigtail-4) }
+{ #UDGARRAY$0A,$47,,$0A($B5A0-$B5A9-$01){,,$A0,$06}(pigtail-5) }
+{ #UDGARRAY$0C,$47,,$0C($B5C0-$B5CB-$01){,,$C0,$06}(pigtail-6) }
+{ #UDGARRAY$0E,$47,,$0E($B5E6-$B5F3-$01){,,$E0,$06}(pigtail-7) }
 UDGTABLE#
 
 [Graphics:fan:Fan]
 Lan-Fang's weapon at #R$8961.
 
 #UDGTABLE(default,centre,centre,centre,centre)
-{ #UDGARRAY2,$47,,$02($8963-$8974-$01-$10){,,$20,$1E}(fan-1)
-| #UDGARRAY2,$47,,$02($8983-$8984-$01){,,$20,$0A}(fan-2)
-| #UDGARRAY2,$47,,$02($898F-$8990-$01){,,$20,$0A}(fan-3)
-| #UDGARRAY2,$47,,$02($899B-$89AC-$01-$10)(fan-4) }
-{ #UDGARRAY2,$47,,$02($89BD-$89CE-$01-$10)(fan-5)
-| #UDGARRAY2,$47,,$02($89DF-$89E0-$01){,,$20,$0A}(fan-6)
-| #UDGARRAY2,$47,,$02($89EB-$89EC-$01){,,$20,$0A}(fan-7)
-| #UDGARRAY2,$47,,$02($89F7-$8A08-$01-$10)(fan-8) }
+{ #UDGARRAY$02,$47,,$02($8963-$8974-$01-$10){,,$20,$1E}(fan-1)
+| #UDGARRAY$02,$47,,$02($8983-$8984-$01){,,$20,$0A}(fan-2)
+| #UDGARRAY$02,$47,,$02($898F-$8990-$01){,,$20,$0A}(fan-3)
+| #UDGARRAY$02,$47,,$02($899B-$89AC-$01-$10)(fan-4) }
+{ #UDGARRAY$02,$47,,$02($89BD-$89CE-$01-$10)(fan-5)
+| #UDGARRAY$02,$47,,$02($89DF-$89E0-$01){,,$20,$0A}(fan-6)
+| #UDGARRAY$02,$47,,$02($89EB-$89EC-$01){,,$20,$0A}(fan-7)
+| #UDGARRAY$02,$47,,$02($89F7-$8A08-$01-$10)(fan-8) }
 UDGTABLE#
 
 [Graphics:breath:Breath]
 Po-Chin's weapon at #R$8A17. This stuns the player instead of taking energy.
 
 #UDGTABLE(default,centre,centre)
-{ #UDGARRAY2,$47,,$02($8A19-$8A2A-$01-$10){,,$20,$18}(breath-1)
-| #UDGARRAY2,$47,,$02($8A33-$8A44-$01-$10){,,$20,$18}(breath-2) }
+{ #UDGARRAY$02,$47,,$02($8A19-$8A2A-$01-$10){,,$20,$18}(breath-1)
+| #UDGARRAY$02,$47,,$02($8A33-$8A44-$01-$10){,,$20,$18}(breath-2) }
 UDGTABLE#
 
 [Graphics:mask:Mask]
 Wen-Hu's weapon at #R$8A76.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY1,$47,,$01($8A78-$8A80-$08){,,$10,$1E}(mask) }
+{ #UDGARRAY$01,$47,,$01($8A78-$8A80-$08){,,$10,$1E}(mask) }
 UDGTABLE#
 
 [Graphics:boomerang:Boomerang]
 Wei-Chin's weapon at #R$8A4B.
 
 #UDGTABLE(default,centre,centre,centre,centre)
-{ #UDGARRAY2,$47,,$02($8A4D-$8A4E-$01){,,$20,$0A}(boomerang-1)
-| #UDGARRAY1,$47,,$01($8A59)(boomerang-2)
-| #UDGARRAY2,$47,,$02($8A63-$8A64-$01){,,$20,$0A}(boomerang-3)
-| #UDGARRAY1,$47,,$01($8A6F){,,$10,$0E}(boomerang-4) }
+{ #UDGARRAY$02,$47,,$02($8A4D-$8A4E-$01){,,$20,$0A}(boomerang-1)
+| #UDGARRAY$01,$47,,$01($8A59)(boomerang-2)
+| #UDGARRAY$02,$47,,$02($8A63-$8A64-$01){,,$20,$0A}(boomerang-3)
+| #UDGARRAY$01,$47,,$01($8A6F){,,$10,$0E}(boomerang-4) }
 UDGTABLE#
 
 [Graphics:knife:Knife]
 Mei-Ling's weapon at #R$8A87.
 
 #UDGTABLE(default,centre,centre)
-{ #UDGARRAY2,$47,,$02($8A89-$8A8A-$01){,,$20,$0C}(knife-1)
-| #UDGARRAY2,$47,,$02($8A97-$8A98-$01){,,$20,$0C}(knife-2) }
+{ #UDGARRAY$02,$47,,$02($8A89-$8A8A-$01){,,$20,$0C}(knife-1)
+| #UDGARRAY$02,$47,,$02($8A97-$8A98-$01){,,$20,$0C}(knife-2) }
 UDGTABLE#
 
 [Graphics:bomb:Bomb]
 Han-Chen's weapon at #R$8AA3, and the explosion at #R$8AFF.
 
 #UDGTABLE(default,centre,centre)
-{ #UDGARRAY1,$47,,$01($8AA5-$8AAD-$08)(bomb)
-| #UDGARRAY2,$47,,$02($8B01-$8B12-$01-$10){,,$20,$1E}(explosion) }
+{ #UDGARRAY$01,$47,,$01($8AA5-$8AAD-$08)(bomb)
+| #UDGARRAY$02,$47,,$02($8B01-$8B12-$01-$10){,,$20,$1E}(explosion) }
 UDGTABLE#
 
 [Graphics:lightning:Lightning]
 Li-Jen's weapon at #R$8AB5.
 
 #UDGTABLE(default,centre,centre)
-{ #UDGARRAY1,$47,,$01($8AB7-$8ABF-$08){,,$10,$16}(lightning-1)
-| #UDGARRAY1,$47,,$01($8AC4-$8ACC-$08){,,$10,$16}(lightning-2) }
+{ #UDGARRAY$01,$47,,$01($8AB7-$8ABF-$08){,,$10,$16}(lightning-1)
+| #UDGARRAY$01,$47,,$01($8AC4-$8ACC-$08){,,$10,$16}(lightning-2) }
 UDGTABLE#
 
 [Graphics:small-enemies:Small Enemies]
-These appear during the walks. The graphics are at #R$8B56, and the last four are
-the ones which roll along.
+These appear during the walks. The graphics are at #R$8B56, and the last
+four are the ones which roll along.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY2,$47,,$02($8B58-$8B79-$01-$10){,,$20,$22}(small-enemy-1)
-| #UDGARRAY2,$47,,$02($8B7C-$8B9D-$01-$10){,,$20,$22}(small-enemy-2)
-| #UDGARRAY2,$47,,$02($8BA0-$8BB1-$01-$10)(small-enemy-3)
-| #UDGARRAY2,$47,,$02($8BC2-$8BD3-$01-$10)(small-enemy-4)
-| #UDGARRAY2,$47,,$02($8BE4-$8BF5-$01-$10)(small-enemy-5)
-| #UDGARRAY2,$47,,$02($8C06-$8C17-$01-$10)(small-enemy-6) }
+{ #UDGARRAY$02,$47,,$02($8B58-$8B79-$01-$10){,,$20,$22}(small-enemy-1)
+| #UDGARRAY$02,$47,,$02($8B7C-$8B9D-$01-$10){,,$20,$22}(small-enemy-2)
+| #UDGARRAY$02,$47,,$02($8BA0-$8BB1-$01-$10)(small-enemy-3)
+| #UDGARRAY$02,$47,,$02($8BC2-$8BD3-$01-$10)(small-enemy-4)
+| #UDGARRAY$02,$47,,$02($8BE4-$8BF5-$01-$10)(small-enemy-5)
+| #UDGARRAY$02,$47,,$02($8C06-$8C17-$01-$10)(small-enemy-6) }
 UDGTABLE#
 
 [Graphics:impacts:Impacts]
@@ -275,8 +275,8 @@ Shown when a small enemy hits the player, and when the player hits a small
 enemy. The graphics are at #R$8ACF.
 
 #UDGTABLE(default,centre,centre)
-{ #UDGARRAY2,$47,,$02($8AD1-$8AE2-$01-$10){,,$20,$16}(impact-1)
-| #UDGARRAY2,$47,,$02($8AE9-$8AFA-$01-$10){,,$20,$16}(impact-2) }
+{ #UDGARRAY$02,$47,,$02($8AD1-$8AE2-$01-$10){,,$20,$16}(impact-1)
+| #UDGARRAY$02,$47,,$02($8AE9-$8AFA-$01-$10){,,$20,$16}(impact-2) }
 UDGTABLE#
 
 [Graphics:noodles:Noodles]
@@ -284,7 +284,7 @@ These make the player safe from the opponent for a while. The graphic is at
 #R$8B1F, and they are moved by #R$AF93.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(noodles) }
+{ #UDGARRAY$02,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(noodles) }
 UDGTABLE#
 
 [Graphics:energy-icons:Energy Icons]

@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ;
 ; SkoolKit ref file for Yie Ar Kung Fu 2
@@ -17,8 +17,8 @@ GameDir=yiearkungfu2
 [Game]
 Game=Yie Ar Kung Fu 2
 Logo=#LOGO0,0(logo)
-Release=Yie Ar Kung Fu 2 RAM disassembly 20261225
-Copyright=&#169; 1986 Imagine Software, Konami<br />&#169; 2026 ArcadeGeek LTD.
+Release=Yie Ar Kung Fu 2 RAM disassembly 20270102
+Copyright=&#169; 1986 Imagine Software, Konami<br />&#169; 2027 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/yiearkungfu2/
 Canonical=https://skoolkit.arcadegeek.co.uk/yiearkungfu2/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/yiearkungfu2/
@@ -27,11 +27,14 @@ LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
 
 [Titles+]
+Asm-g=Game Status Buffer entry at {entry[address]}
 GameStatusBuffer=Game Status Buffer
+GraphicGlitches=Graphic Glitches
 MemoryMap=Memory Map
 UnusedMap=Unused Addresses
 
-[PageHeaders]
+[PageHeaders+]
+Asm-g=Game Status Buffer
 GameIndex=The complete<>RAM disassembly
 
 [Paths+]
@@ -75,26 +78,8 @@ Sounds
 )
 #DEF(#COLOUR(id)
   #LET(ink=$id&$07)#IF({ink}>=$00)(INK:
-    #MAP({ink})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE)),
+    #MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)),
   #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:
-    #MAP({paper})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE))
+    #MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))
   #LET(bright=$id&$40)#IF({bright}>$00)((BRIGHT))
   #LET(flash=$id&$80)#IF({flash}>$00)(FLASH: ON))

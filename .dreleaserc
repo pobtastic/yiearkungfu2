@@ -1,4 +1,4 @@
-# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+# Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 GAME=yak2
 SRCFILES=$(echo yak2.skool {yak2,analytics,bases,changelog,data,facts,graphics,locations,pokes,sounds}.ref linking.py COPYING)
 DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"

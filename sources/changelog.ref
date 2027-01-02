@@ -1,7 +1,15 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Page:Changelog]
 SectionType=BulletPoints
+
+[Changelog:20270102]
+-
+
+- Added descriptions to all of the graphics and messages.
+- Corrected which characters #R$DAB1 takes from #R$D14A.
+- Corrected which of the player's frames are mirrored by #R$D5C5 and #R$D5D9.
+- Corrected the addresses of the flags for each weapon at #R$B532.
 
 [Changelog:20261225]
 -

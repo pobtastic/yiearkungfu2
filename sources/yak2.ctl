@@ -1,4 +1,4 @@
-; Copyright Imagine Software, Konami 1986, 2026 ArcadeGeek LTD.
+; Copyright Imagine Software, Konami 1986, 2027 ArcadeGeek LTD.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g.
 ; Print_HighScore_Loop.
 
@@ -6,10 +6,10 @@
 > $4000 @rom
 > $4000 @writer=:linking.YieArKungFuAsmWriter
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
-> $4000 @expand=#DEF(#SPRITE(id)#MAP($id)||#R(#PEEK(44769+$id*2)+#PEEK(44770+$id*2)*256)|43:#R$BCD9(standing)|44:#R$BCD9(walking)|45:#R$BCD9(first attack)|46:#R$BCD9(second attack)|47:#R$BCD9(third attack)|48:#R$BCD9(crouching)|49:#R$BCD9(high weapon)|50:#R$BCD9(middle weapon)|51:#R$BCD9(low weapon)|52:#R$BCD9(defeated)|53:#R$BCD9(weapon ready)||)
+> $4000 @expand=#DEF(#SPRITE(id)#MAP($id)||#R(#PEEK($AEE1+$id*$02)+#PEEK($AEE2+$id*$02)*$0100)|$2B:#R$BCD9(standing)|$2C:#R$BCD9(walking)|$2D:#R$BCD9(first attack)|$2E:#R$BCD9(second attack)|$2F:#R$BCD9(third attack)|$30:#R$BCD9(crouching)|$31:#R$BCD9(high weapon)|$32:#R$BCD9(middle weapon)|$33:#R$BCD9(low weapon)|$34:#R$BCD9(defeated)|$35:#R$BCD9(weapon ready)||)
 
 b $4000 Loading Screen
 D $4000 #UDGTABLE
@@ -218,60 +218,66 @@ u $840D
 
 b $84D0 Graphics: Lee-Young
 @ $84D0 label=Graphics_LeeYoung
+D $84D0 The player's graphics. #R$CA3B flips all of these in place to turn the
+. player around, apart from the two defeated frames.
 N $84D0 Standing.
   $84D0,$01 Width in bytes.
   $84D1,$01 Height in pixels.
-  $84D2,$81,$03 #UDGARRAY3,$47,,$03($84D2-$854C-$01-$18){,,$30,$56}(lee-young-1)
+  $84D2,$81,$03
+. #UDGARRAY$03,$47,,$03($84D2-$854C-$01-$18){,,$30,$56}(lee-young-1)
 N $8553 Walking.
 @ $8553 label=Graphics_LeeYoung_Walking
   $8553,$01 Width in bytes.
   $8554,$01 Height in pixels.
-  $8555,$81,$03 #UDGARRAY3,$47,,$03($8555-$85CF-$01-$18){,,$30,$56}(lee-young-2)
+  $8555,$81,$03
+. #UDGARRAY$03,$47,,$03($8555-$85CF-$01-$18){,,$30,$56}(lee-young-2)
 N $85D6 Punching.
 @ $85D6 label=Graphics_LeeYoung_Punching
   $85D6,$01 Width in bytes.
   $85D7,$01 Height in pixels.
   $85D8,$A8,$04
-. #UDGARRAY4,$47,,$04($85D8-$867B-$01-$20){,,$40,$54}(lee-young-punch)
+. #UDGARRAY$04,$47,,$04($85D8-$867B-$01-$20){,,$40,$54}(lee-young-punch)
 N $8680 Crouching.
 @ $8680 label=Graphics_LeeYoung_Crouching
   $8680,$01 Width in bytes.
   $8681,$01 Height in pixels.
   $8682,$51,$03
-. #UDGARRAY3,$47,,$03($8682-$86CC-$01-$18){,,$30,$36}(lee-young-crouch)
+. #UDGARRAY$03,$47,,$03($8682-$86CC-$01-$18){,,$30,$36}(lee-young-crouch)
 N $86D3 Low kick.
 @ $86D3 label=Graphics_LeeYoung_LowKick
   $86D3,$01 Width in bytes.
   $86D4,$01 Height in pixels.
   $86D5,$AC,$04
-. #UDGARRAY4,$47,,$04($86D5-$8778-$01-$20){,,$40,$56}(lee-young-low-kick)
+. #UDGARRAY$04,$47,,$04($86D5-$8778-$01-$20){,,$40,$56}(lee-young-low-kick)
 N $8781 High kick.
 @ $8781 label=Graphics_LeeYoung_HighKick
   $8781,$01 Width in bytes.
   $8782,$01 Height in pixels.
   $8783,$AC,$04
-. #UDGARRAY4,$47,,$04($8783-$8826-$01-$20){,,$40,$56}(lee-young-high-kick)
+. #UDGARRAY$04,$47,,$04($8783-$8826-$01-$20){,,$40,$56}(lee-young-high-kick)
 N $882F Flying kick.
 @ $882F label=Graphics_LeeYoung_FlyingKick
   $882F,$01 Width in bytes.
   $8830,$01 Height in pixels.
   $8831,$84,$04
-. #UDGARRAY4,$47,,$04($8831-$88B4-$01-$20){,,$40,$42}(lee-young-flying-kick)
+. #UDGARRAY$04,$47,,$04($8831-$88B4-$01-$20){,,$40,$42}(lee-young-flying-kick)
 N $88B5 Defeated, frame #N$01.
 @ $88B5 label=Graphics_LeeYoung_Defeated_FirstFrame
   $88B5,$01 Width in bytes.
   $88B6,$01 Height in pixels.
   $88B7,$54,$04
-. #UDGARRAY4,$47,,$04($88B7-$88FA-$01-$20){,,$40,$2A}(lee-young-defeated-1)
+. #UDGARRAY$04,$47,,$04($88B7-$88FA-$01-$20){,,$40,$2A}(lee-young-defeated-1)
 N $890B Defeated, frame #N$02.
 @ $890B label=Graphics_LeeYoung_Defeated_SecondFrame
   $890B,$01 Width in bytes.
   $890C,$01 Height in pixels.
   $890D,$54,$04
-. #UDGARRAY4,$47,,$04($890D-$8950-$01-$20){,,$40,$2A}(lee-young-defeated-2)
+. #UDGARRAY$04,$47,,$04($890D-$8950-$01-$20){,,$40,$2A}(lee-young-defeated-2)
 
 b $8961 Graphics: Fan
 @ $8961 label=Graphics_Fan
+D $8961 The weapon of Lan-Fang, which spins as it moves. There are four frames
+. for each direction.
 E $8961 View the equivalent data in;
 . #LIST
 . { #YAKF$7BE0 }
@@ -279,474 +285,530 @@ E $8961 View the equivalent data in;
 . LIST#
   $8961,$01 Width in bytes.
   $8962,$01 Height in pixels.
-  $8963,$1E,$02 #UDGARRAY2,$47,,$02($8963-$8974-$01-$10){,,$20,$1E}(fan-1)
+  $8963,$1E,$02 #UDGARRAY$02,$47,,$02($8963-$8974-$01-$10){,,$20,$1E}(fan-1)
 @ $8981 label=Graphics_Fan_Right_SecondFrame
   $8981,$01 Width in bytes.
   $8982,$01 Height in pixels.
-  $8983,$0A,$02 #UDGARRAY2,$47,,$02($8983-$8984-$01){,,$20,$0A}(fan-2)
+  $8983,$0A,$02 #UDGARRAY$02,$47,,$02($8983-$8984-$01){,,$20,$0A}(fan-2)
 @ $898D label=Graphics_Fan_Right_ThirdFrame
   $898D,$01 Width in bytes.
   $898E,$01 Height in pixels.
-  $898F,$0A,$02 #UDGARRAY2,$47,,$02($898F-$8990-$01){,,$20,$0A}(fan-3)
+  $898F,$0A,$02 #UDGARRAY$02,$47,,$02($898F-$8990-$01){,,$20,$0A}(fan-3)
 @ $8999 label=Graphics_Fan_Right_FourthFrame
   $8999,$01 Width in bytes.
   $899A,$01 Height in pixels.
-  $899B,$20,$02 #UDGARRAY2,$47,,$02($899B-$89AC-$01-$10)(fan-4)
+  $899B,$20,$02 #UDGARRAY$02,$47,,$02($899B-$89AC-$01-$10)(fan-4)
 @ $89BB label=Graphics_Fan_Left_FirstFrame
   $89BB,$01 Width in bytes.
   $89BC,$01 Height in pixels.
-  $89BD,$20,$02 #UDGARRAY2,$47,,$02($89BD-$89CE-$01-$10)(fan-5)
+  $89BD,$20,$02 #UDGARRAY$02,$47,,$02($89BD-$89CE-$01-$10)(fan-5)
 @ $89DD label=Graphics_Fan_Left_SecondFrame
   $89DD,$01 Width in bytes.
   $89DE,$01 Height in pixels.
-  $89DF,$0A,$02 #UDGARRAY2,$47,,$02($89DF-$89E0-$01){,,$20,$0A}(fan-6)
+  $89DF,$0A,$02 #UDGARRAY$02,$47,,$02($89DF-$89E0-$01){,,$20,$0A}(fan-6)
 @ $89E9 label=Graphics_Fan_Left_ThirdFrame
   $89E9,$01 Width in bytes.
   $89EA,$01 Height in pixels.
-  $89EB,$0A,$02 #UDGARRAY2,$47,,$02($89EB-$89EC-$01){,,$20,$0A}(fan-7)
+  $89EB,$0A,$02 #UDGARRAY$02,$47,,$02($89EB-$89EC-$01){,,$20,$0A}(fan-7)
 @ $89F5 label=Graphics_Fan_Left_FourthFrame
   $89F5,$01 Width in bytes.
   $89F6,$01 Height in pixels.
-  $89F7,$20,$02 #UDGARRAY2,$47,,$02($89F7-$8A08-$01-$10)(fan-8)
+  $89F7,$20,$02 #UDGARRAY$02,$47,,$02($89F7-$8A08-$01-$10)(fan-8)
 
 b $8A17 Graphics: Breath
 @ $8A17 label=Graphics_Breath
+D $8A17 The weapon of Po-Chin, with one frame for each direction. It stuns the
+. player instead of taking any energy.
   $8A17,$01 Width in bytes.
   $8A18,$01 Height in pixels.
-  $8A19,$18,$02 #UDGARRAY2,$47,,$02($8A19-$8A2A-$01-$10){,,$20,$18}(breath-1)
+  $8A19,$18,$02 #UDGARRAY$02,$47,,$02($8A19-$8A2A-$01-$10){,,$20,$18}(breath-1)
 @ $8A31 label=Graphics_Breath_Left
   $8A31,$01 Width in bytes.
   $8A32,$01 Height in pixels.
-  $8A33,$18,$02 #UDGARRAY2,$47,,$02($8A33-$8A44-$01-$10){,,$20,$18}(breath-2)
+  $8A33,$18,$02 #UDGARRAY$02,$47,,$02($8A33-$8A44-$01-$10){,,$20,$18}(breath-2)
 
 b $8A4B Graphics: Boomerang
 @ $8A4B label=Graphics_Boomerang
+D $8A4B The weapon of Wei-Chin. The same four frames are used for both
+. directions.
   $8A4B,$01 Width in bytes.
   $8A4C,$01 Height in pixels.
-  $8A4D,$0A,$02 #UDGARRAY2,$47,,$02($8A4D-$8A4E-$01){,,$20,$0A}(boomerang-1)
+  $8A4D,$0A,$02 #UDGARRAY$02,$47,,$02($8A4D-$8A4E-$01){,,$20,$0A}(boomerang-1)
 @ $8A57 label=Graphics_Boomerang_SecondFrame
   $8A57,$01 Width in bytes.
   $8A58,$01 Height in pixels.
-  $8A59,$08,$01 #UDGARRAY1,$47,,$01($8A59)(boomerang-2)
+  $8A59,$08,$01 #UDGARRAY$01,$47,,$01($8A59)(boomerang-2)
 @ $8A61 label=Graphics_Boomerang_ThirdFrame
   $8A61,$01 Width in bytes.
   $8A62,$01 Height in pixels.
-  $8A63,$0A,$02 #UDGARRAY2,$47,,$02($8A63-$8A64-$01){,,$20,$0A}(boomerang-3)
+  $8A63,$0A,$02 #UDGARRAY$02,$47,,$02($8A63-$8A64-$01){,,$20,$0A}(boomerang-3)
 @ $8A6D label=Graphics_Boomerang_FourthFrame
   $8A6D,$01 Width in bytes.
   $8A6E,$01 Height in pixels.
-  $8A6F,$07,$01 #UDGARRAY1,$47,,$01($8A6F){,,$10,$0E}(boomerang-4)
+  $8A6F,$07,$01 #UDGARRAY$01,$47,,$01($8A6F){,,$10,$0E}(boomerang-4)
 
 b $8A76 Graphics: Mask
 @ $8A76 label=Graphics_Mask
+D $8A76 The weapon of Wen-Hu, which is hidden on every other move so that it
+. flickers.
   $8A76,$01 Width in bytes.
   $8A77,$01 Height in pixels.
-  $8A78,$0F,$01 #UDGARRAY1,$47,,$01($8A78-$8A80-$08){,,$10,$1E}(mask)
+  $8A78,$0F,$01 #UDGARRAY$01,$47,,$01($8A78-$8A80-$08){,,$10,$1E}(mask)
 
 b $8A87 Graphics: Knife
 @ $8A87 label=Graphics_Knife
+D $8A87 The weapon of Mei-Ling, with one frame for each direction.
   $8A87,$01 Width in bytes.
   $8A88,$01 Height in pixels.
-  $8A89,$0C,$02 #UDGARRAY2,$47,,$02($8A89-$8A8A-$01){,,$20,$0C}(knife-1)
+  $8A89,$0C,$02 #UDGARRAY$02,$47,,$02($8A89-$8A8A-$01){,,$20,$0C}(knife-1)
 @ $8A95 label=Graphics_Knife_Left
   $8A95,$01 Width in bytes.
   $8A96,$01 Height in pixels.
-  $8A97,$0C,$02 #UDGARRAY2,$47,,$02($8A97-$8A98-$01){,,$20,$0C}(knife-2)
+  $8A97,$0C,$02 #UDGARRAY$02,$47,,$02($8A97-$8A98-$01){,,$20,$0C}(knife-2)
 
 b $8AA3 Graphics: Bomb
 @ $8AA3 label=Graphics_Bomb
+D $8AA3 The weapon of Han-Chen, which changes to #R$8AFF when it lands.
   $8AA3,$01 Width in bytes.
   $8AA4,$01 Height in pixels.
-  $8AA5,$10,$01 #UDGARRAY1,$47,,$01($8AA5-$8AAD-$08)(bomb)
+  $8AA5,$10,$01 #UDGARRAY$01,$47,,$01($8AA5-$8AAD-$08)(bomb)
 
 b $8AB5 Graphics: Lightning
 @ $8AB5 label=Graphics_Lightning
+D $8AB5 The weapon of Li-Jen, with one frame for each side of the screen that it
+. can come from.
   $8AB5,$01 Width in bytes.
   $8AB6,$01 Height in pixels.
-  $8AB7,$0B,$01 #UDGARRAY1,$47,,$01($8AB7-$8ABF-$08){,,$10,$16}(lightning-1)
+  $8AB7,$0B,$01 #UDGARRAY$01,$47,,$01($8AB7-$8ABF-$08){,,$10,$16}(lightning-1)
 @ $8AC2 label=Graphics_Lightning_FromRight
   $8AC2,$01 Width in bytes.
   $8AC3,$01 Height in pixels.
-  $8AC4,$0B,$01 #UDGARRAY1,$47,,$01($8AC4-$8ACC-$08){,,$10,$16}(lightning-2)
+  $8AC4,$0B,$01 #UDGARRAY$01,$47,,$01($8AC4-$8ACC-$08){,,$10,$16}(lightning-2)
 
 b $8ACF Graphics: Small Enemy Impacts
 @ $8ACF label=Graphics_SmallEnemyImpacts
+D $8ACF Shown for a moment during the walks, in place of a small enemy which has
+. hit the player or been hit by them.
 N $8ACF The small enemy has hit the player.
   $8ACF,$01 Width in bytes.
   $8AD0,$01 Height in pixels.
-  $8AD1,$16,$02 #UDGARRAY2,$47,,$02($8AD1-$8AE2-$01-$10){,,$20,$16}(impact-1)
+  $8AD1,$16,$02 #UDGARRAY$02,$47,,$02($8AD1-$8AE2-$01-$10){,,$20,$16}(impact-1)
 N $8AE7 The player has hit the small enemy.
 @ $8AE7 label=Graphics_SmallEnemyImpacts_EnemyHit
   $8AE7,$01 Width in bytes.
   $8AE8,$01 Height in pixels.
-  $8AE9,$16,$02 #UDGARRAY2,$47,,$02($8AE9-$8AFA-$01-$10){,,$20,$16}(impact-2)
+  $8AE9,$16,$02 #UDGARRAY$02,$47,,$02($8AE9-$8AFA-$01-$10){,,$20,$16}(impact-2)
 
 b $8AFF Graphics: Explosion
 @ $8AFF label=Graphics_Explosion
+D $8AFF Shown when the bomb at #R$8AA3 lands.
   $8AFF,$01 Width in bytes.
   $8B00,$01 Height in pixels.
-  $8B01,$1E,$02 #UDGARRAY2,$47,,$02($8B01-$8B12-$01-$10){,,$20,$1E}(explosion)
+  $8B01,$1E,$02 #UDGARRAY$02,$47,,$02($8B01-$8B12-$01-$10){,,$20,$1E}(explosion)
 
 b $8B1F Graphics: Noodles
 @ $8B1F label=Graphics_Noodles
+D $8B1F Moved by #R$AF93. The opponent can't hurt the player for a while after
+. they have collected these.
   $8B1F,$01 Width in bytes.
   $8B20,$01 Height in pixels.
-  $8B21,$1E,$02 #UDGARRAY2,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(noodles)
+  $8B21,$1E,$02 #UDGARRAY$02,$47,,$02($8B21-$8B32-$01-$10){,,$20,$1E}(noodles)
 
 b $8B3F Graphics: Small Shapes
 @ $8B3F label=Graphics_SmallShapes
+D $8B3F These are sprites #N$22 and #N($23), but nothing uses either of them.
   $8B3F,$01 Width in bytes.
   $8B40,$01 Height in pixels.
-  $8B41,$09,$01 #UDGARRAY1,$47,,$01($8B41-$8B49-$08){,,$10,$12}(small-shape-1)
+  $8B41,$09,$01 #UDGARRAY$01,$47,,$01($8B41-$8B49-$08){,,$10,$12}(small-shape-1)
 @ $8B4A label=Graphics_SmallShapes_SecondShape
   $8B4A,$01 Width in bytes.
   $8B4B,$01 Height in pixels.
-  $8B4C,$0A,$01 #UDGARRAY1,$47,,$01($8B4C-$8B54-$08){,,$10,$14}(small-shape-2)
+  $8B4C,$0A,$01 #UDGARRAY$01,$47,,$01($8B4C-$8B54-$08){,,$10,$14}(small-shape-2)
 
 b $8B56 Graphics: Small Enemies
 @ $8B56 label=Graphics_SmallEnemies
+D $8B56 The small enemies which appear during the walks. The last four frames
+. are for the ones which roll along.
   $8B56,$01 Width in bytes.
   $8B57,$01 Height in pixels.
   $8B58,$22,$02
-. #UDGARRAY2,$47,,$02($8B58-$8B79-$01-$10){,,$20,$22}(small-enemy-1)
+. #UDGARRAY$02,$47,,$02($8B58-$8B79-$01-$10){,,$20,$22}(small-enemy-1)
 @ $8B7A label=Graphics_SmallEnemies_Left
   $8B7A,$01 Width in bytes.
   $8B7B,$01 Height in pixels.
   $8B7C,$22,$02
-. #UDGARRAY2,$47,,$02($8B7C-$8B9D-$01-$10){,,$20,$22}(small-enemy-2)
+. #UDGARRAY$02,$47,,$02($8B7C-$8B9D-$01-$10){,,$20,$22}(small-enemy-2)
 @ $8B9E label=Graphics_SmallEnemies_RollingRight_FirstFrame
   $8B9E,$01 Width in bytes.
   $8B9F,$01 Height in pixels.
-  $8BA0,$20,$02 #UDGARRAY2,$47,,$02($8BA0-$8BB1-$01-$10)(small-enemy-3)
+  $8BA0,$20,$02 #UDGARRAY$02,$47,,$02($8BA0-$8BB1-$01-$10)(small-enemy-3)
 @ $8BC0 label=Graphics_SmallEnemies_RollingRight_SecondFrame
   $8BC0,$01 Width in bytes.
   $8BC1,$01 Height in pixels.
-  $8BC2,$20,$02 #UDGARRAY2,$47,,$02($8BC2-$8BD3-$01-$10)(small-enemy-4)
+  $8BC2,$20,$02 #UDGARRAY$02,$47,,$02($8BC2-$8BD3-$01-$10)(small-enemy-4)
 @ $8BE2 label=Graphics_SmallEnemies_RollingLeft_FirstFrame
   $8BE2,$01 Width in bytes.
   $8BE3,$01 Height in pixels.
-  $8BE4,$20,$02 #UDGARRAY2,$47,,$02($8BE4-$8BF5-$01-$10)(small-enemy-5)
+  $8BE4,$20,$02 #UDGARRAY$02,$47,,$02($8BE4-$8BF5-$01-$10)(small-enemy-5)
 @ $8C04 label=Graphics_SmallEnemies_RollingLeft_SecondFrame
   $8C04,$01 Width in bytes.
   $8C05,$01 Height in pixels.
-  $8C06,$20,$02 #UDGARRAY2,$47,,$02($8C06-$8C17-$01-$10)(small-enemy-6)
+  $8C06,$20,$02 #UDGARRAY$02,$47,,$02($8C06-$8C17-$01-$10)(small-enemy-6)
 
 b $8C26 Graphics: Li-Jen
 @ $8C26 label=Graphics_LiJen
+D $8C26 The graphics for the eighth opponent, whose weapon is at #R$8AB5.
 N $8C26 Standing and walking.
   $8C26,$01 Width in bytes.
   $8C27,$01 Height in pixels.
-  $8C28,$78,$03 #UDGARRAY3,$47,,$03($8C28-$8C8A-$01-$18)(li-jen-1)
+  $8C28,$78,$03 #UDGARRAY$03,$47,,$03($8C28-$8C8A-$01-$18)(li-jen-1)
 N $8CA0 All of the attacks, crouching, all of the weapons and getting the
 . weapon ready.
 @ $8CA0 label=Graphics_LiJen_Attack
   $8CA0,$01 Width in bytes.
   $8CA1,$01 Height in pixels.
-  $8CA2,$A0,$04 #UDGARRAY4,$47,,$04($8CA2-$8D25-$01-$20)(li-jen-2)
+  $8CA2,$A0,$04 #UDGARRAY$04,$47,,$04($8CA2-$8D25-$01-$20)(li-jen-2)
 N $8D42 Defeated.
 @ $8D42 label=Graphics_LiJen_Defeated
   $8D42,$01 Width in bytes.
   $8D43,$01 Height in pixels.
-  $8D44,$2D,$03 #UDGARRAY3,$47,,$03($8D44-$8D5E-$01-$18){,,$30,$1E}(li-jen-3)
+  $8D44,$2D,$03 #UDGARRAY$03,$47,,$03($8D44-$8D5E-$01-$18){,,$30,$1E}(li-jen-3)
 
 b $8D71 Graphics: Han-Chen
 @ $8D71 label=Graphics_HanChen
+D $8D71 The graphics for the seventh opponent, whose weapon is at #R$8AA3.
 N $8D71 Standing.
   $8D71,$01 Width in bytes.
   $8D72,$01 Height in pixels.
-  $8D73,$AC,$04 #UDGARRAY4,$47,,$04($8D73-$8E16-$01-$20){,,$40,$56}(han-chen-1)
+  $8D73,$AC,$04
+. #UDGARRAY$04,$47,,$04($8D73-$8E16-$01-$20){,,$40,$56}(han-chen-1)
 N $8E1F Walking.
 @ $8E1F label=Graphics_HanChen_Walking
   $8E1F,$01 Width in bytes.
   $8E20,$01 Height in pixels.
-  $8E21,$AC,$04 #UDGARRAY4,$47,,$04($8E21-$8EC4-$01-$20){,,$40,$56}(han-chen-2)
+  $8E21,$AC,$04
+. #UDGARRAY$04,$47,,$04($8E21-$8EC4-$01-$20){,,$40,$56}(han-chen-2)
 N $8ECD Getting the weapon ready.
 @ $8ECD label=Graphics_HanChen_WeaponReady
   $8ECD,$01 Width in bytes.
   $8ECE,$01 Height in pixels.
-  $8ECF,$81,$03 #UDGARRAY3,$47,,$03($8ECF-$8F49-$01-$18){,,$30,$56}(han-chen-3)
+  $8ECF,$81,$03
+. #UDGARRAY$03,$47,,$03($8ECF-$8F49-$01-$18){,,$30,$56}(han-chen-3)
 N $8F50 All of the weapons.
 @ $8F50 label=Graphics_HanChen_Weapon
   $8F50,$01 Width in bytes.
   $8F51,$01 Height in pixels.
-  $8F52,$AC,$04 #UDGARRAY4,$47,,$04($8F52-$8FF5-$01-$20){,,$40,$56}(han-chen-4)
+  $8F52,$AC,$04
+. #UDGARRAY$04,$47,,$04($8F52-$8FF5-$01-$20){,,$40,$56}(han-chen-4)
 N $8FFE Third attack and crouching.
 @ $8FFE label=Graphics_HanChen_ThirdAttack
   $8FFE,$01 Width in bytes.
   $8FFF,$01 Height in pixels.
-  $9000,$91,$05 #UDGARRAY5,$47,,$05($9000-$907C-$01-$28){,,$50,$3A}(han-chen-5)
+  $9000,$91,$05
+. #UDGARRAY$05,$47,,$05($9000-$907C-$01-$28){,,$50,$3A}(han-chen-5)
 N $9091 Second attack.
 @ $9091 label=Graphics_HanChen_SecondAttack
   $9091,$01 Width in bytes.
   $9092,$01 Height in pixels.
-  $9093,$AC,$04 #UDGARRAY4,$47,,$04($9093-$9136-$01-$20){,,$40,$56}(han-chen-6)
+  $9093,$AC,$04
+. #UDGARRAY$04,$47,,$04($9093-$9136-$01-$20){,,$40,$56}(han-chen-6)
 N $913F First attack.
 @ $913F label=Graphics_HanChen_FirstAttack
   $913F,$01 Width in bytes.
   $9140,$01 Height in pixels.
-  $9141,$D7,$05 #UDGARRAY5,$47,,$05($9141-$920D-$01-$28){,,$50,$56}(han-chen-7)
+  $9141,$D7,$05
+. #UDGARRAY$05,$47,,$05($9141-$920D-$01-$28){,,$50,$56}(han-chen-7)
 N $9218 Defeated.
 @ $9218 label=Graphics_HanChen_Defeated
   $9218,$01 Width in bytes.
   $9219,$01 Height in pixels.
-  $921A,$4C,$04 #UDGARRAY4,$47,,$04($921A-$925D-$01-$20){,,$40,$26}(han-chen-8)
+  $921A,$4C,$04
+. #UDGARRAY$04,$47,,$04($921A-$925D-$01-$20){,,$40,$26}(han-chen-8)
 
 b $9266 Graphics: Wen-Hu
 @ $9266 label=Graphics_WenHu
+D $9266 The graphics for the fourth opponent, whose weapon is at #R$8A76.
 N $9266 Standing.
   $9266,$01 Width in bytes.
   $9267,$01 Height in pixels.
-  $9268,$A4,$04 #UDGARRAY4,$47,,$04($9268-$930B-$01-$20){,,$40,$52}(wen-hu-1)
+  $9268,$A4,$04 #UDGARRAY$04,$47,,$04($9268-$930B-$01-$20){,,$40,$52}(wen-hu-1)
 N $930C Walking.
 @ $930C label=Graphics_WenHu_Walking
   $930C,$01 Width in bytes.
   $930D,$01 Height in pixels.
-  $930E,$A4,$04 #UDGARRAY4,$47,,$04($930E-$93B1-$01-$20){,,$40,$52}(wen-hu-2)
+  $930E,$A4,$04 #UDGARRAY$04,$47,,$04($930E-$93B1-$01-$20){,,$40,$52}(wen-hu-2)
 N $93B2 Getting the weapon ready.
 @ $93B2 label=Graphics_WenHu_WeaponReady
   $93B2,$01 Width in bytes.
   $93B3,$01 Height in pixels.
-  $93B4,$7B,$03 #UDGARRAY3,$47,,$03($93B4-$942E-$01-$18){,,$30,$52}(wen-hu-3)
+  $93B4,$7B,$03 #UDGARRAY$03,$47,,$03($93B4-$942E-$01-$18){,,$30,$52}(wen-hu-3)
 N $942F All of the weapons.
 @ $942F label=Graphics_WenHu_Weapon
   $942F,$01 Width in bytes.
   $9430,$01 Height in pixels.
-  $9431,$A4,$04 #UDGARRAY4,$47,,$04($9431-$94D4-$01-$20){,,$40,$52}(wen-hu-4)
+  $9431,$A4,$04 #UDGARRAY$04,$47,,$04($9431-$94D4-$01-$20){,,$40,$52}(wen-hu-4)
 N $94D5 Second attack.
 @ $94D5 label=Graphics_WenHu_SecondAttack
   $94D5,$01 Width in bytes.
   $94D6,$01 Height in pixels.
-  $94D7,$7B,$03 #UDGARRAY3,$47,,$03($94D7-$9551-$01-$18){,,$30,$52}(wen-hu-5)
+  $94D7,$7B,$03 #UDGARRAY$03,$47,,$03($94D7-$9551-$01-$18){,,$30,$52}(wen-hu-5)
 N $9552 Third attack and crouching.
 @ $9552 label=Graphics_WenHu_ThirdAttack
   $9552,$01 Width in bytes.
   $9553,$01 Height in pixels.
-  $9554,$74,$04 #UDGARRAY4,$47,,$04($9554-$95B7-$01-$20){,,$40,$3A}(wen-hu-6)
+  $9554,$74,$04 #UDGARRAY$04,$47,,$04($9554-$95B7-$01-$20){,,$40,$3A}(wen-hu-6)
 N $95C8 First attack.
 @ $95C8 label=Graphics_WenHu_FirstAttack
   $95C8,$01 Width in bytes.
   $95C9,$01 Height in pixels.
-  $95CA,$9C,$04 #UDGARRAY4,$47,,$04($95CA-$964D-$01-$20){,,$40,$4E}(wen-hu-7)
+  $95CA,$9C,$04 #UDGARRAY$04,$47,,$04($95CA-$964D-$01-$20){,,$40,$4E}(wen-hu-7)
 N $9666 Defeated.
 @ $9666 label=Graphics_WenHu_Defeated
   $9666,$01 Width in bytes.
   $9667,$01 Height in pixels.
-  $9668,$36,$03 #UDGARRAY3,$47,,$03($9668-$969A-$01-$18){,,$30,$24}(wen-hu-8)
+  $9668,$36,$03 #UDGARRAY$03,$47,,$03($9668-$969A-$01-$18){,,$30,$24}(wen-hu-8)
 
 b $969E Graphics: Lan-Fang
 @ $969E label=Graphics_LanFang
+D $969E The graphics for the second opponent, whose weapon is at #R$8961.
 N $969E Standing.
   $969E,$01 Width in bytes.
   $969F,$01 Height in pixels.
-  $96A0,$52,$02 #UDGARRAY2,$47,,$02($96A0-$96F1-$01-$10){,,$20,$52}(lan-fang-1)
+  $96A0,$52,$02
+. #UDGARRAY$02,$47,,$02($96A0-$96F1-$01-$10){,,$20,$52}(lan-fang-1)
 N $96F2 Walking and getting the weapon ready.
 @ $96F2 label=Graphics_LanFang_Walking
   $96F2,$01 Width in bytes.
   $96F3,$01 Height in pixels.
-  $96F4,$52,$02 #UDGARRAY2,$47,,$02($96F4-$9745-$01-$10){,,$20,$52}(lan-fang-2)
+  $96F4,$52,$02
+. #UDGARRAY$02,$47,,$02($96F4-$9745-$01-$10){,,$20,$52}(lan-fang-2)
 N $9746 Crouching and low weapon.
 @ $9746 label=Graphics_LanFang_Crouching
   $9746,$01 Width in bytes.
   $9747,$01 Height in pixels.
-  $9748,$5D,$03 #UDGARRAY3,$47,,$03($9748-$9792-$01-$18){,,$30,$3E}(lan-fang-3)
+  $9748,$5D,$03
+. #UDGARRAY$03,$47,,$03($9748-$9792-$01-$18){,,$30,$3E}(lan-fang-3)
 N $97A5 Second attack.
 @ $97A5 label=Graphics_LanFang_SecondAttack
   $97A5,$01 Width in bytes.
   $97A6,$01 Height in pixels.
-  $97A7,$A4,$04 #UDGARRAY4,$47,,$04($97A7-$984A-$01-$20){,,$40,$52}(lan-fang-4)
+  $97A7,$A4,$04
+. #UDGARRAY$04,$47,,$04($97A7-$984A-$01-$20){,,$40,$52}(lan-fang-4)
 N $984B Third attack.
 @ $984B label=Graphics_LanFang_ThirdAttack
   $984B,$01 Width in bytes.
   $984C,$01 Height in pixels.
-  $984D,$A4,$04 #UDGARRAY4,$47,,$04($984D-$98F0-$01-$20){,,$40,$52}(lan-fang-5)
+  $984D,$A4,$04
+. #UDGARRAY$04,$47,,$04($984D-$98F0-$01-$20){,,$40,$52}(lan-fang-5)
 N $98F1 First attack, high weapon and middle weapon.
 @ $98F1 label=Graphics_LanFang_FirstAttack
   $98F1,$01 Width in bytes.
   $98F2,$01 Height in pixels.
-  $98F3,$7B,$03 #UDGARRAY3,$47,,$03($98F3-$996D-$01-$18){,,$30,$52}(lan-fang-6)
+  $98F3,$7B,$03
+. #UDGARRAY$03,$47,,$03($98F3-$996D-$01-$18){,,$30,$52}(lan-fang-6)
 N $996E Defeated.
 @ $996E label=Graphics_LanFang_Defeated
   $996E,$01 Width in bytes.
   $996F,$01 Height in pixels.
-  $9970,$30,$03 #UDGARRAY3,$47,,$03($9970-$998A-$01-$18)(lan-fang-7)
+  $9970,$30,$03 #UDGARRAY$03,$47,,$03($9970-$998A-$01-$18)(lan-fang-7)
 
 b $99A0 Graphics: Mei-Ling
 @ $99A0 label=Graphics_MeiLing
+D $99A0 The graphics for the sixth opponent, whose weapon is at #R$8A87.
 N $99A0 Standing.
   $99A0,$01 Width in bytes.
   $99A1,$01 Height in pixels.
-  $99A2,$81,$03 #UDGARRAY3,$47,,$03($99A2-$9A1C-$01-$18){,,$30,$56}(mei-ling-1)
+  $99A2,$81,$03
+. #UDGARRAY$03,$47,,$03($99A2-$9A1C-$01-$18){,,$30,$56}(mei-ling-1)
 N $9A23 Walking and getting the weapon ready.
 @ $9A23 label=Graphics_MeiLing_Walking
   $9A23,$01 Width in bytes.
   $9A24,$01 Height in pixels.
-  $9A25,$81,$03 #UDGARRAY3,$47,,$03($9A25-$9A9F-$01-$18){,,$30,$56}(mei-ling-2)
+  $9A25,$81,$03
+. #UDGARRAY$03,$47,,$03($9A25-$9A9F-$01-$18){,,$30,$56}(mei-ling-2)
 N $9AA6 High weapon.
 @ $9AA6 label=Graphics_MeiLing_HighWeapon
   $9AA6,$01 Width in bytes.
   $9AA7,$01 Height in pixels.
-  $9AA8,$78,$03 #UDGARRAY3,$47,,$03($9AA8-$9B0A-$01-$18)(mei-ling-3)
+  $9AA8,$78,$03 #UDGARRAY$03,$47,,$03($9AA8-$9B0A-$01-$18)(mei-ling-3)
 N $9B20 Middle weapon.
 @ $9B20 label=Graphics_MeiLing_MiddleWeapon
   $9B20,$01 Width in bytes.
   $9B21,$01 Height in pixels.
-  $9B22,$78,$03 #UDGARRAY3,$47,,$03($9B22-$9B84-$01-$18)(mei-ling-4)
+  $9B22,$78,$03 #UDGARRAY$03,$47,,$03($9B22-$9B84-$01-$18)(mei-ling-4)
 N $9B9A Second attack.
 @ $9B9A label=Graphics_MeiLing_SecondAttack
   $9B9A,$01 Width in bytes.
   $9B9B,$01 Height in pixels.
-  $9B9C,$94,$04 #UDGARRAY4,$47,,$04($9B9C-$9C1F-$01-$20){,,$40,$4A}(mei-ling-5)
+  $9B9C,$94,$04
+. #UDGARRAY$04,$47,,$04($9B9C-$9C1F-$01-$20){,,$40,$4A}(mei-ling-5)
 N $9C30 First attack.
 @ $9C30 label=Graphics_MeiLing_FirstAttack
   $9C30,$01 Width in bytes.
   $9C31,$01 Height in pixels.
-  $9C32,$81,$03 #UDGARRAY3,$47,,$03($9C32-$9CAC-$01-$18){,,$30,$56}(mei-ling-6)
+  $9C32,$81,$03
+. #UDGARRAY$03,$47,,$03($9C32-$9CAC-$01-$18){,,$30,$56}(mei-ling-6)
 N $9CB3 Third attack.
 @ $9CB3 label=Graphics_MeiLing_ThirdAttack
   $9CB3,$01 Width in bytes.
   $9CB4,$01 Height in pixels.
-  $9CB5,$A0,$04 #UDGARRAY4,$47,,$04($9CB5-$9D38-$01-$20)(mei-ling-7)
+  $9CB5,$A0,$04 #UDGARRAY$04,$47,,$04($9CB5-$9D38-$01-$20)(mei-ling-7)
 N $9D55 Crouching and low weapon.
 @ $9D55 label=Graphics_MeiLing_Crouching
   $9D55,$01 Width in bytes.
   $9D56,$01 Height in pixels.
-  $9D57,$54,$03 #UDGARRAY3,$47,,$03($9D57-$9DA1-$01-$18){,,$30,$38}(mei-ling-8)
+  $9D57,$54,$03
+. #UDGARRAY$03,$47,,$03($9D57-$9DA1-$01-$18){,,$30,$38}(mei-ling-8)
 N $9DAB Defeated.
 @ $9DAB label=Graphics_MeiLing_Defeated
   $9DAB,$01 Width in bytes.
   $9DAC,$01 Height in pixels.
-  $9DAD,$34,$04 #UDGARRAY4,$47,,$04($9DAD-$9DD0-$01-$20){,,$40,$1A}(mei-ling-9)
+  $9DAD,$34,$04
+. #UDGARRAY$04,$47,,$04($9DAD-$9DD0-$01-$20){,,$40,$1A}(mei-ling-9)
 
 b $9DE1 Graphics: Po-Chin
 @ $9DE1 label=Graphics_PoChin
+D $9DE1 The graphics for the third opponent, whose weapon is at #R$8A17.
 N $9DE1 Walking.
   $9DE1,$01 Width in bytes.
   $9DE2,$01 Height in pixels.
-  $9DE3,$81,$03 #UDGARRAY3,$47,,$03($9DE3-$9E5D-$01-$18){,,$30,$56}(po-chin-1)
+  $9DE3,$81,$03 #UDGARRAY$03,$47,,$03($9DE3-$9E5D-$01-$18){,,$30,$56}(po-chin-1)
 N $9E64 Third attack and getting the weapon ready.
 @ $9E64 label=Graphics_PoChin_ThirdAttack
   $9E64,$01 Width in bytes.
   $9E65,$01 Height in pixels.
-  $9E66,$D7,$05 #UDGARRAY5,$47,,$05($9E66-$9F32-$01-$28){,,$50,$56}(po-chin-2)
+  $9E66,$D7,$05 #UDGARRAY$05,$47,,$05($9E66-$9F32-$01-$28){,,$50,$56}(po-chin-2)
 N $9F3D First attack and high weapon.
 @ $9F3D label=Graphics_PoChin_FirstAttack
   $9F3D,$01 Width in bytes.
   $9F3E,$01 Height in pixels.
-  $9F3F,$AC,$04 #UDGARRAY4,$47,,$04($9F3F-$9FE2-$01-$20){,,$40,$56}(po-chin-3)
+  $9F3F,$AC,$04 #UDGARRAY$04,$47,,$04($9F3F-$9FE2-$01-$20){,,$40,$56}(po-chin-3)
 N $9FEB Second attack and middle weapon.
 @ $9FEB label=Graphics_PoChin_SecondAttack
   $9FEB,$01 Width in bytes.
   $9FEC,$01 Height in pixels.
-  $9FED,$AC,$04 #UDGARRAY4,$47,,$04($9FED-$A090-$01-$20){,,$40,$56}(po-chin-4)
+  $9FED,$AC,$04 #UDGARRAY$04,$47,,$04($9FED-$A090-$01-$20){,,$40,$56}(po-chin-4)
 N $A099 Standing.
 @ $A099 label=Graphics_PoChin_Standing
   $A099,$01 Width in bytes.
   $A09A,$01 Height in pixels.
-  $A09B,$AC,$04 #UDGARRAY4,$47,,$04($A09B-$A13E-$01-$20){,,$40,$56}(po-chin-5)
+  $A09B,$AC,$04 #UDGARRAY$04,$47,,$04($A09B-$A13E-$01-$20){,,$40,$56}(po-chin-5)
 N $A147 Defeated.
 @ $A147 label=Graphics_PoChin_Defeated
   $A147,$01 Width in bytes.
   $A148,$01 Height in pixels.
-  $A149,$50,$04 #UDGARRAY4,$47,,$04($A149-$A18C-$01-$20){,,$40,$28}(po-chin-6)
+  $A149,$50,$04 #UDGARRAY$04,$47,,$04($A149-$A18C-$01-$20){,,$40,$28}(po-chin-6)
 N $A199 Crouching.
 @ $A199 label=Graphics_PoChin_Crouching
   $A199,$01 Width in bytes.
   $A19A,$01 Height in pixels.
-  $A19B,$6C,$04 #UDGARRAY4,$47,,$04($A19B-$A1FE-$01-$20){,,$40,$36}(po-chin-7)
+  $A19B,$6C,$04 #UDGARRAY$04,$47,,$04($A19B-$A1FE-$01-$20){,,$40,$36}(po-chin-7)
 N $A207 Low weapon.
 @ $A207 label=Graphics_PoChin_LowWeapon
   $A207,$01 Width in bytes.
   $A208,$01 Height in pixels.
-  $A209,$60,$04 #UDGARRAY4,$47,,$04($A209-$A24C-$01-$20)(po-chin-8)
+  $A209,$60,$04 #UDGARRAY$04,$47,,$04($A209-$A24C-$01-$20)(po-chin-8)
 
 b $A269 Graphics: Wei-Chin
 @ $A269 label=Graphics_WeiChin
+D $A269 The graphics for the fifth opponent, whose weapon is at #R$8A4B.
 N $A269 Standing.
   $A269,$01 Width in bytes.
   $A26A,$01 Height in pixels.
-  $A26B,$81,$03 #UDGARRAY3,$47,,$03($A26B-$A2E5-$01-$18){,,$30,$56}(wei-chin-1)
+  $A26B,$81,$03
+. #UDGARRAY$03,$47,,$03($A26B-$A2E5-$01-$18){,,$30,$56}(wei-chin-1)
 N $A2EC Third attack.
 @ $A2EC label=Graphics_WeiChin_ThirdAttack
   $A2EC,$01 Width in bytes.
   $A2ED,$01 Height in pixels.
-  $A2EE,$AC,$04 #UDGARRAY4,$47,,$04($A2EE-$A391-$01-$20){,,$40,$56}(wei-chin-2)
+  $A2EE,$AC,$04
+. #UDGARRAY$04,$47,,$04($A2EE-$A391-$01-$20){,,$40,$56}(wei-chin-2)
 N $A39A Second attack.
 @ $A39A label=Graphics_WeiChin_SecondAttack
   $A39A,$01 Width in bytes.
   $A39B,$01 Height in pixels.
-  $A39C,$AC,$04 #UDGARRAY4,$47,,$04($A39C-$A43F-$01-$20){,,$40,$56}(wei-chin-3)
+  $A39C,$AC,$04
+. #UDGARRAY$04,$47,,$04($A39C-$A43F-$01-$20){,,$40,$56}(wei-chin-3)
 N $A448 First attack and high weapon.
 @ $A448 label=Graphics_WeiChin_FirstAttack
   $A448,$01 Width in bytes.
   $A449,$01 Height in pixels.
-  $A44A,$AC,$04 #UDGARRAY4,$47,,$04($A44A-$A4ED-$01-$20){,,$40,$56}(wei-chin-4)
+  $A44A,$AC,$04
+. #UDGARRAY$04,$47,,$04($A44A-$A4ED-$01-$20){,,$40,$56}(wei-chin-4)
 N $A4F6 Getting the weapon ready.
 @ $A4F6 label=Graphics_WeiChin_WeaponReady
   $A4F6,$01 Width in bytes.
   $A4F7,$01 Height in pixels.
-  $A4F8,$AC,$04 #UDGARRAY4,$47,,$04($A4F8-$A59B-$01-$20){,,$40,$56}(wei-chin-5)
+  $A4F8,$AC,$04
+. #UDGARRAY$04,$47,,$04($A4F8-$A59B-$01-$20){,,$40,$56}(wei-chin-5)
 N $A5A4 Middle weapon.
 @ $A5A4 label=Graphics_WeiChin_MiddleWeapon
   $A5A4,$01 Width in bytes.
   $A5A5,$01 Height in pixels.
-  $A5A6,$AC,$04 #UDGARRAY4,$47,,$04($A5A6-$A649-$01-$20){,,$40,$56}(wei-chin-6)
+  $A5A6,$AC,$04
+. #UDGARRAY$04,$47,,$04($A5A6-$A649-$01-$20){,,$40,$56}(wei-chin-6)
 N $A652 Walking.
 @ $A652 label=Graphics_WeiChin_Walking
   $A652,$01 Width in bytes.
   $A653,$01 Height in pixels.
-  $A654,$81,$03 #UDGARRAY3,$47,,$03($A654-$A6CE-$01-$18){,,$30,$56}(wei-chin-7)
+  $A654,$81,$03
+. #UDGARRAY$03,$47,,$03($A654-$A6CE-$01-$18){,,$30,$56}(wei-chin-7)
 N $A6D5 Crouching and low weapon.
 @ $A6D5 label=Graphics_WeiChin_Crouching
   $A6D5,$01 Width in bytes.
   $A6D6,$01 Height in pixels.
-  $A6D7,$7C,$04 #UDGARRAY4,$47,,$04($A6D7-$A73A-$01-$20){,,$40,$3E}(wei-chin-8)
+  $A6D7,$7C,$04
+. #UDGARRAY$04,$47,,$04($A6D7-$A73A-$01-$20){,,$40,$3E}(wei-chin-8)
 N $A753 Defeated.
 @ $A753 label=Graphics_WeiChin_Defeated
   $A753,$01 Width in bytes.
   $A754,$01 Height in pixels.
-  $A755,$33,$03 #UDGARRAY3,$47,,$03($A755-$A787-$01-$18){,,$30,$22}(wei-chin-9)
+  $A755,$33,$03
+. #UDGARRAY$03,$47,,$03($A755-$A787-$01-$18){,,$30,$22}(wei-chin-9)
 
 b $A788 Graphics: Yen-Pei
 @ $A788 label=Graphics_YenPei
+D $A788 The graphics for the first opponent, whose weapon is at #R$B55A. The
+. frame for the second attack is at #R$D9E4.
 N $A788 Low weapon.
   $A788,$01 Width in bytes.
   $A789,$01 Height in pixels.
-  $A78A,$AF,$05 #UDGARRAY5,$47,,$05($A78A-$A82E-$01-$28){,,$50,$46}(yen-pei-1)
+  $A78A,$AF,$05 #UDGARRAY$05,$47,,$05($A78A-$A82E-$01-$28){,,$50,$46}(yen-pei-1)
 N $A839 Third attack.
 @ $A839 label=Graphics_YenPei_ThirdAttack
   $A839,$01 Width in bytes.
   $A83A,$01 Height in pixels.
-  $A83B,$CD,$05 #UDGARRAY5,$47,,$05($A83B-$A907-$01-$28){,,$50,$52}(yen-pei-2)
+  $A83B,$CD,$05 #UDGARRAY$05,$47,,$05($A83B-$A907-$01-$28){,,$50,$52}(yen-pei-2)
 N $A908 Crouching and middle weapon.
 @ $A908 label=Graphics_YenPei_Crouching
   $A908,$01 Width in bytes.
   $A909,$01 Height in pixels.
-  $A90A,$78,$04 #UDGARRAY4,$47,,$04($A90A-$A96D-$01-$20){,,$40,$3C}(yen-pei-3)
+  $A90A,$78,$04 #UDGARRAY$04,$47,,$04($A90A-$A96D-$01-$20){,,$40,$3C}(yen-pei-3)
 N $A982 First attack.
 @ $A982 label=Graphics_YenPei_FirstAttack
   $A982,$01 Width in bytes.
   $A983,$01 Height in pixels.
-  $A984,$A8,$04 #UDGARRAY4,$47,,$04($A984-$AA27-$01-$20){,,$40,$54}(yen-pei-4)
+  $A984,$A8,$04 #UDGARRAY$04,$47,,$04($A984-$AA27-$01-$20){,,$40,$54}(yen-pei-4)
 N $AA2C Walking.
 @ $AA2C label=Graphics_YenPei_Walking
   $AA2C,$01 Width in bytes.
   $AA2D,$01 Height in pixels.
-  $AA2E,$A8,$04 #UDGARRAY4,$47,,$04($AA2E-$AAD1-$01-$20){,,$40,$54}(yen-pei-5)
+  $AA2E,$A8,$04 #UDGARRAY$04,$47,,$04($AA2E-$AAD1-$01-$20){,,$40,$54}(yen-pei-5)
 N $AAD6 Standing and getting the weapon ready.
 @ $AAD6 label=Graphics_YenPei_Standing
   $AAD6,$01 Width in bytes.
   $AAD7,$01 Height in pixels.
-  $AAD8,$A8,$04 #UDGARRAY4,$47,,$04($AAD8-$AB7B-$01-$20){,,$40,$54}(yen-pei-6)
+  $AAD8,$A8,$04 #UDGARRAY$04,$47,,$04($AAD8-$AB7B-$01-$20){,,$40,$54}(yen-pei-6)
 N $AB80 High weapon.
 @ $AB80 label=Graphics_YenPei_HighWeapon
   $AB80,$01 Width in bytes.
   $AB81,$01 Height in pixels.
-  $AB82,$94,$04 #UDGARRAY4,$47,,$04($AB82-$AC05-$01-$20){,,$40,$4A}(yen-pei-7)
+  $AB82,$94,$04 #UDGARRAY$04,$47,,$04($AB82-$AC05-$01-$20){,,$40,$4A}(yen-pei-7)
 N $AC16 Defeated.
 @ $AC16 label=Graphics_YenPei_Defeated
   $AC16,$01 Width in bytes.
   $AC17,$01 Height in pixels.
-  $AC18,$54,$04 #UDGARRAY4,$47,,$04($AC18-$AC5B-$01-$20){,,$40,$2A}(yen-pei-8)
+  $AC18,$54,$04 #UDGARRAY$04,$47,,$04($AC18-$AC5B-$01-$20){,,$40,$2A}(yen-pei-8)
 
 u $AC6C
   $AC6C,$3C
@@ -1280,6 +1342,7 @@ N $B1BA This is a one-player game.
 
 t $B1D2 Messaging: Rest
 @ $B1D2 label=Messaging_Rest
+D $B1D2 Printed by #R$B188, followed by the number of lives left.
   $B1D2,$05 "#STR(#PC,$04,$05)".
 
 c $B1D7 Start Two-Player Game
@@ -1388,12 +1451,14 @@ N $B27D The player has won, so move on to the next opponent. The stage number
 
 t $B287 Messaging: Winner
 @ $B287 label=Messaging_Winner
+D $B287 Printed by #R$B203 when someone has won a two-player game.
   $B287,$06 "#STR(#PC,$04,$06)".
 N $B28D The number of the winner is written here.
   $B28D,$10 "#STR(#PC,$04,$10)".
 
 t $B29D Messaging: Game Over
 @ $B29D label=Messaging_GameOver
+D $B29D Printed by #R$B203 when there are no lives left.
 E $B29D View the equivalent data in;
 . #LIST
 . { #YAKF$AD42 }
@@ -1820,33 +1885,35 @@ N $B54D This covers the whole of the weapon status, and the flags for each
 
 b $B55A Graphics: Pigtail
 @ $B55A label=Graphics_Pigtail
+D $B55A The weapon of Yen-Pei. There is a graphic for each length, and the end
+. which joins on to the head is trimmed by #R$B71D.
   $B55A,$01 Width in bytes.
   $B55B,$01 Height in pixels.
-  $B55C,$06,$02 #UDGARRAY2,$47,,$02($B55C-$B55D-$01){,,$20,$06}(pigtail-1)
+  $B55C,$06,$02 #UDGARRAY$02,$47,,$02($B55C-$B55D-$01){,,$20,$06}(pigtail-1)
 @ $B562 label=Graphics_Pigtail_SecondLength
   $B562,$01 Width in bytes.
   $B563,$01 Height in pixels.
-  $B564,$0C,$04 #UDGARRAY4,$47,,$04($B564-$B567-$01){,,$40,$06}(pigtail-2)
+  $B564,$0C,$04 #UDGARRAY$04,$47,,$04($B564-$B567-$01){,,$40,$06}(pigtail-2)
 @ $B570 label=Graphics_Pigtail_ThirdLength
   $B570,$01 Width in bytes.
   $B571,$01 Height in pixels.
-  $B572,$12,$06 #UDGARRAY6,$47,,$06($B572-$B577-$01){,,$60,$06}(pigtail-3)
+  $B572,$12,$06 #UDGARRAY$06,$47,,$06($B572-$B577-$01){,,$60,$06}(pigtail-3)
 @ $B584 label=Graphics_Pigtail_FourthLength
   $B584,$01 Width in bytes.
   $B585,$01 Height in pixels.
-  $B586,$18,$08 #UDGARRAY8,$47,,$08($B586-$B58D-$01){,,$80,$06}(pigtail-4)
+  $B586,$18,$08 #UDGARRAY$08,$47,,$08($B586-$B58D-$01){,,$80,$06}(pigtail-4)
 @ $B59E label=Graphics_Pigtail_FifthLength
   $B59E,$01 Width in bytes.
   $B59F,$01 Height in pixels.
-  $B5A0,$1E,$0A #UDGARRAY10,$47,,$0A($B5A0-$B5A9-$01){,,$A0,$06}(pigtail-5)
+  $B5A0,$1E,$0A #UDGARRAY$0A,$47,,$0A($B5A0-$B5A9-$01){,,$A0,$06}(pigtail-5)
 @ $B5BE label=Graphics_Pigtail_SixthLength
   $B5BE,$01 Width in bytes.
   $B5BF,$01 Height in pixels.
-  $B5C0,$24,$0C #UDGARRAY12,$47,,$0C($B5C0-$B5CB-$01){,,$C0,$06}(pigtail-6)
+  $B5C0,$24,$0C #UDGARRAY$0C,$47,,$0C($B5C0-$B5CB-$01){,,$C0,$06}(pigtail-6)
 @ $B5E4 label=Graphics_Pigtail_SeventhLength
   $B5E4,$01 Width in bytes.
   $B5E5,$01 Height in pixels.
-  $B5E6,$2A,$0E #UDGARRAY14,$47,,$0E($B5E6-$B5F3-$01){,,$E0,$06}(pigtail-7)
+  $B5E6,$2A,$0E #UDGARRAY$0E,$47,,$0E($B5E6-$B5F3-$01){,,$E0,$06}(pigtail-7)
 
 b $B610 Table: Pigtail Positions
 @ $B610 label=Table_PigtailPositions
@@ -2192,7 +2259,7 @@ c $B8BC Start Breath
 @ $B8BC label=Start_Breath
 D $B8BC Sets up the breath for Po-Chin.
   $B8BC,$07 Jump to #R$BA39 if the player is already stunned.
-  $B8C3,$05 Set the flag for the breath in #R$B532.
+  $B8C3,$05 Set the flag for the breath in #R$B533.
   $B8C8,$08 Jump to #R$B8D2 with #SPRITE$12 if the opponent is facing right.
   $B8D0,$02 Use #SPRITE$13 when facing left.
 N $B8D2 The breath only has one sprite for each direction.
@@ -2204,7 +2271,7 @@ N $B8D2 The breath only has one sprite for each direction.
 c $B8DE Start Mask
 @ $B8DE label=Start_Mask
 D $B8DE Sets up the mask for Wen-Hu.
-  $B8DE,$05 Set the flag for the mask in #R$B532.
+  $B8DE,$05 Set the flag for the mask in #R$B534.
   $B8E3,$03 Set the mask to move upwards.
   $B8E6,$03 Call #R$C71E.
   $B8E9,$02,b$01 Keep only bit 7.
@@ -2216,7 +2283,7 @@ D $B8DE Sets up the mask for Wen-Hu.
 c $B8F8 Start Boomerang
 @ $B8F8 label=Start_Boomerang
 D $B8F8 Sets up the boomerang for Wei-Chin.
-  $B8F8,$05 Set the flag for the boomerang in #R$B532.
+  $B8F8,$05 Set the flag for the boomerang in #R$B535.
   $B8FD,$05 Write #SPRITE$14 to *#R$B52B.
   $B902,$08 Move the boomerang #N$0C pixels to the right.
   $B90A,$0A Write #N$00 to *#R$B9D9, *#R$B9DA and *#R$BAD5.
@@ -2225,7 +2292,7 @@ D $B8F8 Sets up the boomerang for Wei-Chin.
 c $B915 Start Knife
 @ $B915 label=Start_Knife
 D $B915 Sets up the knife for Mei-Ling.
-  $B915,$05 Set the flag for the knife in #R$B532.
+  $B915,$05 Set the flag for the knife in #R$B536.
   $B91A,$08 Jump to #R$B924 with #SPRITE$19 if the opponent is facing right.
   $B922,$02 Use #SPRITE$1A when facing left.
 N $B924 The knife only has one sprite for each direction.
@@ -2237,7 +2304,7 @@ N $B924 The knife only has one sprite for each direction.
 c $B930 Start Bomb
 @ $B930 label=Start_Bomb
 D $B930 Sets up the bomb for Han-Chen, and works out how far to throw it.
-  $B930,$05 Set the flag for the bomb in #R$B532.
+  $B930,$05 Set the flag for the bomb in #R$B537.
   $B935,$05 Write #SPRITE$1B to *#R$B52B.
   $B93A,$05 Set the vertical position of the bomb to #N$76.
 N $B93F The bomb moves #N$04 pixels sideways on each turn, and spends half of
@@ -2271,7 +2338,7 @@ B $B963,$01
 c $B964 Start Lightning
 @ $B964 label=Start_Lightning
 D $B964 Sets up the lightning for Li-Jen, and aims it at the player.
-  $B964,$05 Set the flag for the lightning in #R$B532.
+  $B964,$05 Set the flag for the lightning in #R$B538.
   $B969,$05 Set the vertical position of the lightning to #N$40.
 N $B96E Pick which side of the screen it comes from.
   $B96E,$03 Call #R$C71E.
@@ -4249,8 +4316,8 @@ N $C5BC All of the small enemies are cleared, whether they are being used or
   $C5BF,$02 Decrease the byte counter by one and loop back to #R$C5BC until all
 . of them are clear.
   $C5C1,$05 Point #REGhl at #R$C5AD with a counter of #N$07 bytes in #REGb.
-N $C5C6 These are the timer and the progress of the formation, and the counters
-. which follow them.
+N $C5C6 These are the whole of #R$C5AD, and #R$C5B3 which follows it. This is
+. the only place where that flag is cleared.
 @ $C5C6 label=Initialise_Small_Enemies_Status_Loop
   $C5C6,$03 Write #N$00 to this byte and move on to the next one.
   $C5C9,$02 Decrease the byte counter by one and loop back to #R$C5C6 until all
@@ -4441,6 +4508,7 @@ c $C741 Launch Formation
 @ $C741 label=Launch_Formation
 D $C741 Sends out three small enemies of the same kind, one after another. This
 . waits until there is room for all of them.
+R $C741 A Formation progress
   $C741,$03 Return if all three enemies have been sent.
   $C744,$04 Jump to #R$C783 if the formation has already started.
 N $C748 Wait until there is room for three small enemies.
@@ -5784,6 +5852,8 @@ E $D2D8 View the equivalent code in;
 
 t $D2E4 Messaging: Status Panel
 @ $D2E4 label=Messaging_StatusPanel
+D $D2E4 Printed by #R$D1BA at the top of the screen. "ROUND" is printed over
+. "STAGE" in a two-player game.
 E $D2E4 View the equivalent data in;
 . #LIST
 . { #YAKFOTHER$B89F }
@@ -6408,7 +6478,9 @@ N $D5B2 See which move the player wants to make. Some of these return past here
 
 c $D5C5 Face Player Left
 @ $D5C5 label=Face_Player_Left
-D $D5C5 Mirrors all of the player's frames, if they aren't already facing left.
+D $D5C5 Mirrors the first seven of the player's frames, if they aren't already
+. facing left. The two defeated frames are left out, as they are only shown
+. facing right.
   $D5C5,$05 Return if *#R$D501 is already #N$00.
   $D5CA,$04 Write #N$00 to *#R$D501.
   $D5CE,$02 Start from #SPRITE$07. This is also the counter.
@@ -6423,7 +6495,9 @@ N $D5D0 The graphics are changed in place, so this only happens when the player
 
 c $D5D9 Face Player Right
 @ $D5D9 label=Face_Player_Right
-D $D5D9 Mirrors all of the player's frames, if they aren't already facing right.
+D $D5D9 Mirrors the first seven of the player's frames, if they aren't already
+. facing right. The two defeated frames are left out, as they are only shown
+. facing right.
   $D5D9,$05 Return if *#R$D501 is already set.
   $D5DE,$05 Write #N$01 to *#R$D501.
   $D5E3,$02 Start from #SPRITE$07. This is also the counter.
@@ -6934,10 +7008,11 @@ N $D9D9 This part leaves the player facing whichever way they already were.
 
 b $D9E4 Graphics: Yen-Pei Flying
 @ $D9E4 label=Graphics_YenPeiFlying
+D $D9E4 The frame for the second attack of Yen-Pei. The others are at #R$A788.
 N $D9E4 Second attack.
   $D9E4,$01 Width in bytes.
   $D9E5,$01 Height in pixels.
-  $D9E6,$C0,$06 #UDGARRAY6,$47,,$06($D9E6-$DA7B-$01-$30)(yen-pei-flying)
+  $D9E6,$C0,$06 #UDGARRAY$06,$47,,$06($D9E6-$DA7B-$01-$30)(yen-pei-flying)
 
 c $DAA6 Set Print Position
 @ $DAA6 label=Set_Print_Position
@@ -6961,7 +7036,8 @@ B $DAB0,$01
 c $DAB1 Print Character
 @ $DAB1 label=Print_Character
 D $DAB1 Prints a character and moves on to the next position. Anything from
-. #N$D2 upwards comes from #R$D14A instead of the ROM font.
+. #N$80 upwards comes from #R$D14A instead of the ROM font, where the first
+. character is #N$F2.
 R $DAB1 A Character to print
 E $DAB1 View the equivalent code in;
 . #LIST
